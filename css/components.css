@@ -1073,6 +1073,13 @@
   flex-wrap: wrap;
 }
 
+.footer-logo img,
+img.footer-logo {
+  height: 44px;
+  width: auto;
+  display: block;
+}
+
 .footer-divider-dot {
   width: 6px;
   height: 6px;
@@ -1356,6 +1363,12 @@ a.contact-box-value:hover {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
+}
+
+.vulpi-logo img {
+  height: 24px;
+  width: auto;
+  display: block;
 }
 
 /* Dark Mode para elementos fixos do figma */
