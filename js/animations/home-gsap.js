@@ -409,7 +409,7 @@ function initHomeGSAP() {
       scrollTrigger: {
         trigger: '#audiences-block',
         start: 'top bottom',
-        end: 'top 10%',
+        end: 'top 65%',
         scrub: 1
       }
     }
