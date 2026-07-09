@@ -60,6 +60,15 @@
   --container-lg: 1024px;
   --container-xl: 1280px;
 
+  /* Escala de Z-Index (camadas globais que competem entre componentes distintos) */
+  --z-mobile-menu-toggle: 10;   /* Botão hambúrguer, deve ficar acima do painel do menu mobile */
+  --z-mobile-menu: 90;          /* Painel do menu mobile em tela cheia */
+  --z-floating-action: 99;      /* Botão flutuante (ex: WhatsApp) */
+  --z-sticky-header: 100;       /* Cabeçalho fixo no topo */
+  --z-dropdown: 110;            /* Submenus do cabeçalho, sempre acima do header */
+  --z-modal: 1000;              /* Overlays bloqueantes: modal e toast de notificação */
+  --z-toast-over-modal: 1100;   /* Toast do modal de avaliação, deve ficar acima do próprio modal aberto */
+
   /* --- Tema Claro (Padrão) --- */
   --bg-primary: #ffffff;
   --bg-secondary: #ffffff;

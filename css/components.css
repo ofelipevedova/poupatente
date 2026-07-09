@@ -1,7 +1,6 @@
 /* Componentes de Interface Reutilizáveis & Efeitos Premium */
 
 /* 1. Botões */
-/* 1. Botões */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -115,11 +114,6 @@
 .logo-default {
   opacity: 1;
   max-width: 160px; /* Largura suficiente para a logo inteira */
-}
-
-.logo-icon {
-  opacity: 0;
-  max-width: 0;
 }
 
 /* Transições ao rolar a página (Scroll Transition) */
@@ -255,7 +249,7 @@
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    z-index: 110;
+    z-index: var(--z-dropdown);
     transition: opacity var(--transition-fast), 
                 transform var(--transition-fast), 
                 visibility var(--transition-fast);
@@ -337,7 +331,7 @@
   border: none;
   cursor: pointer;
   padding: 0;
-  z-index: 10;
+  z-index: var(--z-mobile-menu-toggle);
 }
 
 @media (min-width: 768px) {
@@ -375,7 +369,7 @@
   width: 100%;
   height: calc(100vh - 5rem);
   background-color: var(--bg-primary);
-  z-index: 90;
+  z-index: var(--z-mobile-menu);
   display: flex;
   flex-direction: column;
   padding: var(--space-6) var(--space-4);
@@ -1440,7 +1434,7 @@ a.contact-box-value:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--z-modal);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -1564,7 +1558,7 @@ a.contact-box-value:hover {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
-  z-index: 99;
+  z-index: var(--z-floating-action);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 

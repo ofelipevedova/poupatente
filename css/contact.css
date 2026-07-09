@@ -254,7 +254,7 @@
   transform: translateY(100px);
   opacity: 0;
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  z-index: 1000;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   gap: 12px;

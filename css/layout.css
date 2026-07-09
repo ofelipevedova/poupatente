@@ -50,7 +50,7 @@ main {
 .header {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: var(--z-sticky-header);
   background-color: var(--bg-glass);
   border-bottom: 1px solid var(--border-glass);
   pointer-events: none; /* Permite cliques fora da cápsula no estado scrolled */

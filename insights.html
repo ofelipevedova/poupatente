@@ -1,20 +1,30 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="no-js">
 <head>
-  <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Recursos e insights da Poupatente. Fique por dentro de patentes, propriedade industrial e inovação tecnológica.">
   <title>Insights - Poupatente</title>
-  
+
   <!-- Google Fonts - Otimização com Preconnect (Design System) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  
+
   <!-- CSS Design System Centralizador (Inclui variáveis, layout, componentes e estilos base) -->
   <link class="main-css" rel="stylesheet" href="css/main.css">
-  
+
+  <!-- Script Inline para evitar Flash of Unstyled Content (FOUC) de temas e habilitar fallback de JS -->
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    (function () {
+      const savedTheme = localStorage.getItem('theme-preference');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', initialTheme);
+    })();
+  </script>
+
   <!-- JavaScript Principal -->
   <script src="js/main.js"></script>
 </head>
