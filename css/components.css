@@ -1084,6 +1084,13 @@
   position: relative;
 }
 
+@media (max-width: 767px) {
+  .back-to-top-btn {
+    order: -1;
+    align-self: center;
+  }
+}
+
 @media (min-width: 768px) {
   .footer-card-header {
     flex-direction: row;
