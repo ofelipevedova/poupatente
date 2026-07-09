@@ -1102,6 +1102,10 @@
 }
 
 /* 8. Bloco 8: Insights (Teaser) — reaproveita .posts-grid/.post-card de components.css */
+#insights-block {
+  border-bottom: none;
+}
+
 .insights-teaser-header {
   display: flex;
   flex-wrap: wrap;
