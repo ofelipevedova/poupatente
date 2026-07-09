@@ -38,7 +38,13 @@
   <!-- Anime.js (SplitText): usado para a animação de entrada por palavra do título do Hero -->
   <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
 
-  <!-- Ponto de entrada JavaScript -->
+  <!-- Scripts por responsabilidade (ordem importa: definem funções globais chamadas por main.js) -->
+  <script src="js/core/dropdown-nav.js"></script>
+  <script src="js/core/forms-modal.js"></script>
+  <script src="js/animations/home-gsap.js"></script>
+  <script src="js/animations/hero-dots.js"></script>
+
+  <!-- Ponto de entrada JavaScript (orquestrador) -->
   <script src="js/main.js"></script>
 </head>
 <body>
