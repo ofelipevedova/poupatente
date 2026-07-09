@@ -1148,6 +1148,18 @@
   border-bottom: none;
 }
 
+@media (max-width: 767px) {
+  #insights-block {
+    padding: var(--space-12) 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  #insights-block {
+    padding: var(--space-16) 0;
+  }
+}
+
 .insights-teaser-header {
   display: flex;
   flex-wrap: wrap;
