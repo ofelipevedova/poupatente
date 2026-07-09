@@ -11,7 +11,10 @@ function initMobileMenu() {
   const hamburger = document.getElementById('hamburger-btn');
   const mobileMenu = document.getElementById('mobile-menu');
   const backdrop = document.getElementById('mobile-menu-backdrop');
-  const menuLinks = mobileMenu ? mobileMenu.querySelectorAll('.nav-link') : [];
+  // :not(.dropdown-toggle) exclui o botão "Patentes": ele também tem a classe
+  // .nav-link, e sem essa exclusão o clique nele fechava o menu inteiro em
+  // vez de só abrir/fechar o próprio acordeão (initDropdowns() cuida disso).
+  const menuLinks = mobileMenu ? mobileMenu.querySelectorAll('.nav-link:not(.dropdown-toggle)') : [];
 
   if (!hamburger || !mobileMenu) return;
 
