@@ -62,6 +62,7 @@
 
   /* Escala de Z-Index (camadas globais que competem entre componentes distintos) */
   --z-mobile-menu-toggle: 10;   /* Botão hambúrguer, deve ficar acima do painel do menu mobile */
+  --z-mobile-menu-backdrop: 85; /* Sombra atrás do drawer do menu mobile, abaixo do header */
   --z-mobile-menu: 90;          /* Painel do menu mobile em tela cheia */
   --z-floating-action: 99;      /* Botão flutuante (ex: WhatsApp) */
   --z-sticky-header: 100;       /* Cabeçalho fixo no topo */

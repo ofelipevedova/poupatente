@@ -399,16 +399,50 @@
   display: flex;
   flex-direction: column;
   padding: var(--space-6) var(--space-4);
-  gap: var(--space-4);
+  gap: var(--space-2);
   transform: translateX(100%);
   transition: transform var(--transition-normal), top var(--transition-normal), height var(--transition-normal);
   overflow-y: auto; /* Prática Sênior: permite rolagem interna do menu mobile se a tela for pequena */
 }
 
-/* Ajusta o topo do menu móvel para alinhar perfeitamente abaixo da cápsula flutuante */
-.header-scrolled + .mobile-menu {
-  top: 7rem; /* 5rem (80px) de altura + 2rem (32px) de margem superior */
-  height: calc(100vh - 7rem);
+/* Sombra atrás do drawer do menu mobile (abaixo do header, que permanece visível) */
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+  z-index: var(--z-mobile-menu-backdrop);
+}
+
+.mobile-menu-backdrop.is-active {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  /* Enquanto o menu está aberto, o header mantém a aparência "fixa" (sem a
+     cápsula flutuante do estado rolado), e o menu sempre começa logo abaixo
+     dele — evita o vão entre o header flutuante e o topo do drawer, e faz o
+     drawer cobrir quase toda a tela. */
+  html.mobile-menu-open .header.header-scrolled {
+    top: 0;
+    background-color: var(--bg-glass);
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  html.mobile-menu-open .header.header-scrolled .header-container {
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    border: 1px solid transparent;
+    background-color: transparent;
+  }
+
+  html.mobile-menu-open .mobile-menu {
+    top: 5rem;
+    height: calc(100vh - 5rem);
+  }
 }
 
 .mobile-menu.is-active {
@@ -416,9 +450,9 @@
 }
 
 .mobile-menu .nav-link {
-  font-size: var(--text-lg);
-  font-weight: var(--weight-semibold);
-  padding: var(--space-3) 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  padding: var(--space-4) 0;
   border-bottom: 1px solid var(--border-color);
   width: 100%;
   justify-content: flex-start;

@@ -10,6 +10,7 @@
 function initMobileMenu() {
   const hamburger = document.getElementById('hamburger-btn');
   const mobileMenu = document.getElementById('mobile-menu');
+  const backdrop = document.getElementById('mobile-menu-backdrop');
   const menuLinks = mobileMenu ? mobileMenu.querySelectorAll('.nav-link') : [];
 
   if (!hamburger || !mobileMenu) return;
@@ -17,6 +18,11 @@ function initMobileMenu() {
   const toggleMenu = () => {
     const isActive = hamburger.classList.toggle('is-active');
     mobileMenu.classList.toggle('is-active');
+    if (backdrop) backdrop.classList.toggle('is-active', isActive);
+    // Mantém o header no estilo "fixo" (não flutuante) enquanto o menu está
+    // aberto, mesmo que a página já esteja rolada — evita o vão entre a
+    // cápsula flutuante do header e o topo do drawer.
+    document.documentElement.classList.toggle('mobile-menu-open', isActive);
 
     hamburger.setAttribute('aria-expanded', isActive ? 'true' : 'false');
 
