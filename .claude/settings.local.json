@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(node -e \"require\\('playwright'\\)\")",
+      "Bash(npx --yes playwright install chromium)",
+      "Bash(node \"C:/Users/felip/AppData/Local/Temp/claude/e--poupatente-com/03db2739-9582-47ef-8c7e-1e865eb7b30b/scratchpad/screenshot.js\")",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(node screenshot.js)",
+      "Bash(pkill -f \"live-server\")",
+      "Bash(powershell -NoProfile -Command 'Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.Path -match '\\\\''node'\\\\'' } | ForEach-Object { $_.Id }')",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\\\\n\" http://localhost:3000)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //PID 22460 //F)",
+      "Bash(timeout 30 bash -c 'until curl -sf http://localhost:3000 >/dev/null; do sleep 1; done')",
+      "Bash(node screenshot2.js)",
+      "Bash(taskkill //PID 26396 //F)"
+    ]
+  }
+}

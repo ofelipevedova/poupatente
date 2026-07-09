@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entre em contato com a Poupatente. Fale com nossos especialistas em registro de marcas e patentes no Brasil e no exterior.">
+  <title>Contato | Poupatente</title>
+
+  <!-- SEO Meta Tags adicionais -->
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="Contato | Poupatente">
+  <meta property="og:description" content="Fale conosco e proteja suas marcas e patentes hoje mesmo.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Ponto de entrada CSS centralizador -->
+  <link class="main-css" rel="stylesheet" href="css/main.css">
+
+  <!-- Script Inline para evitar Flash of Unstyled Content (FOUC) de temas e habilitar fallback de JS -->
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    (function () {
+      const savedTheme = localStorage.getItem('theme-preference');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', initialTheme);
+    })();
+  </script>
+
+  <!-- Ponto de entrada JavaScript -->
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <!-- Âncora nativa para o scroll suave voltar ao topo -->
+  <div id="top"></div>
+
+  <div class="layout-wrapper">
+    <!-- Header Principal -->
+    <header class="header" id="site-header">
+      <div class="container header-container">
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="Poupatente Home">
+          <img src="assets/images/logo-default.svg" alt="Poupatente" class="logo-default">
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav aria-label="Navegação Principal" style="height: 100%;">
+          <ul class="nav-list">
+            <li class="nav-item"><a href="index.html#inicio" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="index.html#sobre" class="nav-link">Sobre nós</a></li>
+            <li class="nav-item has-dropdown">
+              <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                <span>Patentes</span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="index.html#patentes-invencao" class="dropdown-link">Invenção</a></li>
+                <li><a href="index.html#patentes-forma" class="dropdown-link">Forma</a></li>
+                <li><a href="index.html#patentes-desenho" class="dropdown-link">Desenho industrial</a></li>
+                <li><a href="index.html#patentes-protecao" class="dropdown-link">Proteção internacional PTC</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a href="index.html#marcas" class="nav-link">Marcas</a></li>
+            <li class="nav-item"><a href="insights.html" class="nav-link">Insights</a></li>
+            <li class="nav-item"><a href="contato.html" class="nav-link is-active">Contato</a></li>
+          </ul>
+        </nav>
+
+        <!-- Ações de Navegação -->
+        <div class="header-actions flex items-center gap-4" style="height: 100%;">
+          <a href="index.html#fale-conosco" class="btn btn-primary btn-header">
+            <span>Fale conosco</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+          </a>
+
+          <button id="hamburger-btn" class="hamburger" aria-label="Abrir menu de navegação" aria-expanded="false" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu de Navegação Lateral Mobile -->
+    <div id="mobile-menu" class="mobile-menu" aria-label="Menu móvel">
+      <a href="index.html#inicio" class="nav-link">Home</a>
+      <a href="index.html#sobre" class="nav-link">Sobre nós</a>
+      <div class="has-dropdown">
+        <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+          <span>Patentes</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="index.html#patentes-invencao" class="dropdown-link">Invenção</a></li>
+          <li><a href="index.html#patentes-forma" class="dropdown-link">Forma</a></li>
+          <li><a href="index.html#patentes-desenho" class="dropdown-link">Desenho industrial</a></li>
+          <li><a href="index.html#patentes-protecao" class="dropdown-link">Proteção internacional PTC</a></li>
+        </ul>
+      </div>
+      <a href="index.html#marcas" class="nav-link">Marcas</a>
+      <a href="insights.html" class="nav-link">Insights</a>
+      <a href="contato.html" class="nav-link is-active">Contato</a>
+      <a href="index.html#fale-conosco" class="btn btn-primary" style="margin-top: var(--space-4); justify-content: center;">
+        <span>Fale conosco</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="10"></circle>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Conteúdo Principal Centralizado (1200px) -->
+    <main>
+      <section class="contact-section">
+        <div class="container">
+          <div class="contact-grid">
+            
+            <!-- Lado Esquerdo: Formulário de Contato -->
+            <div class="contact-form-col reveal">
+              <div class="contact-form-wrapper">
+                <h1 class="contact-title">Fale conosco</h1>
+                <p class="contact-description">Nossa equipe está pronta para te atender.</p>
+                
+                <form id="contact-form" class="contact-form" novalidate>
+                  <!-- Nome e Sobrenome (2 colunas) -->
+                  <div class="form-row-2col">
+                    <div class="form-group" id="group-nome">
+                      <label for="nome" class="form-label">Nome<span>*</span></label>
+                      <input type="text" id="nome" name="nome" class="form-input" placeholder="Primeiro nome" required>
+                      <span class="error-message">Este campo é obrigatório.</span>
+                    </div>
+                    <div class="form-group" id="group-sobrenome">
+                      <label for="sobrenome" class="form-label">Sobrenome<span>*</span></label>
+                      <input type="text" id="sobrenome" name="sobrenome" class="form-input" placeholder="Sobrenome" required>
+                      <span class="error-message">Este campo é obrigatório.</span>
+                    </div>
+                  </div>
+
+                  <!-- Email -->
+                  <div class="form-group" id="group-email">
+                    <label for="email" class="form-label">Email<span>*</span></label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="you@company.com" required>
+                    <span class="error-message">Por favor, insira um email válido.</span>
+                  </div>
+
+                  <!-- Telefone com seletor de DDI -->
+                  <div class="form-group" id="group-telefone">
+                    <label for="telefone" class="form-label">Telefone</label>
+                    <div class="phone-input-wrapper">
+                      <select id="country-code" class="phone-country" aria-label="Código de país">
+                        <option value="BR">BR 🇧🇷</option>
+                        <option value="US">US 🇺🇸</option>
+                        <option value="PT">PT 🇵🇹</option>
+                        <option value="ES">ES 🇪🇸</option>
+                      </select>
+                      <input type="tel" id="telefone" name="telefone" class="phone-input" placeholder="+55 (00) 000-0000">
+                    </div>
+                    <span class="error-message">Telefone inválido.</span>
+                  </div>
+
+                  <!-- Assunto / Mensagem -->
+                  <div class="form-group" id="group-assunto">
+                    <label for="assunto" class="form-label">Assunto<span>*</span></label>
+                    <textarea id="assunto" name="assunto" class="form-textarea" placeholder="Conte nos sobre o que precisa..." required></textarea>
+                    <span class="error-message">Este campo é obrigatório.</span>
+                  </div>
+
+                  <!-- Botão Enviar -->
+                  <button type="submit" class="btn-submit">Enviar</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Lado Direito: Imagem Conceitual da Lâmpada (Fiel ao Figma) -->
+            <div class="contact-image-col reveal">
+              <div class="contact-hero-image-wrapper">
+                <img src="assets/images/contact-hero.png" alt="Mão estendida em direção a uma lâmpada brilhante flutuante" class="contact-hero-image">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Notificação de Sucesso (Toast Flutuante) -->
+    <div id="success-toast" class="success-toast" aria-live="polite">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span>Mensagem enviada com sucesso!</span>
+    </div>
+
+    <!-- Footer Premium -->
+    <footer class="footer footer-white">
+      <div class="footer-card">
+        <div class="footer-card-content">
+          
+          <!-- Cabeçalho do Card (Logo, Redes e Botão Voltar ao Topo) -->
+          <div class="footer-card-header">
+            <div class="footer-logo-group">
+              <a href="index.html" class="footer-logo" aria-label="Poupatente Home">
+                <img src="assets/images/logo-default.svg" alt="Poupatente" style="height: 44px; width: auto; display: block;">
+              </a>
+              <div class="footer-divider-dot"></div>
+              <div class="footer-socials">
+                <a href="https://linkedin.com" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </a>
+                <a href="https://instagram.com" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+                <a href="https://facebook.com" class="social-btn" aria-label="Facebook" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            
+            <a href="#top" class="back-to-top-btn" id="back-to-top" aria-label="Voltar ao topo">
+              <span>Voltar ao topo</span>
+              <span class="arrow-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <hr class="footer-divider">
+
+          <!-- Corpo do Footer (Descrição, Contatos e Menus) -->
+          <div class="footer-card-body">
+            <!-- Coluna 1: Descrição e Contatos -->
+            <div class="flex flex-col gap-6" style="justify-content: space-between; height: 100%;">
+              <div>
+                <p class="footer-description">
+                  Somos uma agência de patentes especializada, com 25 anos de trajetória. Procuramos simplificar o complexo sem perder rigor técnico, oferecendo suporte ponta a ponta para cada fase do ciclo da vida da patente do início ao fim.
+                </p>
+              </div>
+              
+              <div class="footer-contact-section">
+                <h4 class="footer-section-title">Fale com a Poupatente</h4>
+                <div class="footer-contact-grid">
+                  <div class="contact-box">
+                    <span class="contact-box-label">CONTATO</span>
+                    <a href="tel:+5511993532618" class="contact-box-value">+55 (11) 9.9353-2618</a>
+                  </div>
+                  <div class="contact-box">
+                    <span class="contact-box-label">EMAIL</span>
+                    <a href="mailto:m@poupatente.com.br" class="contact-box-value">m@poupatente.com.br</a>
+                  </div>
+                  <div class="contact-box">
+                    <span class="contact-box-label">Rua Pio XII 414 unit 302, 01322-030, São Paulo</span>
+                    <a href="https://maps.google.com" target="_blank" rel="noopener" class="contact-box-link">Abrir no mapa</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna 2: Menu Geral -->
+            <div class="footer-menu-col">
+              <h4 class="footer-section-title">Menu</h4>
+              <ul class="footer-menu-links">
+                <li><a href="index.html#inicio">Home</a></li>
+                <li><a href="index.html#sobre">Sobre nós</a></li>
+                <li><a href="index.html#patentes-invencao">Patentes</a></li>
+                <li><a href="index.html#marcas">Marcas</a></li>
+                <li><a href="insights.html">Insights</a></li>
+                <li><a href="contato.html">Contato</a></li>
+              </ul>
+            </div>
+
+            <!-- Coluna 3: Soluções -->
+            <div class="footer-menu-col">
+              <h4 class="footer-section-title">Soluções</h4>
+              <ul class="footer-menu-links">
+                <li><a href="index.html#patentes-invencao">Invenção</a></li>
+                <li><a href="index.html#patentes-forma">Modelo de utilidade</a></li>
+                <li><a href="index.html#patentes-desenho">Desenho industrial</a></li>
+                <li><a href="index.html#patentes-protecao">Proteção internacional PTC</a></li>
+                <li><a href="index.html#marcas">Registro de Marca</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <hr class="footer-divider">
+
+          <!-- Rodapé do Card (Copyright e Créditos) -->
+          <div class="footer-card-footer">
+            <div class="footer-copyright">
+              &copy; 2026 Poupatente. Todos os direitos reservados.
+            </div>
+            <div class="footer-credits">
+              <span>Crafted by:</span>
+              <a href="https://vulpistudio.com" target="_blank" rel="noopener" class="vulpi-logo" aria-label="Vulpi Studio Website">
+                <img src="assets/images/vulpistudio-dark.svg" alt="vulpistudio" style="height: 24px; width: auto; display: block;">
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,201 @@
+/* Layout Global, Containers e Utilitários Estruturais */
+
+/* 1. Estrutura de Grid e Flex do Site */
+.site-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+}
+
+/* 2. Container Centralizador */
+.container {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .container {
+    max-width: var(--container-sm);
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: var(--container-md);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: var(--container-lg);
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    max-width: var(--container-xl);
+  }
+}
+
+/* 3. Header Principal (Sólido e fixado) */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-glass);
+  border-bottom: 1px solid var(--border-glass);
+  pointer-events: none; /* Permite cliques fora da cápsula no estado scrolled */
+  transition: 
+    top 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+    background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+    border 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 5rem; /* 80px de altura padrão do cabeçalho */
+  width: 100%;
+  pointer-events: auto; /* Garante que os elementos internos recebam cliques */
+  border: 1px solid transparent; /* Borda invisível inicialmente */
+  transition: 
+    height 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+    margin 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+    width 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+    border-radius 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+    background-color 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+    border 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Estado Rolado (Scroll Transform - Cápsula Flutuante) */
+.header.header-scrolled {
+  position: sticky;
+  top: 2rem; /* Fixa o cabeçalho a exatamente 32px (2rem) do topo da viewport */
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+}
+
+.header.header-scrolled .header-container {
+  height: 5rem; /* Mantém a altura padrão de 80px (5rem) no scroll */
+  margin-top: 0; /* Removido o margin-top pois o recuo é controlado pelo top do elemento pai */
+  width: calc(100% - 2rem); /* Margem de 16px nas laterais */
+  border-radius: 9999px; /* Cantos totalmente arredondados (cápsula) no scroll */
+  background-color: var(--bg-glass); /* Aplica o fundo sólido à cápsula */
+  border: 1px solid var(--border-glass); /* Borda total na cápsula */
+  box-shadow: var(--shadow-lg); /* Sombra moderna de elevação */
+}
+
+@media (min-width: 768px) {
+  .header-container {
+    align-items: stretch; /* Permite ao menu ocupar a altura inteira do header */
+  }
+  
+  .header-container > .logo,
+  .header-container > .header-actions {
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* 4. Footer Principal */
+.footer {
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+  padding-top: var(--space-12);
+  padding-bottom: var(--space-12);
+  margin-top: var(--space-16);
+  transition: background-color var(--transition-normal), border var(--transition-normal);
+}
+
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .footer-container {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+/* 5. Utilitários Gerais de Grid (Responsivos) */
+.grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.grid-cols-2 {
+  grid-template-columns: 1fr;
+}
+
+.grid-cols-3 {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* 6. Utilitários Rápidos de Alinhamento e Espaço */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+
+.py-12 { padding-top: var(--space-12); padding-bottom: var(--space-12); }
+.py-16 { padding-top: var(--space-16); padding-bottom: var(--space-16); }
+.py-24 { padding-top: var(--space-24); padding-bottom: var(--space-24); }
+
+.text-center {
+  text-align: center;
+}
+
+/* 7. Efeito de Scroll Reveal (Micro-interação Premium) */
+html.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+  will-change: transform, opacity;
+}
+
+html.reveal-ready .reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+

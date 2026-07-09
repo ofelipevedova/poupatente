@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Saiba o que pode e o que não pode ser patenteado no Brasil de acordo com a LPI. Guia completo para inventores e empresas.">
+  <title>O que pode e não pode ser patenteado no Brasil? | Poupatente</title>
+
+  <!-- SEO Meta Tags adicionais -->
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="O que pode e não pode ser patenteado no Brasil? | Poupatente">
+  <meta property="og:description" content="Guia prático sobre patenteabilidade no Brasil.">
+  <meta property="og:type" content="article">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Ponto de entrada CSS centralizador -->
+  <link class="main-css" rel="stylesheet" href="css/main.css">
+
+  <!-- Script Inline para evitar Flash of Unstyled Content (FOUC) de temas e habilitar fallback de JS -->
+  <script>
+    document.documentElement.classList.replace('no-js', 'js');
+    (function () {
+      const savedTheme = localStorage.getItem('theme-preference');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', initialTheme);
+    })();
+  </script>
+
+  <!-- Ponto de entrada JavaScript -->
+  <script src="js/main.js"></script>
+</head>
+<body>
+  <!-- Âncora nativa para o scroll suave voltar ao topo -->
+  <div id="top"></div>
+
+  <div class="layout-wrapper">
+    <!-- Header Principal (Idêntico à Home) -->
+    <header class="header" id="site-header">
+      <div class="container header-container">
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="Poupatente Home">
+          <img src="assets/images/logo-default.svg" alt="Poupatente" class="logo-default">
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav aria-label="Navegação Principal" style="height: 100%;">
+          <ul class="nav-list">
+            <li class="nav-item"><a href="index.html#inicio" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="index.html#sobre" class="nav-link">Sobre nós</a></li>
+            <li class="nav-item has-dropdown">
+              <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                <span>Patentes</span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <ul class="dropdown-menu">
+                <li><a href="index.html#patentes-invencao" class="dropdown-link">Invenção</a></li>
+                <li><a href="index.html#patentes-forma" class="dropdown-link">Forma</a></li>
+                <li><a href="index.html#patentes-desenho" class="dropdown-link">Desenho industrial</a></li>
+                <li><a href="index.html#patentes-protecao" class="dropdown-link">Proteção internacional PTC</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a href="index.html#marcas" class="nav-link">Marcas</a></li>
+            <li class="nav-item"><a href="insights.html" class="nav-link is-active">Insights</a></li>
+            <li class="nav-item"><a href="contato.html" class="nav-link">Contato</a></li>
+          </ul>
+        </nav>
+
+        <!-- Ações de Navegação -->
+        <div class="header-actions flex items-center gap-4" style="height: 100%;">
+          <a href="contato.html" class="btn btn-primary btn-header">
+            <span>Fale conosco</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+          </a>
+
+          <button id="hamburger-btn" class="hamburger" aria-label="Abrir menu de navegação" aria-expanded="false" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Menu de Navegação Lateral Mobile -->
+    <div id="mobile-menu" class="mobile-menu" aria-label="Menu móvel">
+      <a href="index.html#inicio" class="nav-link">Home</a>
+      <a href="index.html#sobre" class="nav-link">Sobre nós</a>
+      <div class="has-dropdown">
+        <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+          <span>Patentes</span>
+          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <ul class="dropdown-menu">
+          <li><a href="index.html#patentes-invencao" class="dropdown-link">Invenção</a></li>
+          <li><a href="index.html#patentes-forma" class="dropdown-link">Forma</a></li>
+          <li><a href="index.html#patentes-desenho" class="dropdown-link">Desenho industrial</a></li>
+          <li><a href="index.html#patentes-protecao" class="dropdown-link">Proteção internacional PTC</a></li>
+        </ul>
+      </div>
+      <a href="index.html#marcas" class="nav-link">Marcas</a>
+      <a href="insights.html" class="nav-link is-active">Insights</a>
+      <a href="contato.html" class="nav-link">Contato</a>
+      <a href="contato.html" class="btn btn-primary" style="margin-top: var(--space-4); justify-content: center;">
+        <span>Fale conosco</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="10"></circle>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Conteúdo Principal do Artigo -->
+    <main style="background-color: var(--bg-primary);">
+      
+      <!-- 1. Hero do Post (Título e Imagem Principal) -->
+      <section class="post-header-section reveal">
+        <div class="container">
+          <span class="post-header-category">Patentes</span>
+          <h1 class="post-header-title">O que pode e não pode ser patenteado no Brasil?</h1>
+          
+          <div class="post-featured-image-wrapper" style="margin-top: var(--space-8);">
+            <img src="assets/images/post-featured-circuit.png" alt="Mãos manipulando circuito eletrônico brilhante" class="post-featured-image">
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Barra de Metadados e Compartilhamento -->
+      <section class="post-meta-bar-section reveal">
+        <div class="container">
+          <div class="post-meta-bar-container">
+            <div class="post-meta-info">
+              <div class="post-meta-item">
+                <span class="post-meta-label">Escritor</span>
+                <span class="post-meta-value">Marcelo Bruno</span>
+              </div>
+              <div class="post-meta-item">
+                <span class="post-meta-label">Data de publicação</span>
+                <span class="post-meta-value">03 Jul 2026</span>
+              </div>
+            </div>
+            
+            <div class="post-actions-group">
+              <button class="post-action-btn" aria-label="Copiar link do post" title="Copiar link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </button>
+              <button class="post-action-btn" aria-label="Compartilhar por e-mail" title="Compartilhar por e-mail">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </button>
+              <button class="post-action-btn" aria-label="Imprimir página" title="Imprimir post">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Corpo de Conteúdo do Post -->
+      <section class="post-content-section">
+        <div class="post-content-container">
+          <div class="post-body">
+            
+            <div class="reveal">
+              <h2>Introduction</h2>
+              <p>
+                No Brasil, a Lei de Propriedade Industrial (Lei nº 9.279/96) estabelece regras bem claras sobre o que é passível de proteção por patente. Muitas ideias geniais de negócios falham no processo de registro por não compreenderem esses limites básicos, resultando em perda de tempo e dinheiro no INPI.
+              </p>
+              <p>
+                Para obter uma patente, o invento precisa atender cumulativamente a três requisitos fundamentais: novidade (deve ser desconhecido no mercado mundial), atividade inventiva (não pode ser uma associação óbvia para um técnico do setor) e aplicação industrial (precisa ser fabricável ou utilizável na indústria).
+              </p>
+            </div>
+
+            <!-- Imagem Secundária 1 -->
+            <figure class="reveal">
+              <img src="assets/images/post-design-team.png" alt="Equipe de desenvolvedores e engenheiros planejando produto">
+              <figcaption>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <span>Hugo Rocha, por meio do <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></span>
+              </figcaption>
+            </figure>
+
+            <div class="reveal">
+              <p>
+                Apesar de parecer simples, existem limites complexos sobre o que o legislador brasileiro resolveu proibir de ser patenteado. É fundamental saber separar o joio do trigo antes de desenhar um plano estratégico de proteção intelectual para sua organização.
+              </p>
+              <p>
+                Entre os itens proibidos no Brasil pela LPI (Art. 10), estão descobertas científicas e teorias puras, métodos matemáticos e planos de negócios comerciais. Isso impede a monopolização de regras gerais e métodos que deveriam ser livres.
+              </p>
+            </div>
+
+            <div class="reveal">
+              <h2>Software and tools</h2>
+              <p>
+                Os programas de computador (softwares puros), embora de altíssimo valor de mercado, não são patenteáveis no Brasil de forma isolada. Eles são protegidos pela Lei de Direitos Autorais de Programa de Computador. 
+              </p>
+              <p>
+                No entanto, se o software estiver atrelado a um hardware novo, gerando um efeito técnico físico no mundo real e resolvendo um problema técnico palpável de forma coordenada, o conjunto poderá ser passível de proteção de patente pelo INPI sob a categoria de invenção de sistema implementado por computador.
+              </p>
+            </div>
+
+            <div class="reveal">
+              <h2>Other resources</h2>
+              <p>
+                Segundo as regras do INPI brasileiro, o que NUNCA pode ser patenteado inclui:
+              </p>
+              <ol>
+                <li>Descobertas, teorias científicas e métodos matemáticos.</li>
+                <li>Concepções puramente abstratas, esquemas, planos, regras ou métodos comerciais e de jogos.</li>
+                <li>Técnicas cirúrgicas, terapêuticas ou métodos de diagnóstico aplicados no corpo humano ou animal.</li>
+              </ol>
+            </div>
+
+            <!-- Imagem Secundária 2 -->
+            <figure class="reveal">
+              <img src="assets/images/post-golden-retriever.png" alt="Golden Retriever amigável em ambiente de escritório">
+              <figcaption>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+                <span>Fotografia por: <a href="#credits">Mateusz da Silva</a></span>
+              </figcaption>
+            </figure>
+
+            <div class="reveal">
+              <p>
+                Também não são patenteáveis seres vivos naturais e materiais biológicos encontrados na natureza, mesmo que isolados de sua estrutura original. O legislador optou por proteger apenas criações que envolvam intervenção inventiva humana clara.
+              </p>
+              <p>
+                Ter uma assessoria especializada desde o início ajuda a mapear os ativos da sua empresa e escolher a via adequada de registro (seja patente de invenção, modelo de utilidade, registro de software ou desenho industrial). Isso economiza capital precioso e acelera a escalabilidade e a proteção do seu negócio de ponta a ponta.
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Seção Mais do nosso blog -->
+      <section class="more-posts-section">
+        <div class="container">
+          <div class="more-posts-container">
+            <!-- Coluna Esquerda: Chamada -->
+            <div class="more-posts-sidebar reveal">
+              <span class="badge">Blog</span>
+              <h2 class="more-posts-title">Mais do nosso blog</h2>
+              <p class="more-posts-desc">As últimas notícias, tecnologias e recursos do setor.</p>
+              <a href="insights.html" class="btn btn-primary" style="margin-top: var(--space-4);">Ver tudo</a>
+            </div>
+            
+            <!-- Coluna Direita: Cards Recomendados -->
+            <div class="more-posts-grid">
+              
+              <!-- Card Recomendado 1 -->
+              <article class="post-card reveal" data-category="marcas" data-date="2026-06-18">
+                <a href="#post-3" class="post-card-link">
+                  <div class="post-card-image-wrapper">
+                    <img src="assets/images/post-hand.png" alt="Como proteger sua marca no mercado digital moderno" class="post-card-image">
+                  </div>
+                  <div class="post-card-content">
+                    <span class="post-card-category">Marcas</span>
+                    <h3 class="post-card-title">
+                      <span title="Como proteger sua marca no mercado digital moderno">Como proteger sua marca no mercado digital moderno</span>
+                      <svg class="post-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </h3>
+                    <p class="post-card-description">Entenda os passos fundamentais para garantir a exclusividade do nome da sua empresa na internet.</p>
+                  </div>
+                </a>
+              </article>
+
+              <!-- Card Recomendado 2 -->
+              <article class="post-card reveal" data-category="inovacao" data-date="2026-06-25">
+                <a href="#post-2" class="post-card-link">
+                  <div class="post-card-image-wrapper">
+                    <img src="assets/images/post-laptop.png" alt="O papel da propriedade industrial na inovação tecnológica" class="post-card-image">
+                  </div>
+                  <div class="post-card-content">
+                    <span class="post-card-category">Inovação</span>
+                    <h3 class="post-card-title">
+                      <span title="O papel da propriedade industrial na inovação tecnológica">O papel da propriedade industrial na inovação tecnológica</span>
+                      <svg class="post-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </h3>
+                    <p class="post-card-description">Como as novas tecnologias e o registro de patentes impulsionam o crescimento das empresas inovadoras.</p>
+                  </div>
+                </a>
+              </article>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Premium -->
+    <footer class="footer">
+      <div class="footer-card">
+        <div class="footer-card-content">
+          
+          <!-- Cabeçalho do Card (Logo, Redes e Botão Voltar ao Topo) -->
+          <div class="footer-card-header">
+            <div class="footer-brand-socials">
+              <a href="index.html" class="footer-logo-link" aria-label="Poupatente Home">
+                <img src="assets/images/logo-default.svg" alt="Poupatente" class="footer-logo">
+              </a>
+              <div class="footer-socials">
+                <a href="https://linkedin.com" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                    <rect x="2" y="9" width="4" height="12"></rect>
+                    <circle cx="4" cy="4" r="2"></circle>
+                  </svg>
+                </a>
+                <a href="https://instagram.com" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                  </svg>
+                </a>
+                <a href="https://facebook.com" class="social-btn" aria-label="Facebook" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+            
+            <a href="#top" class="back-to-top-btn" id="back-to-top" aria-label="Voltar ao topo">
+              <span>Voltar ao topo</span>
+              <span class="arrow-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="19" x2="12" y2="5"></line>
+                  <polyline points="5 12 12 5 19 12"></polyline>
+                </svg>
+              </span>
+            </a>
+          </div>
+
+          <hr class="footer-divider">
+
+          <!-- Corpo do Footer (Descrição, Contatos e Menus) -->
+          <div class="footer-card-body">
+            <!-- Coluna 1: Descrição e Contatos -->
+            <div class="flex flex-col gap-6" style="justify-content: space-between; height: 100%;">
+              <div>
+                <p class="footer-description">
+                  Somos uma agência de patentes especializada, com 25 anos de trajetória. Procuramos simplificar o complexo sem perder rigor técnico, oferecendo suporte ponta a ponta para cada fase do ciclo da vida da patente do início ao fim.
+                </p>
+              </div>
+              
+              <div class="footer-contact-section">
+                <h4 class="footer-section-title">Fale com a Poupatente</h4>
+                <div class="footer-contact-grid">
+                  <div class="contact-box">
+                    <span class="contact-box-label">CONTATO</span>
+                    <a href="tel:+5511993532618" class="contact-box-value">+55 (11) 9.9353-2618</a>
+                  </div>
+                  <div class="contact-box">
+                    <span class="contact-box-label">EMAIL</span>
+                    <a href="mailto:m@poupatente.com.br" class="contact-box-value">m@poupatente.com.br</a>
+                  </div>
+                  <div class="contact-box">
+                    <span class="contact-box-label">Rua Pio XII 414 unit 302, 01322-030, São Paulo</span>
+                    <a href="https://maps.google.com" target="_blank" rel="noopener" class="contact-box-link">Abrir no mapa</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Coluna 2: Menu Geral -->
+            <div class="footer-menu-col">
+              <h4 class="footer-section-title">Menu</h4>
+              <ul class="footer-menu-links">
+                <li><a href="index.html#inicio">Home</a></li>
+                <li><a href="index.html#sobre">Sobre nós</a></li>
+                <li><a href="index.html#patentes-invencao">Patentes</a></li>
+                <li><a href="index.html#marcas">Marcas</a></li>
+                <li><a href="insights.html">Insights</a></li>
+                <li><a href="index.html#contato">Contato</a></li>
+              </ul>
+            </div>
+
+            <!-- Coluna 3: Soluções -->
+            <div class="footer-menu-col">
+              <h4 class="footer-section-title">Soluções</h4>
+              <ul class="footer-menu-links">
+                <li><a href="index.html#patentes-invencao">Invenção</a></li>
+                <li><a href="index.html#patentes-forma">Modelo de utilidade</a></li>
+                <li><a href="index.html#patentes-desenho">Desenho industrial</a></li>
+                <li><a href="index.html#patentes-protecao">Proteção internacional PTC</a></li>
+                <li><a href="index.html#marcas">Registro de Marca</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <hr class="footer-divider">
+
+          <!-- Rodapé do Card (Copyright e Créditos) -->
+          <div class="footer-card-footer">
+            <div class="footer-copyright">
+              &copy; 2026 Poupatente. Todos os direitos reservados.
+            </div>
+            <div class="footer-credits">
+              <span>Crafted by:</span>
+              <a href="https://vulpistudio.com" target="_blank" rel="noopener" class="vulpi-logo" aria-label="Vulpi Studio Website">
+                <img src="assets/images/vulpistudio-dark.svg" alt="vulpistudio" style="height: 24px; width: auto; display: block;">
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </footer>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Pastas do Sistema
+.DS_Store
+Thumbs.db
+db.json
+
+# IDE / Editores
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# Logs e Dependências
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Pasta de Builds (caso decida usar futuramente)
+dist/
+build/
+out/

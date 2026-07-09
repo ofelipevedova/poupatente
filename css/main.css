@@ -1,0 +1,9 @@
+/* Ponto de Entrada Centralizador de Estilos */
+
+@import "variables.css";
+@import "base.css";
+@import "layout.css";
+@import "components.css";
+@import "home.css";
+@import "post.css";
+@import "contact.css";
