@@ -32,6 +32,13 @@
   border-bottom: none;
 }
 
+@media (max-width: 767px) {
+  .hero-block {
+    padding-top: 36px;
+    align-items: flex-start;
+  }
+}
+
 /* Fundo animado de pontos (grade "dunas de deserto") — atrás de todo o conteúdo do Hero */
 .hero-dots-canvas {
   position: absolute;
@@ -63,6 +70,16 @@
   align-items: center;
   gap: var(--space-3);
   margin-bottom: var(--space-4);
+}
+
+@media (max-width: 767px) {
+  .hero-badge-wrapper {
+    align-items: flex-start;
+  }
+
+  .badge-dot-wrapper {
+    margin-top: 2px;
+  }
 }
 
 .badge-dot-wrapper {
@@ -175,6 +192,14 @@
   height: 100%;
 }
 
+@media (max-width: 991px) {
+  /* Abaixo do grid 3 colunas do desktop, o scroll indicator vem visualmente
+     depois do texto/botões (a coluna de conteúdo mantém a ordem 0 padrão). */
+  .hero-scroll-col {
+    order: 1;
+  }
+}
+
 .hero-scroll-indicator {
   display: flex;
   align-items: center;
@@ -274,6 +299,18 @@
   flex-wrap: wrap;
 }
 
+@media (max-width: 767px) {
+  .hero-cta-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-cta-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* Customizações do botão com o componente padrão */
 .btn-hero-cta {
   padding: 0.85rem 1.8rem;
@@ -304,21 +341,6 @@
 
 .btn-hero-cta:hover .arrow-circle svg {
   transform: rotate(45deg);
-}
-
-.hero-desc-text {
-  font-size: clamp(14px, 1.8vw, 15px);
-  line-height: 1.625;
-  color: var(--text-secondary);
-  margin-bottom: var(--space-8);
-  font-weight: var(--weight-regular);
-}
-
-.hero-cta-buttons {
-  display: flex;
-  gap: var(--space-4);
-  align-items: center;
-  flex-wrap: wrap;
 }
 
 .btn-hero-cta {
@@ -389,17 +411,23 @@
   box-shadow: 0 0 0 4px #e5e9eb;
 }
 
-/* Modificações específicas para a cápsula e botão Fale Conosco do Header */
+/* Modificações específicas para a cápsula e botão Fale Conosco do Header
+   (display fica a cargo de components.css, que oculta no mobile) */
 .header .btn-header {
   background-color: var(--accent);
   color: white !important;
   padding: 8px 16px;
   font-size: var(--text-xs);
-  display: inline-flex;
   align-items: center;
   gap: 8px;
   border-radius: var(--radius-full);
   transition: all var(--transition-normal);
+}
+
+@media (min-width: 768px) {
+  .header .btn-header {
+    display: inline-flex;
+  }
 }
 
 .header .btn-header svg {

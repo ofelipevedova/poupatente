@@ -62,13 +62,20 @@
   box-shadow: 0 0 0 4px #e5e9eb;
 }
 
-/* Ocultar botão de contato do Header no mobile */
-.header-actions .btn-header {
+/* Ocultar botão de contato e seletor de idioma do Header no mobile:
+   no mobile eles já existem dentro do menu lateral (#mobile-menu), então o
+   header enxuto mostra apenas logo + hambúrguer. */
+.header-actions .btn-header,
+.header-actions .lang-switcher {
   display: none;
 }
 
 @media (min-width: 768px) {
   .header-actions .btn-header {
+    display: inline-flex;
+  }
+
+  .header-actions .lang-switcher {
     display: inline-flex;
   }
 }
@@ -322,16 +329,21 @@
 
 /* 5. Hamburguer Menu (Mobile) */
 .hamburger {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  width: 1.5rem;
-  height: 1.25rem;
   background: transparent;
   border: none;
+  border-radius: var(--radius-full);
+  width: 2.5rem;
+  height: 2.5rem;
   cursor: pointer;
   padding: 0;
+  transition: background-color var(--transition-fast);
   z-index: var(--z-mobile-menu-toggle);
+}
+
+.hamburger:hover {
+  background-color: var(--bg-tertiary);
 }
 
 @media (min-width: 768px) {
@@ -341,16 +353,30 @@
 }
 
 .hamburger span {
-  width: 1.5rem;
-  height: 2px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.375rem;
+  height: 2.5px;
   background-color: var(--text-primary);
   border-radius: var(--radius-full);
   transition: transform var(--transition-normal), opacity var(--transition-normal);
-  transform-origin: 1px;
+}
+
+.hamburger span:first-child {
+  transform: translate(-50%, -50%) translateY(-6px);
+}
+
+.hamburger span:nth-child(2) {
+  transform: translate(-50%, -50%);
+}
+
+.hamburger span:last-child {
+  transform: translate(-50%, -50%) translateY(6px);
 }
 
 .hamburger.is-active span:first-child {
-  transform: rotate(45deg);
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .hamburger.is-active span:nth-child(2) {
@@ -358,7 +384,7 @@
 }
 
 .hamburger.is-active span:last-child {
-  transform: rotate(-45deg);
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 /* 6. Mobile Nav Overlay */
