@@ -862,6 +862,20 @@
   margin-bottom: 0;
 }
 
+@media (max-width: 767px) {
+  /* Os cards usam flex:N inline (proporção de largura no desktop); no mobile
+     isso os espreme numa única linha em vez de quebrar. !important necessário
+     para vencer o style inline e empilhar um card abaixo do outro. */
+  .bento-row {
+    flex-direction: column;
+  }
+
+  .bento-card {
+    flex: 1 1 auto !important;
+    width: 100%;
+  }
+}
+
 .bento-card {
   flex: 1 1 260px;
   border-radius: var(--radius-xl);
