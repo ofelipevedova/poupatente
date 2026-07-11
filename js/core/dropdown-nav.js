@@ -126,79 +126,58 @@ function initNavigation() {
   const navLinks = document.querySelectorAll('.nav-list .nav-link, .mobile-menu .nav-link');
   const dropdownLinks = document.querySelectorAll('.dropdown-menu .dropdown-link');
 
-  const pathname = window.location.pathname;
-  const isInsightsPage = pathname.includes('insights.html');
+  // Identifica a página atual pelo nome do arquivo (vazio = raiz = home).
+  // insight-post pertence à seção Insights, então herda o item ativo dela.
+  const page = window.location.pathname.split('/').pop() || 'index.html';
+  const currentPage = page === 'insight-post.html' ? 'insights.html' : page;
+  const isSubPage = currentPage !== 'index.html';
 
   const setActiveLink = (targetHref) => {
     if (!targetHref) return;
 
+    // Coleta TODOS os links correspondentes (menu desktop E menu mobile) —
+    // marcar só um deles deixava o outro menu sem o item selecionado.
+    const matchesHref = (link) => link.getAttribute('href') === targetHref;
+    const matchedDropdowns = Array.from(dropdownLinks).filter(matchesHref);
+    const matchedNavs = Array.from(navLinks).filter(matchesHref);
+
+    // Âncoras sem item de menu correspondente (ex: #top do "voltar ao topo")
+    // não devem limpar a seleção atual.
+    if (!matchedDropdowns.length && !matchedNavs.length) return;
+
     navLinks.forEach(link => link.classList.remove('is-active'));
     dropdownLinks.forEach(link => link.classList.remove('is-active'));
 
-    let matchedLink = null;
-
-    dropdownLinks.forEach(link => {
-      if (link.getAttribute('href') === targetHref) {
-        matchedLink = link;
-      }
-    });
-
-    if (matchedLink) {
-      matchedLink.classList.add('is-active');
-      const dropdownParent = matchedLink.closest('.has-dropdown');
-      if (dropdownParent) {
-        const toggleBtn = dropdownParent.querySelector('.dropdown-toggle');
+    if (matchedDropdowns.length) {
+      matchedDropdowns.forEach(link => {
+        link.classList.add('is-active');
+        const dropdownParent = link.closest('.has-dropdown');
+        const toggleBtn = dropdownParent && dropdownParent.querySelector('.dropdown-toggle');
         if (toggleBtn) {
           toggleBtn.classList.add('is-active');
         }
-      }
+      });
       return;
     }
 
-    navLinks.forEach(link => {
-      if (link.getAttribute('href') === targetHref) {
-        matchedLink = link;
-      }
-    });
-
-    if (matchedLink) {
-      matchedLink.classList.add('is-active');
-    }
+    matchedNavs.forEach(link => link.classList.add('is-active'));
   };
 
-  navLinks.forEach(link => {
-    if (link.classList.contains('dropdown-toggle')) return;
-
-    link.addEventListener('click', () => {
-      const href = link.getAttribute('href');
-      if (href && href.startsWith('#') && !isInsightsPage) {
-        setActiveLink(href);
-      }
-    });
-  });
-
-  dropdownLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      const href = link.getAttribute('href');
-      if (href && href.startsWith('#') && !isInsightsPage) {
-        setActiveLink(href);
-      }
-    });
-  });
-
+  // Nas páginas internas o item ativo é fixo (a própria página); a ativação por
+  // âncora (#...) só faz sentido na home, que navega por seções.
   document.addEventListener('click', (e) => {
     const anchor = e.target.closest('a');
     if (anchor) {
       const href = anchor.getAttribute('href');
-      if (href && href.startsWith('#') && !isInsightsPage) {
+      if (href && href.startsWith('#') && !isSubPage) {
         setActiveLink(href);
       }
     }
   });
 
   const handleInitialNavigationState = () => {
-    if (isInsightsPage) {
-      setActiveLink('insights.html');
+    if (isSubPage) {
+      setActiveLink(currentPage);
       return;
     }
 
@@ -206,14 +185,11 @@ function initNavigation() {
     if (currentHash) {
       setActiveLink(currentHash);
     } else {
-      const isHomePage = pathname.includes('index.html') || pathname.endsWith('/') || pathname === '';
-      if (isHomePage) {
-        setActiveLink('#inicio');
-      }
+      setActiveLink('#inicio');
     }
   };
 
-  if (!isInsightsPage) {
+  if (!isSubPage) {
     window.addEventListener('hashchange', handleInitialNavigationState);
   }
 

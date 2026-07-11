@@ -4,7 +4,10 @@
   "description": "Website minimalista, moderno e estático puro para o Poupatente.",
   "main": "js/main.js",
   "scripts": {
-    "dev": "npx live-server --port=3000 --browser"
+    "build": "eleventy",
+    "clean": "node scripts/clean.js",
+    "dev": "eleventy --serve",
+    "validate": "npm run build && node scripts/validate.js"
   },
   "keywords": [
     "static",
@@ -14,5 +17,8 @@
     "css-variables"
   ],
   "author": "",
-  "license": "ISC"
+  "license": "ISC",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.6"
+  }
 }

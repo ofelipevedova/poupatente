@@ -1,0 +1,314 @@
+---
+title: "Insights - Poupatente"
+permalink: insights.html
+description: "Recursos e insights da Poupatente. Fique por dentro de patentes, propriedade industrial e inovação tecnológica."
+---
+{% include "head.njk" %}
+<body>
+  <div id="top"></div>
+
+  <!-- Layout Wrapper -->
+  <div class="layout-wrapper">
+
+    <!-- Cabeçalho (Header) -->
+    {% include "header.njk" %}
+
+    <!-- Sombra atrás do drawer do menu mobile -->
+    {% include "mobile-menu.njk" %}
+    <!-- Conteúdo Principal -->
+    <main>
+      <!-- Seção de Recursos e Insights -->
+      <section id="insights-section" class="py-12" style="background-color: var(--bg-primary);">
+        <div class="container">
+          <!-- Cabeçalho da Seção -->
+          <div style="margin-bottom: var(--space-12);" class="reveal">
+            <span class="badge" style="margin-bottom: var(--space-4);">Nosso blog</span>
+            <h1 class="gradient-text" style="font-size: var(--text-4xl); font-weight: var(--weight-bold); letter-spacing: -0.04em; margin-bottom: var(--space-3); line-height: 1.1;">
+              Recursos e insights
+            </h1>
+            <p style="font-size: var(--text-lg); color: var(--text-secondary); max-width: 600px; margin: 0;">
+              As últimas notícias do setor, entrevistas, tecnologias e recursos.
+            </p>
+          </div>
+
+          <!-- Card de Post Destaque (Mais Recente) -->
+          <article class="featured-post-card reveal">
+            <a href="insight-post.html" class="featured-post-link-wrapper" aria-label="Ler post destaque: Aprimore suas habilidades de design: Desenvolva um 'olhar' para o design">
+              <!-- Imagem de Fundo e Overlay -->
+              <div class="featured-post-image-wrapper">
+                <img src="assets/images/featured-post.png" alt="Aprimore suas habilidades de design: Desenvolva um 'olhar' para o design" class="featured-post-image">
+                <div class="featured-post-overlay"></div>
+              </div>
+              
+              <!-- Conteúdo Sobreposto -->
+              <div class="featured-post-content">
+                <!-- Título e Descrição -->
+                <div class="featured-post-header">
+                  <div class="featured-post-title-row">
+                    <h2 class="featured-post-title">Aprimore suas habilidades de design: Desenvolva um "olhar" para o design</h2>
+                    <span class="featured-post-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    </span>
+                  </div>
+                  <p class="featured-post-description">Ferramentas e tendências mudam, mas um bom design é atemporal. Aprenda a desenvolver rapidamente um "olhar" para o design.</p>
+                </div>
+                
+                <!-- Metadados do Rodapé -->
+                <div class="featured-post-footer">
+                  <div class="featured-post-meta-group">
+                    <div class="featured-post-meta-item">
+                      <span class="meta-label">Data de publicação</span>
+                      <span class="meta-value">10 de Abril de 2026</span>
+                    </div>
+                    <div class="featured-post-meta-item">
+                      <span class="meta-label">Tempo de leitura</span>
+                      <span class="meta-value">5 min de leitura</span>
+                    </div>
+                  </div>
+                  
+                  <div class="featured-post-tags">
+                    <span class="meta-label">Categoria</span>
+                    <div class="flex gap-2" style="margin-top: 4px;">
+                      <span class="post-tag">Patentes</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </article>
+
+          <!-- Separador Espacial -->
+          <div style="margin-top: var(--space-16);"></div>
+
+          <!-- Componente de Abas e Filtros (Fiel à imagem) -->
+          <div class="posts-filter-container reveal">
+            <div class="tabs-wrapper">
+              <nav class="tabs-nav" aria-label="Categorias de publicações">
+                <button class="tab-button is-active" data-category="todos">Todos</button>
+                <button class="tab-button" data-category="cases">Cases</button>
+                <button class="tab-button" data-category="desenho-industrial">Desenho industrial</button>
+                <button class="tab-button" data-category="inovacao">Inovação</button>
+                <button class="tab-button" data-category="marcas">Marcas</button>
+                <button class="tab-button" data-category="patentes">Patentes</button>
+              </nav>
+            </div>
+            
+            <div class="sort-wrapper">
+              <!-- Dropdown customizado (mesmo padrão do seletor de DDI do contato);
+                   o select nativo fica escondido só como portador do valor para o initPostsFilter() -->
+              <div class="custom-select-wrapper" id="sort-dropdown">
+                <select id="posts-sort" class="sort-select" aria-label="Ordenar publicações" hidden>
+                  <option value="recentes">Mais recente</option>
+                  <option value="antigas">Mais antigo</option>
+                </select>
+                <button type="button" class="sort-select-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Ordenar publicações">
+                  <span class="sort-select-label">Mais recente</span>
+                  <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </button>
+                <ul class="sort-select-menu" role="listbox" aria-label="Ordenar publicações">
+                  <li><button type="button" class="sort-select-option is-selected" role="option" aria-selected="true" data-value="recentes">Mais recente</button></li>
+                  <li><button type="button" class="sort-select-option" role="option" aria-selected="false" data-value="antigas">Mais antigo</button></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Grid de Posts -->
+          <div class="posts-grid" id="insights-grid">
+            
+            <!-- Card de Post 1 (Laptop) -->
+            <article class="post-card reveal" data-category="patentes" data-date="2026-07-01">
+              <a href="insight-post.html" class="post-card-link">
+                <div class="post-card-image-wrapper">
+                  <img src="assets/images/post-laptop.png" alt="Patente de invenção vs Modelo de utilidade: Qual escolher?" class="post-card-image">
+                </div>
+                <div class="post-card-content">
+                  <span class="post-card-category">Patente</span>
+                  <h3 class="post-card-title">
+                    <span title="Patente de invenção vs Modelo de utilidade: Qual escolher?">Patente de invenção vs Modelo de utilidade: Qual escolher?</span>
+                    <svg class="post-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </h3>
+                  <p class="post-card-description">Existem dois tipos principais de patentes no Brasil: patente de invenção e modelo de utilidade.</p>
+                </div>
+              </a>
+            </article>
+
+            <!-- Card de Post 2 (Network) -->
+            <article class="post-card reveal" data-category="inovacao" data-date="2026-06-25">
+              <a href="#post-2" class="post-card-link">
+                <div class="post-card-image-wrapper">
+                  <img src="assets/images/post-network.png" alt="O papel da propriedade industrial na inovação tecnológica" class="post-card-image">
+                </div>
+                <div class="post-card-content">
+                  <span class="post-card-category">Inovação</span>
+                  <h3 class="post-card-title">
+                    <span title="O papel da propriedade industrial na inovação tecnológica">O papel da propriedade industrial na inovação tecnológica</span>
+                    <svg class="post-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </h3>
+                  <p class="post-card-description">Como as novas tecnologias e o registro de patentes impulsionam o crescimento das empresas inovadoras.</p>
+                </div>
+              </a>
+            </article>
+
+            <!-- Card de Post 3 (Mão Robótica) -->
+            <article class="post-card reveal" data-category="marcas" data-date="2026-06-18">
+              <a href="#post-3" class="post-card-link">
+                <div class="post-card-image-wrapper">
+                  <img src="assets/images/post-hand.png" alt="Como proteger sua marca no mercado digital moderno" class="post-card-image">
+                </div>
+                <div class="post-card-content">
+                  <span class="post-card-category">Marcas</span>
+                  <h3 class="post-card-title">
+                    <span title="Como proteger sua marca no mercado digital moderno">Como proteger sua marca no mercado digital moderno</span>
+                    <svg class="post-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </h3>
+                  <p class="post-card-description">Entenda os passos fundamentais para garantir a exclusividade do nome da sua empresa na internet.</p>
+                </div>
+              </a>
+            </article>
+
+            <!-- Card de Post 4 (Marcas - Laptop) -->
+            <article class="post-card reveal" data-category="marcas" data-date="2026-06-10">
+              <a href="#post-4" class="post-card-link">
+                <div class="post-card-image-wrapper">
+                  <img src="assets/images/post-laptop.png" alt="Registro de marca: O guia definitivo para startups" class="post-card-image">
+                </div>
+                <div class="post-card-content">
+                  <span class="post-card-category">Marcas</span>
+                  <h3 class="post-card-title">
+                    <span title="Registro de marca: O guia definitivo para startups">Registro de marca: O guia definitivo para startups</span>
+                    <svg class="post-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </h3>
+                  <p class="post-card-description">Tudo o que você precisa saber para registrar a marca do seu negócio e evitar dores de cabeça jurídicas.</p>
+                </div>
+              </a>
+            </article>
+
+            <!-- Card de Post 5 (Direito Industrial - Network) -->
+            <article class="post-card reveal" data-category="desenho-industrial" data-date="2026-06-05">
+              <a href="insight-post.html" class="post-card-link">
+                <div class="post-card-image-wrapper">
+                  <img src="assets/images/post-network.png" alt="O que é Desenho Industrial e como ele protege sua empresa" class="post-card-image">
+                </div>
+                <div class="post-card-content">
+                  <span class="post-card-category">Desenho industrial</span>
+                  <h3 class="post-card-title">
+                    <span title="O que é Desenho Industrial e como ele protege sua empresa">O que é Desenho Industrial e como ele protege sua empresa</span>
+                    <svg class="post-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </h3>
+                  <p class="post-card-description">Entenda os pilares do desenho industrial e a importância de salvaguardar o design e o visual dos seus produtos.</p>
+                </div>
+              </a>
+            </article>
+
+            <!-- Card de Post 6 (Cases - Hand) -->
+            <article class="post-card reveal" data-category="cases" data-date="2026-05-28">
+              <a href="#post-6" class="post-card-link">
+                <div class="post-card-image-wrapper">
+                  <img src="assets/images/post-hand.png" alt="Case de Sucesso: Como a TechInova protegeu sua tecnologia" class="post-card-image">
+                </div>
+                <div class="post-card-content">
+                  <span class="post-card-category">Cases</span>
+                  <h3 class="post-card-title">
+                    <span title="Case de Sucesso: Como a TechInova protegeu sua tecnologia">Case de Sucesso: Como a TechInova protegeu sua tecnologia</span>
+                    <svg class="post-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </h3>
+                  <p class="post-card-description">Uma análise detalhada de como o registro correto de patentes evitou a cópia de um produto revolucionário.</p>
+                </div>
+              </a>
+            </article>
+
+            <!-- Card de Post 7 (Patentes - Network) -->
+            <article class="post-card reveal" data-category="patentes" data-date="2026-05-20">
+              <a href="#post-7" class="post-card-link">
+                <div class="post-card-image-wrapper">
+                  <img src="assets/images/post-network.png" alt="Patentes verdes: Incentivos para tecnologias sustentáveis" class="post-card-image">
+                </div>
+                <div class="post-card-content">
+                  <span class="post-card-category">Patente</span>
+                  <h3 class="post-card-title">
+                    <span title="Patentes verdes: Incentivos para tecnologias sustentáveis">Patentes verdes: Incentivos para tecnologias sustentáveis</span>
+                    <svg class="post-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </h3>
+                  <p class="post-card-description">Saiba como o INPI prioriza o exame de patentes que trazem soluções ecológicas e sustentáveis ao mercado.</p>
+                </div>
+              </a>
+            </article>
+
+            <!-- Card de Post 8 (Inovação - Laptop) -->
+            <article class="post-card reveal" data-category="inovacao" data-date="2026-05-12">
+              <a href="#post-8" class="post-card-link">
+                <div class="post-card-image-wrapper">
+                  <img src="assets/images/post-laptop.png" alt="Inteligência Artificial e a autoria de patentes no Brasil" class="post-card-image">
+                </div>
+                <div class="post-card-content">
+                  <span class="post-card-category">Inovação</span>
+                  <h3 class="post-card-title">
+                    <span title="Inteligência Artificial e a autoria de patentes no Brasil">Inteligência Artificial e a autoria de patentes no Brasil</span>
+                    <svg class="post-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </h3>
+                  <p class="post-card-description">Os desafios jurídicos e as discussões atuais sobre se uma IA pode ser considerada inventora de uma patente.</p>
+                </div>
+              </a>
+            </article>
+
+            <!-- Card de Post 9 (Cases - Hand) -->
+            <article class="post-card reveal" data-category="cases" data-date="2026-05-02">
+              <a href="#post-9" class="post-card-link">
+                <div class="post-card-image-wrapper">
+                  <img src="assets/images/post-hand.png" alt="Case de Sucesso: A internacionalização da marca Poupatente" class="post-card-image">
+                </div>
+                <div class="post-card-content">
+                  <span class="post-card-category">Cases</span>
+                  <h3 class="post-card-title">
+                    <span title="Case de Sucesso: A internacionalização da marca Poupatente">Case de Sucesso: A internacionalização da marca Poupatente</span>
+                    <svg class="post-card-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <line x1="7" y1="17" x2="17" y2="7"></line>
+                      <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                  </h3>
+                  <p class="post-card-description">Como estruturamos a expansão internacional e a proteção de propriedade intelectual em múltiplos continentes.</p>
+                </div>
+              </a>
+            </article>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    {% include "footer.njk" %}
+  </div>
+
+</body>
+</html>

@@ -1,52 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Poupatente - Plataforma digital minimalista e moderna. Desenvolvida com o máximo de performance e acessibilidade.">
   <title>Poupatente | Experiência Digital Minimalista</title>
-
-  <!-- SEO Meta Tags adicionais -->
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Poupatente | Experiência Digital Minimalista">
   <meta property="og:description" content="Plataforma digital moderna e fluida desenvolvida com as melhores práticas de frontend.">
   <meta property="og:type" content="website">
 
-  <!-- Google Fonts - Otimização com Preconnect (Design System) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link class="main-css" rel="stylesheet" href="/css/main.css">
 
-  <!-- Ponto de entrada CSS centralizador -->
-  <link class="main-css" rel="stylesheet" href="css/main.css">
-
-  <!-- Script Inline para evitar Flash of Unstyled Content (FOUC) de temas e habilitar fallback de JS (Prática Sênior) -->
   <script>
     document.documentElement.classList.replace('no-js', 'js');
-    (function () {
+    (() => {
       const savedTheme = localStorage.getItem('theme-preference');
       const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', initialTheme);
+      document.documentElement.setAttribute('data-theme', savedTheme || (systemPrefersDark ? 'dark' : 'light'));
     })();
   </script>
 
-  <!-- Bibliotecas de Animação GSAP & ScrollTrigger -->
+  
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-  <!-- Anime.js (SplitText): usado para a animação de entrada por palavra do título do Hero -->
+  
   <script src="https://cdn.jsdelivr.net/npm/animejs/dist/bundles/anime.umd.min.js"></script>
 
-  <!-- Scripts por responsabilidade (ordem importa: definem funções globais chamadas por main.js) -->
-  <script src="js/core/dropdown-nav.js"></script>
-  <script src="js/core/forms-modal.js"></script>
-  <script src="js/animations/home-gsap.js"></script>
-  <script src="js/animations/hero-dots.js"></script>
-
-  <!-- Ponto de entrada JavaScript (orquestrador) -->
-  <script src="js/main.js"></script>
+  <script src="/js/core/page-transitions.js"></script>
+  <script src="/js/core/dropdown-nav.js"></script>
+  <script src="/js/core/content.js"></script>
+  <script src="/js/core/dropdowns.js"></script>
+  <script src="/js/core/contact-form.js"></script>
+  <script src="/js/core/language.js"></script>
+  <script src="/js/core/assessment-modal.js"></script>
+  <script src="/js/animations/home-gsap.js"></script>
+  <script src="/js/animations/hero-dots.js"></script>
+  <script src="/js/main.js"></script>
 </head>
+
 <body>
   <div id="top"></div>
 
@@ -55,7 +50,7 @@
     <header class="header" id="site-header">
       <div class="container header-container">
         <!-- Logo -->
-        <a href="#" class="logo" aria-label="Poupatente Home">
+        <a href="index.html" class="logo" aria-label="Poupatente Home">
           <img src="assets/images/logo-default.svg" alt="Poupatente" class="logo-default">
         </a>
 
@@ -63,13 +58,13 @@
         <nav aria-label="Navegação Principal" class="h-full">
           <ul class="nav-list">
             <li class="nav-item">
-              <a href="#inicio" class="nav-link">
+              <a href="index.html" class="nav-link">
                 <span class="lang-pt">Home</span>
                 <span class="lang-en">Home</span>
               </a>
             </li>
             <li class="nav-item">
-              <a href="#sobre" class="nav-link">
+              <a href="sobre.html" class="nav-link">
                 <span class="lang-pt">Sobre nós</span>
                 <span class="lang-en">About us</span>
               </a>
@@ -84,27 +79,21 @@
               </button>
               <ul class="dropdown-menu">
                 <li>
-                  <a href="#patentes-invencao" class="dropdown-link">
+                  <a href="index.html#patentes-invencao" class="dropdown-link">
                     <span class="lang-pt">Patentes de Invenção</span>
                     <span class="lang-en">Invention Patents</span>
                   </a>
                 </li>
                 <li>
-                  <a href="#patentes-desenho" class="dropdown-link">
+                  <a href="index.html#patentes-desenho" class="dropdown-link">
                     <span class="lang-pt">Patentes de Desenho</span>
                     <span class="lang-en">Design Patents</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#marcas" class="dropdown-link">
-                    <span class="lang-pt">Marcas</span>
-                    <span class="lang-en">Trademarks</span>
                   </a>
                 </li>
               </ul>
             </li>
             <li class="nav-item">
-              <a href="#marcas" class="nav-link">
+              <a href="index.html#marcas" class="nav-link">
                 <span class="lang-pt">Marcas</span>
                 <span class="lang-en">Trademarks</span>
               </a>
@@ -134,14 +123,14 @@
           </div>
 
           <!-- Botão Fale Conosco (Desktop) -->
-          <button class="btn btn-primary btn-header" data-open-modal="assessment-modal">
+          <a href="contato.html" class="btn btn-primary btn-header">
             <span class="lang-pt">Fale conosco</span>
             <span class="lang-en">Contact us</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
-          </button>
+          </a>
 
           <!-- Botão Hambúrguer Mobile -->
           <button id="hamburger-btn" class="hamburger" aria-label="Abrir menu de navegação" aria-expanded="false" type="button">
@@ -152,6 +141,8 @@
         </div>
       </div>
     </header>
+
+
 
     <!-- Sombra atrás do drawer do menu mobile -->
     <div id="mobile-menu-backdrop" class="mobile-menu-backdrop" aria-hidden="true"></div>
@@ -169,15 +160,15 @@
         </div>
       </div>
 
-      <a href="#inicio" class="nav-link">
+      <a href="index.html" class="nav-link">
         <span class="lang-pt">Home</span>
         <span class="lang-en">Home</span>
       </a>
-      <a href="#sobre" class="nav-link">
+      <a href="sobre.html" class="nav-link">
         <span class="lang-pt">Sobre nós</span>
         <span class="lang-en">About us</span>
       </a>
-      
+
       <!-- Acordeão de Patentes no Mobile -->
       <div class="has-dropdown">
         <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
@@ -189,27 +180,21 @@
         </button>
         <ul class="dropdown-menu">
           <li>
-            <a href="#patentes-invencao" class="dropdown-link">
+            <a href="index.html#patentes-invencao" class="dropdown-link">
               <span class="lang-pt">Patentes de Invenção</span>
               <span class="lang-en">Invention Patents</span>
             </a>
           </li>
           <li>
-            <a href="#patentes-desenho" class="dropdown-link">
+            <a href="index.html#patentes-desenho" class="dropdown-link">
               <span class="lang-pt">Patentes de Desenho</span>
               <span class="lang-en">Design Patents</span>
-            </a>
-          </li>
-          <li>
-            <a href="#marcas" class="dropdown-link">
-              <span class="lang-pt">Marcas</span>
-              <span class="lang-en">Trademarks</span>
             </a>
           </li>
         </ul>
       </div>
 
-      <a href="#marcas" class="nav-link">
+      <a href="index.html#marcas" class="nav-link">
         <span class="lang-pt">Marcas</span>
         <span class="lang-en">Trademarks</span>
       </a>
@@ -221,17 +206,19 @@
         <span class="lang-pt">Contato</span>
         <span class="lang-en">Contact</span>
       </a>
-      
+
       <!-- Botão Fale Conosco no Mobile -->
-      <button class="btn btn-primary" data-open-modal="assessment-modal" style="justify-content: center;">
+      <a href="contato.html" class="btn btn-primary" style="justify-content: center;">
         <span class="lang-pt">Fale conosco</span>
         <span class="lang-en">Contact us</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
           <line x1="7" y1="17" x2="17" y2="7"></line>
           <polyline points="7 7 17 7 17 17"></polyline>
         </svg>
-      </button>
+      </a>
     </div>
+
+    
 
     <!-- Conteúdo Principal -->
     <main id="inicio">
@@ -313,7 +300,7 @@
             <p class="manifesto-text">
               Toda inovação começa como uma ideia. Transformá-la em um direito reconhecido no Brasil exige enfrentar o <strong>INPI, prazos rígidos, exigências técnicas</strong> e <strong>tratados internacionais</strong>. Há 25 anos, a <strong>Poupatente</strong> simplifica o complexo sem abrir mão do rigor técnico: percorremos esse caminho com você, da primeira busca de anterioridade ao acompanhamento das anuidades, para que você se concentre em inovar — e não na papelada.
             </p>
-            <a href="#sobre" class="manifesto-link">
+            <a href="sobre.html" class="manifesto-link">
               Conheça quem está ao seu lado <span class="link-arrow">→</span>
             </a>
           </div>
@@ -321,7 +308,7 @@
             <p class="manifesto-text">
               Every innovation starts as an idea. Transforming it into a recognized right in Brazil requires facing <strong>INPI, rigid deadlines, technical requirements</strong>, and <strong>international treaties</strong>. For 25 years, <strong>Poupatente</strong> has simplified the complex without compromising technical rigor: we walk this path with you, from the first prior art search to the monitoring of annual fees, so you can focus on innovating — and not on paperwork.
             </p>
-            <a href="#sobre" class="manifesto-link">
+            <a href="sobre.html" class="manifesto-link">
               Get to know who is by your side <span class="link-arrow">→</span>
             </a>
           </div>
@@ -917,7 +904,7 @@
     <footer class="footer">
       <div class="footer-card">
         <div class="footer-card-content">
-          
+
           <!-- Header do Footer (Logo, Redes e Voltar ao Topo) -->
           <div class="footer-card-header">
             <div class="footer-logo-group">
@@ -947,10 +934,9 @@
                 </a>
               </div>
             </div>
-            
+
             <a href="#top" class="back-to-top-btn" id="back-to-top" aria-label="Voltar ao topo">
-              <span class="lang-pt">Voltar ao topo</span>
-              <span class="lang-en">Back to top</span>
+              <span>Voltar ao topo</span>
               <span class="arrow-btn" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="12" y1="19" x2="12" y2="5"></line>
@@ -968,23 +954,16 @@
             <div class="flex flex-col gap-6 justify-between h-full">
               <div>
                 <p class="footer-description">
-                  <span class="lang-pt">Somos uma agência de patentes especializada, com 25 anos de trajetória. Procuramos simplificar o complexo sem perder rigor técnico, oferecendo suporte ponta a ponta para cada fase do ciclo da vida da patente do início ao fim.</span>
-                  <span class="lang-en">We are a specialized patent agency with 25 years of history. We seek to simplify the complex without losing technical rigor, offering end-to-end support for each phase of the patent life cycle from start to finish.</span>
+                  Somos uma agência de patentes especializada, com 25 anos de trajetória. Procuramos simplificar o complexo sem perder rigor técnico, oferecendo suporte ponta a ponta para cada fase do ciclo da vida da patente do início ao fim.
                 </p>
               </div>
-              
+
               <div class="footer-contact-section">
-                <h4 class="footer-section-title">
-                  <span class="lang-pt">Fale com a Poupatente</span>
-                  <span class="lang-en">Contact Poupatente</span>
-                </h4>
+                <h2 class="footer-section-title">Fale com a Poupatente</h2>
                 <div class="footer-contact-grid">
                   <!-- Contato -->
                   <div class="contact-box">
-                    <span class="contact-box-label">
-                      <span class="lang-pt">Contato</span>
-                      <span class="lang-en">Phone</span>
-                    </span>
+                    <span class="contact-box-label">Contato</span>
                     <a href="tel:+5511993532618" class="contact-box-value">+55 (11) 9.9353-2618</a>
                   </div>
                   <!-- Email -->
@@ -995,10 +974,7 @@
                   <!-- Endereço -->
                   <div class="contact-box address-box">
                     <span class="contact-box-value" style="font-size: 13px; line-height: 1.4;">Rua Pio XII 414 unit 302, 01322-030, São Paulo</span>
-                    <a href="https://maps.google.com/?q=Rua+Pio+XII+414+Sao+Paulo" target="_blank" rel="noopener" class="map-link">
-                      <span class="lang-pt">Abrir no mapa</span>
-                      <span class="lang-en">Open in map</span>
-                    </a>
+                    <a href="https://maps.google.com/?q=Rua+Pio+XII+414+Sao+Paulo" target="_blank" rel="noopener" class="map-link">Abrir no mapa</a>
                   </div>
                 </div>
               </div>
@@ -1006,74 +982,26 @@
 
             <!-- Coluna 2: Menu -->
             <div class="footer-menu-col">
-              <h4 class="footer-section-title">Menu</h4>
+              <h2 class="footer-section-title">Menu</h2>
               <ul class="footer-menu-links">
                 <li><a href="index.html">Home</a></li>
-                <li>
-                  <a href="index.html#sobre">
-                    <span class="lang-pt">Sobre nós</span>
-                    <span class="lang-en">About us</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="index.html#patentes-invencao">
-                    <span class="lang-pt">Patentes</span>
-                    <span class="lang-en">Patents</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="index.html#marcas">
-                    <span class="lang-pt">Marcas</span>
-                    <span class="lang-en">Trademarks</span>
-                  </a>
-                </li>
+                <li><a href="sobre.html">Sobre nós</a></li>
+                <li><a href="index.html#patentes-invencao">Patentes</a></li>
+                <li><a href="index.html#marcas">Marcas</a></li>
                 <li><a href="insights.html">Insights</a></li>
-                <li>
-                  <a href="index.html#contato">
-                    <span class="lang-pt">Contato</span>
-                    <span class="lang-en">Contact</span>
-                  </a>
-                </li>
+                <li><a href="contato.html">Contato</a></li>
               </ul>
             </div>
 
             <!-- Coluna 3: Soluções -->
             <div class="footer-menu-col">
-              <h4 class="footer-section-title">
-                <span class="lang-pt">Soluções</span>
-                <span class="lang-en">Solutions</span>
-              </h4>
+              <h2 class="footer-section-title">Soluções</h2>
               <ul class="footer-menu-links">
-                <li>
-                  <a href="index.html#patentes-invencao">
-                    <span class="lang-pt">Invenção</span>
-                    <span class="lang-en">Invention</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="index.html#patentes-forma">
-                    <span class="lang-pt">Modelo de utilidade</span>
-                    <span class="lang-en">Utility model</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="index.html#patentes-desenho">
-                    <span class="lang-pt">Desenho industrial</span>
-                    <span class="lang-en">Industrial design</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="#patentes-protecao">
-                    <span class="lang-pt">Proteção internacional PCT</span>
-                    <span class="lang-en">International PCT protection</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="index.html#marcas">
-                    <span class="lang-pt">Registro de Marca</span>
-                    <span class="lang-en">Trademark registration</span>
-                  </a>
-                </li>
+                <li><a href="index.html#patentes-invencao">Invenção</a></li>
+                <li><a href="index.html#patentes-forma">Modelo de utilidade</a></li>
+                <li><a href="index.html#patentes-desenho">Desenho industrial</a></li>
+                <li><a href="index.html#patentes-protecao">Proteção internacional PTC</a></li>
+                <li><a href="index.html#marcas">Registro de Marca</a></li>
               </ul>
             </div>
           </div>
@@ -1083,8 +1011,7 @@
           <!-- Rodapé do Card (Copyright e Créditos) -->
           <div class="footer-card-footer">
             <div class="footer-copyright">
-              <span class="lang-pt">&copy; 2026 Poupatente. Todos os direitos reservados.</span>
-              <span class="lang-en">&copy; 2026 Poupatente. All rights reserved.</span>
+              &copy; 2026 Poupatente. Todos os direitos reservados.
             </div>
             <div class="footer-credits">
               <span>Crafted by:</span>
@@ -1097,6 +1024,7 @@
         </div>
       </div>
     </footer>
+
   </div>
 
   <!-- Modal de Avaliação Inicial Gratuita -->

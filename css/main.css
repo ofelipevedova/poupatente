@@ -3,7 +3,12 @@
 @import "variables.css";
 @import "base.css";
 @import "layout.css";
-@import "components.css";
+@import "components/buttons.css";
+@import "components/navigation.css";
+@import "components/cards.css";
+@import "components/footer.css";
+@import "components/overlays.css";
 @import "home.css";
 @import "post.css";
 @import "contact.css";
+@import "about.css";

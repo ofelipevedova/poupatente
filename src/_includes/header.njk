@@ -1,0 +1,95 @@
+<header class="header" id="site-header">
+      <div class="container header-container">
+        <!-- Logo -->
+        <a href="index.html" class="logo" aria-label="Poupatente Home">
+          <img src="assets/images/logo-default.svg" alt="Poupatente" class="logo-default">
+        </a>
+
+        <!-- Navegação Desktop -->
+        <nav aria-label="Navegação Principal" class="h-full">
+          <ul class="nav-list">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link{% if page.fileSlug == "index" %} is-active{% endif %}">
+                <span class="lang-pt">Home</span>
+                <span class="lang-en">Home</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="sobre.html" class="nav-link{% if page.fileSlug == "sobre" %} is-active{% endif %}">
+                <span class="lang-pt">Sobre nós</span>
+                <span class="lang-en">About us</span>
+              </a>
+            </li>
+            <li class="nav-item has-dropdown">
+              <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
+                <span class="lang-pt">Patentes</span>
+                <span class="lang-en">Patents</span>
+                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+              <ul class="dropdown-menu">
+                <li>
+                  <a href="index.html#patentes-invencao" class="dropdown-link">
+                    <span class="lang-pt">Patentes de Invenção</span>
+                    <span class="lang-en">Invention Patents</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="index.html#patentes-desenho" class="dropdown-link">
+                    <span class="lang-pt">Patentes de Desenho</span>
+                    <span class="lang-en">Design Patents</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a href="index.html#marcas" class="nav-link">
+                <span class="lang-pt">Marcas</span>
+                <span class="lang-en">Trademarks</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="insights.html" class="nav-link{% if page.fileSlug == "insights" or page.fileSlug == "insight-post" %} is-active{% endif %}">
+                <span class="lang-pt">Insights</span>
+                <span class="lang-en">Insights</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="contato.html" class="nav-link{% if page.fileSlug == "contato" %} is-active{% endif %}">
+                <span class="lang-pt">Contato</span>
+                <span class="lang-en">Contact</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Ações de Navegação (Botão Contato, Seletor de Idioma & Menu Mobile) -->
+        <div class="header-actions flex items-center gap-4 h-full">
+          <!-- Seletor de Idioma -->
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang-switch="pt-BR">PT</button>
+            <span class="lang-divider">|</span>
+            <button class="lang-btn" data-lang-switch="en">EN</button>
+          </div>
+
+          <!-- Botão Fale Conosco (Desktop) -->
+          <a href="contato.html" class="btn btn-primary btn-header">
+            <span class="lang-pt">Fale conosco</span>
+            <span class="lang-en">Contact us</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"></line>
+              <polyline points="7 7 17 7 17 17"></polyline>
+            </svg>
+          </a>
+
+          <!-- Botão Hambúrguer Mobile -->
+          <button id="hamburger-btn" class="hamburger" aria-label="Abrir menu de navegação" aria-expanded="false" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+

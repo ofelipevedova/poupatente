@@ -1,45 +1,44 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR" class="no-js">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Saiba o que pode e o que não pode ser patenteado no Brasil de acordo com a LPI. Guia completo para inventores e empresas.">
   <title>O que pode e não pode ser patenteado no Brasil? | Poupatente</title>
-
-  <!-- SEO Meta Tags adicionais -->
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="O que pode e não pode ser patenteado no Brasil? | Poupatente">
   <meta property="og:description" content="Guia prático sobre patenteabilidade no Brasil.">
   <meta property="og:type" content="article">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link class="main-css" rel="stylesheet" href="/css/main.css">
 
-  <!-- Ponto de entrada CSS centralizador -->
-  <link class="main-css" rel="stylesheet" href="css/main.css">
-
-  <!-- Script Inline para evitar Flash of Unstyled Content (FOUC) de temas e habilitar fallback de JS -->
   <script>
     document.documentElement.classList.replace('no-js', 'js');
-    (function () {
+    (() => {
       const savedTheme = localStorage.getItem('theme-preference');
       const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const initialTheme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', initialTheme);
+      document.documentElement.setAttribute('data-theme', savedTheme || (systemPrefersDark ? 'dark' : 'light'));
     })();
   </script>
 
-  <!-- Scripts por responsabilidade (ordem importa: definem funções globais chamadas por main.js) -->
-  <script src="js/core/dropdown-nav.js"></script>
-  <script src="js/core/forms-modal.js"></script>
-  <script src="js/animations/home-gsap.js"></script>
-  <script src="js/animations/hero-dots.js"></script>
+  
+  
 
-  <!-- Ponto de entrada JavaScript (orquestrador) -->
-  <script src="js/main.js"></script>
+  <script src="/js/core/page-transitions.js"></script>
+  <script src="/js/core/dropdown-nav.js"></script>
+  <script src="/js/core/content.js"></script>
+  <script src="/js/core/dropdowns.js"></script>
+  <script src="/js/core/contact-form.js"></script>
+  <script src="/js/core/language.js"></script>
+  <script src="/js/core/assessment-modal.js"></script>
+  
+  <script src="/js/animations/hero-dots.js"></script>
+  <script src="/js/main.js"></script>
 </head>
+
 <body>
   <!-- Âncora nativa para o scroll suave voltar ao topo -->
   <div id="top"></div>
@@ -56,38 +55,82 @@
         <!-- Navegação Desktop -->
         <nav aria-label="Navegação Principal" class="h-full">
           <ul class="nav-list">
-            <li class="nav-item"><a href="index.html#inicio" class="nav-link">Home</a></li>
-            <li class="nav-item"><a href="index.html#sobre" class="nav-link">Sobre nós</a></li>
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">
+                <span class="lang-pt">Home</span>
+                <span class="lang-en">Home</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="sobre.html" class="nav-link">
+                <span class="lang-pt">Sobre nós</span>
+                <span class="lang-en">About us</span>
+              </a>
+            </li>
             <li class="nav-item has-dropdown">
               <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-                <span>Patentes</span>
+                <span class="lang-pt">Patentes</span>
+                <span class="lang-en">Patents</span>
                 <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                   <polyline points="6 9 12 15 18 9"></polyline>
                 </svg>
               </button>
               <ul class="dropdown-menu">
-                <li><a href="index.html#patentes-invencao" class="dropdown-link">Invenção</a></li>
-                <li><a href="index.html#patentes-forma" class="dropdown-link">Forma</a></li>
-                <li><a href="index.html#patentes-desenho" class="dropdown-link">Desenho industrial</a></li>
-                <li><a href="index.html#patentes-protecao" class="dropdown-link">Proteção internacional PTC</a></li>
+                <li>
+                  <a href="index.html#patentes-invencao" class="dropdown-link">
+                    <span class="lang-pt">Patentes de Invenção</span>
+                    <span class="lang-en">Invention Patents</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="index.html#patentes-desenho" class="dropdown-link">
+                    <span class="lang-pt">Patentes de Desenho</span>
+                    <span class="lang-en">Design Patents</span>
+                  </a>
+                </li>
               </ul>
             </li>
-            <li class="nav-item"><a href="index.html#marcas" class="nav-link">Marcas</a></li>
-            <li class="nav-item"><a href="insights.html" class="nav-link is-active">Insights</a></li>
-            <li class="nav-item"><a href="contato.html" class="nav-link">Contato</a></li>
+            <li class="nav-item">
+              <a href="index.html#marcas" class="nav-link">
+                <span class="lang-pt">Marcas</span>
+                <span class="lang-en">Trademarks</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="insights.html" class="nav-link is-active">
+                <span class="lang-pt">Insights</span>
+                <span class="lang-en">Insights</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="contato.html" class="nav-link">
+                <span class="lang-pt">Contato</span>
+                <span class="lang-en">Contact</span>
+              </a>
+            </li>
           </ul>
         </nav>
 
-        <!-- Ações de Navegação -->
+        <!-- Ações de Navegação (Botão Contato, Seletor de Idioma & Menu Mobile) -->
         <div class="header-actions flex items-center gap-4 h-full">
+          <!-- Seletor de Idioma -->
+          <div class="lang-switcher">
+            <button class="lang-btn active" data-lang-switch="pt-BR">PT</button>
+            <span class="lang-divider">|</span>
+            <button class="lang-btn" data-lang-switch="en">EN</button>
+          </div>
+
+          <!-- Botão Fale Conosco (Desktop) -->
           <a href="contato.html" class="btn btn-primary btn-header">
-            <span>Fale conosco</span>
+            <span class="lang-pt">Fale conosco</span>
+            <span class="lang-en">Contact us</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
               <line x1="7" y1="17" x2="17" y2="7"></line>
               <polyline points="7 7 17 7 17 17"></polyline>
             </svg>
           </a>
 
+          <!-- Botão Hambúrguer Mobile -->
           <button id="hamburger-btn" class="hamburger" aria-label="Abrir menu de navegação" aria-expanded="false" type="button">
             <span></span>
             <span></span>
@@ -97,38 +140,83 @@
       </div>
     </header>
 
+
+
     <!-- Sombra atrás do drawer do menu mobile -->
     <div id="mobile-menu-backdrop" class="mobile-menu-backdrop" aria-hidden="true"></div>
 
-    <!-- Menu de Navegação Lateral Mobile -->
+    <!-- Menu de Navegação Lateral Mobile (Inicialmente Oculto) -->
     <div id="mobile-menu" class="mobile-menu" aria-label="Menu móvel">
-      <a href="index.html#inicio" class="nav-link">Home</a>
-      <a href="index.html#sobre" class="nav-link">Sobre nós</a>
+      <!-- Seletor de Idioma Mobile -->
+      <div class="mobile-lang-switcher" style="padding: var(--space-4) var(--space-6); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; width: 100%;">
+        <span class="lang-pt" style="font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--text-secondary); line-height: 1;">Idioma</span>
+        <span class="lang-en" style="font-size: var(--text-sm); font-weight: var(--weight-semibold); color: var(--text-secondary); line-height: 1;">Language</span>
+        <div class="lang-switcher">
+          <button class="lang-btn active" data-lang-switch="pt-BR">PT</button>
+          <span class="lang-divider">|</span>
+          <button class="lang-btn" data-lang-switch="en">EN</button>
+        </div>
+      </div>
+
+      <a href="index.html" class="nav-link">
+        <span class="lang-pt">Home</span>
+        <span class="lang-en">Home</span>
+      </a>
+      <a href="sobre.html" class="nav-link">
+        <span class="lang-pt">Sobre nós</span>
+        <span class="lang-en">About us</span>
+      </a>
+
+      <!-- Acordeão de Patentes no Mobile -->
       <div class="has-dropdown">
         <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-          <span>Patentes</span>
+          <span class="lang-pt">Patentes</span>
+          <span class="lang-en">Patents</span>
           <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
             <polyline points="6 9 12 15 18 9"></polyline>
           </svg>
         </button>
         <ul class="dropdown-menu">
-          <li><a href="index.html#patentes-invencao" class="dropdown-link">Invenção</a></li>
-          <li><a href="index.html#patentes-forma" class="dropdown-link">Forma</a></li>
-          <li><a href="index.html#patentes-desenho" class="dropdown-link">Desenho industrial</a></li>
-          <li><a href="index.html#patentes-protecao" class="dropdown-link">Proteção internacional PTC</a></li>
+          <li>
+            <a href="index.html#patentes-invencao" class="dropdown-link">
+              <span class="lang-pt">Patentes de Invenção</span>
+              <span class="lang-en">Invention Patents</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#patentes-desenho" class="dropdown-link">
+              <span class="lang-pt">Patentes de Desenho</span>
+              <span class="lang-en">Design Patents</span>
+            </a>
+          </li>
         </ul>
       </div>
-      <a href="index.html#marcas" class="nav-link">Marcas</a>
-      <a href="insights.html" class="nav-link is-active">Insights</a>
-      <a href="contato.html" class="nav-link">Contato</a>
+
+      <a href="index.html#marcas" class="nav-link">
+        <span class="lang-pt">Marcas</span>
+        <span class="lang-en">Trademarks</span>
+      </a>
+      <a href="insights.html" class="nav-link is-active">
+        <span class="lang-pt">Insights</span>
+        <span class="lang-en">Insights</span>
+      </a>
+      <a href="contato.html" class="nav-link">
+        <span class="lang-pt">Contato</span>
+        <span class="lang-en">Contact</span>
+      </a>
+
+      <!-- Botão Fale Conosco no Mobile -->
       <a href="contato.html" class="btn btn-primary" style="justify-content: center;">
-        <span>Fale conosco</span>
+        <span class="lang-pt">Fale conosco</span>
+        <span class="lang-en">Contact us</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
           <line x1="7" y1="17" x2="17" y2="7"></line>
           <polyline points="7 7 17 7 17 17"></polyline>
         </svg>
       </a>
     </div>
+
+    
 
     <!-- Conteúdo Principal do Artigo -->
     <main style="background-color: var(--bg-primary);">
@@ -334,13 +422,14 @@
     <footer class="footer">
       <div class="footer-card">
         <div class="footer-card-content">
-          
-          <!-- Cabeçalho do Card (Logo, Redes e Botão Voltar ao Topo) -->
+
+          <!-- Header do Footer (Logo, Redes e Voltar ao Topo) -->
           <div class="footer-card-header">
-            <div class="footer-brand-socials">
-              <a href="index.html" class="footer-logo-link" aria-label="Poupatente Home">
-                <img src="assets/images/logo-default.svg" alt="Poupatente" class="footer-logo">
+            <div class="footer-logo-group">
+              <a href="index.html" class="footer-logo" aria-label="Poupatente Home">
+                <img src="assets/images/logo-default.svg" alt="Poupatente">
               </a>
+              <div class="footer-divider-dot"></div>
               <div class="footer-socials">
                 <a href="https://linkedin.com" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -363,7 +452,7 @@
                 </a>
               </div>
             </div>
-            
+
             <a href="#top" class="back-to-top-btn" id="back-to-top" aria-label="Voltar ao topo">
               <span>Voltar ao topo</span>
               <span class="arrow-btn" aria-hidden="true">
@@ -386,42 +475,45 @@
                   Somos uma agência de patentes especializada, com 25 anos de trajetória. Procuramos simplificar o complexo sem perder rigor técnico, oferecendo suporte ponta a ponta para cada fase do ciclo da vida da patente do início ao fim.
                 </p>
               </div>
-              
+
               <div class="footer-contact-section">
-                <h4 class="footer-section-title">Fale com a Poupatente</h4>
+                <h2 class="footer-section-title">Fale com a Poupatente</h2>
                 <div class="footer-contact-grid">
+                  <!-- Contato -->
                   <div class="contact-box">
-                    <span class="contact-box-label">CONTATO</span>
+                    <span class="contact-box-label">Contato</span>
                     <a href="tel:+5511993532618" class="contact-box-value">+55 (11) 9.9353-2618</a>
                   </div>
+                  <!-- Email -->
                   <div class="contact-box">
-                    <span class="contact-box-label">EMAIL</span>
+                    <span class="contact-box-label">Email</span>
                     <a href="mailto:m@poupatente.com.br" class="contact-box-value">m@poupatente.com.br</a>
                   </div>
-                  <div class="contact-box">
-                    <span class="contact-box-label">Rua Pio XII 414 unit 302, 01322-030, São Paulo</span>
-                    <a href="https://maps.google.com" target="_blank" rel="noopener" class="contact-box-link">Abrir no mapa</a>
+                  <!-- Endereço -->
+                  <div class="contact-box address-box">
+                    <span class="contact-box-value" style="font-size: 13px; line-height: 1.4;">Rua Pio XII 414 unit 302, 01322-030, São Paulo</span>
+                    <a href="https://maps.google.com/?q=Rua+Pio+XII+414+Sao+Paulo" target="_blank" rel="noopener" class="map-link">Abrir no mapa</a>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Coluna 2: Menu Geral -->
+            <!-- Coluna 2: Menu -->
             <div class="footer-menu-col">
-              <h4 class="footer-section-title">Menu</h4>
+              <h2 class="footer-section-title">Menu</h2>
               <ul class="footer-menu-links">
-                <li><a href="index.html#inicio">Home</a></li>
-                <li><a href="index.html#sobre">Sobre nós</a></li>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="sobre.html">Sobre nós</a></li>
                 <li><a href="index.html#patentes-invencao">Patentes</a></li>
                 <li><a href="index.html#marcas">Marcas</a></li>
                 <li><a href="insights.html">Insights</a></li>
-                <li><a href="index.html#contato">Contato</a></li>
+                <li><a href="contato.html">Contato</a></li>
               </ul>
             </div>
 
             <!-- Coluna 3: Soluções -->
             <div class="footer-menu-col">
-              <h4 class="footer-section-title">Soluções</h4>
+              <h2 class="footer-section-title">Soluções</h2>
               <ul class="footer-menu-links">
                 <li><a href="index.html#patentes-invencao">Invenção</a></li>
                 <li><a href="index.html#patentes-forma">Modelo de utilidade</a></li>
@@ -450,6 +542,7 @@
         </div>
       </div>
     </footer>
+
   </div>
 
 </body>

@@ -1,0 +1,106 @@
+/* Componentes de Interface Reutilizáveis & Efeitos Premium */
+
+/* 1. Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-full); /* Borda toda arredondada */
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), 
+              color var(--transition-fast), 
+              border-color var(--transition-fast),
+              box-shadow var(--transition-normal), 
+              transform var(--transition-fast);
+  user-select: none;
+  gap: var(--space-2);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn svg {
+  width: 1.125rem; /* 18px */
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+  flex-shrink: 0;
+}
+
+/* Variante Primary (Fale conosco, Destaque principal) */
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+  /* Efeito de stroke verde claro sutil de 4px */
+  box-shadow: 0 0 0 4px #c2ece0;
+}
+
+/* Variante Secondary (Copiar link, Ações neutras) */
+.btn-secondary {
+  background-color: var(--bg-primary); /* Branco */
+  color: var(--text-secondary); /* Cinza #525252 */
+  border-color: var(--border-color); /* Borda cinza clara #e5e9eb */
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-primary);
+  color: var(--text-primary); /* Texto escuro #12181B */
+  border-color: var(--text-secondary); /* Borda escurece no hover */
+  /* Efeito de stroke cinza claro sutil de 4px */
+  box-shadow: 0 0 0 4px #e5e9eb;
+}
+
+/* Ocultar botão de contato e seletor de idioma do Header no mobile:
+   no mobile eles já existem dentro do menu lateral (#mobile-menu), então o
+   header enxuto mostra apenas logo + hambúrguer. */
+.header-actions .btn-header,
+.header-actions .lang-switcher {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .header-actions .btn-header {
+    display: inline-flex;
+  }
+
+  .header-actions .lang-switcher {
+    display: inline-flex;
+  }
+}
+
+.btn-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border-radius: var(--radius-full);
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-icon:hover {
+  background-color: var(--bg-tertiary);
+  border-color: var(--text-tertiary);
+  color: var(--text-primary);
+}
+
+.btn-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+

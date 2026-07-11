@@ -1,0 +1,344 @@
+/* ==========================================================================
+   Página Sobre Nós (sobre.html)
+   ========================================================================== */
+
+/* 1. Hero "Quem somos" */
+.about-hero {
+  padding-top: 120px;
+  padding-bottom: 0;
+  background-color: var(--bg-primary);
+}
+
+.about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  color: var(--accent);
+}
+
+.about-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.about-hero-heading {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+/* Palavras divididas pelo about-gsap.js para a animação de entrada do título:
+   inline-block é necessário para o transform (translateY) funcionar por palavra. */
+.about-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.about-hero-lede {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767px) {
+  .about-hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+
+  /* No mobile o título flui naturalmente, sem a quebra fixa do desktop */
+  .about-hero-heading br {
+    display: none;
+  }
+}
+
+/* 2. Imagem de abertura */
+.about-photo {
+  padding-top: 90px;
+  padding-bottom: 0;
+  background-color: var(--bg-primary);
+}
+
+.about-photo-img {
+  display: block;
+  width: 100%;
+  height: clamp(240px, 32vw, 380px);
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+}
+
+/* 3. O que guia o nosso trabalho */
+.about-values {
+  padding-top: 120px;
+  padding-bottom: 120px;
+  background-color: var(--bg-primary);
+}
+
+.about-values-heading {
+  margin: 0 0 var(--space-12);
+  text-align: center;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+}
+
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.about-value {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.about-value-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-4);
+  border-radius: var(--radius-md);
+  background-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 4px -4px 0 0 var(--accent-glow);
+}
+
+.about-value-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.about-value-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-sans);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+}
+
+.about-value-desc {
+  margin: 0;
+  max-width: 40ch;
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+}
+
+@media (max-width: 767px) {
+  .about-values-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+}
+
+/* 4. Por que a Poupatente (variante escura do bento da home) */
+.about-why {
+  padding-top: var(--space-24);
+  padding-bottom: var(--space-24);
+  background-color: #12181b;
+}
+
+.about-why .credibility-heading,
+.about-why .credibility-footnote {
+  color: #ffffff;
+}
+
+.about-why .credibility-lede {
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 700px;
+}
+
+.about-why .bento-card--dark {
+  background-color: #111719;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 5. Conheça o fundador */
+.about-founder {
+  padding-top: var(--space-24);
+  padding-bottom: var(--space-16);
+  background-color: var(--bg-primary);
+}
+
+/* Wrapper que posiciona as camadas decorativas em cascata atrás da foto */
+.founder-stack {
+  position: relative;
+  max-width: 592px;
+  margin: 0 auto;
+}
+
+/* Camadas da cascata: ficam exatamente atrás do card (invisíveis sem JS) e o
+   about-gsap.js as abre em leque — rotação e deslocamento sutis — na entrada. */
+.founder-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-xl);
+  background-color: #e9e9e9;
+  opacity: 0;
+}
+
+.founder-layer--2 {
+  background-color: #f3f3f3;
+}
+
+[data-theme="dark"] .founder-layer {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .founder-layer--2 {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.founder-card {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.founder-card-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 592 / 777;
+  object-fit: cover;
+  filter: grayscale(1);
+}
+
+.founder-tag {
+  position: absolute;
+  top: var(--space-6);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #ffffff;
+  font-size: var(--text-base);
+  white-space: nowrap;
+}
+
+.founder-tag--role {
+  left: var(--space-6);
+}
+
+.founder-tag--name {
+  right: var(--space-6);
+}
+
+.founder-panel {
+  position: absolute;
+  left: var(--space-6);
+  right: var(--space-6);
+  bottom: var(--space-6);
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-lg);
+  background-color: #ffffff;
+}
+
+.founder-panel-heading {
+  margin: 0 0 var(--space-3);
+  font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  color: #12181b;
+}
+
+.founder-panel-text {
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  color: #485a61;
+}
+
+@media (max-width: 560px) {
+  .founder-panel {
+    position: static;
+    border-radius: 0;
+  }
+
+  .founder-card {
+    box-shadow: none;
+    border: 1px solid var(--border-color);
+  }
+}
+
+/* 6. CTA final "Pronto para proteger a sua inovação?" */
+.about-cta {
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-24);
+  background-color: var(--bg-primary);
+}
+
+.about-cta-panel {
+  padding: var(--space-16) var(--space-8);
+  border-radius: var(--radius-xl);
+  background-color: var(--accent);
+  text-align: center;
+}
+
+.about-cta-heading {
+  margin: 0 0 var(--space-4);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.about-cta-sub {
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-lg);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.about-cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.btn--white {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--accent);
+}
+
+.btn--white:hover {
+  background-color: #f1f5f4;
+  border-color: #f1f5f4;
+  color: var(--accent-hover);
+}
+
+.btn--ghost-white {
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+}
+
+.btn--ghost-white:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  color: #ffffff;
+}

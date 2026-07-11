@@ -1,0 +1,183 @@
+/* 2. Logo e Links de Navegação */
+.logo {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.logo img {
+  display: block;
+  height: 3rem; /* 48px padrão do cabeçalho */
+  width: auto;
+  flex-shrink: 0;
+  transition: opacity var(--transition-normal), max-width var(--transition-normal), height var(--transition-normal);
+}
+
+.logo-default {
+  opacity: 1;
+  max-width: 160px; /* Largura suficiente para a logo inteira */
+}
+
+/* Transições ao rolar a página (Scroll Transition) */
+
+.nav-list {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+@media (min-width: 768px) {
+  .nav-list {
+    display: flex;
+    align-items: center; /* Centraliza verticalmente os itens em formato de pílula */
+    gap: var(--space-1); /* Espaçamento sutil entre os botões do menu */
+  }
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  position: relative;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem; /* Padding interno para a forma de pílula */
+  border-radius: var(--radius-full); /* Cantos arredondados estilo pílula */
+  transition: background-color var(--transition-normal), 
+              color var(--transition-normal);
+}
+
+.nav-link > span,
+.nav-link > svg:not(.pill-stroke) {
+  position: relative;
+  z-index: 2; /* Mantém o texto e ícones sobre o traço */
+}
+
+/* Estrutura do traço animado (Border Draw) */
+.pill-stroke {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Cliques passam através da área transparente */
+  z-index: 1;
+}
+
+/* Estado base do traço: invisível (dash de 0%), ancorado no ponto onde o mouse
+   entrou (--dash-start, calculado pelo initMenuPillStroke). Sem transition aqui:
+   ao sair do hover o traço reseta INSTANTANEAMENTE, para que a próxima entrada
+   recomece o desenho do zero, a partir do novo ponto de contato. */
+.pill-stroke rect {
+  stroke: rgba(12, 124, 90, 0.35); /* Verde sutil e claro para o traço */
+  stroke-width: 1.5; /* Mais fino e elegante */
+  stroke-dasharray: 0 100;
+  stroke-dashoffset: var(--dash-start, 0);
+  transition: none;
+}
+
+/* Estado Ativo e Hover (Fundo de pílula verde-claro + Texto verde-escuro) */
+.nav-link.is-active,
+.nav-link:hover {
+  background-color: var(--accent-soft);   /* #F3F8F7 */
+  color: var(--accent);                   /* #0C7C5A */
+}
+
+/* Hover: o traço se desenha continuamente a partir do ponto de entrada do mouse
+   até contornar 100% da pílula (dasharray 0→100 com a âncora fixa no offset). */
+.nav-link:hover .pill-stroke rect {
+  stroke-dasharray: 100 0;
+  transition: stroke-dasharray 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Item ativo: contorno completo estático (sem animação) */
+.nav-link.is-active .pill-stroke rect {
+  stroke-dasharray: 100 0;
+}
+
+/* Dropdown de Navegação */
+.has-dropdown {
+  position: relative;
+}
+
+.dropdown-toggle {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  gap: var(--space-1);
+}
+
+.chevron-icon {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  transition: transform var(--transition-fast);
+}
+
+.is-open .chevron-icon {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu (Desktop) */
+.dropdown-menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(12px);
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    padding: var(--space-2) 0;
+    min-width: 240px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    z-index: var(--z-dropdown);
+    transition: opacity var(--transition-fast), 
+                transform var(--transition-fast), 
+                visibility var(--transition-fast);
+  }
+
+  .is-open .dropdown-menu,
+  .has-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.dropdown-link {
+  display: block;
+  padding: 0.75rem var(--space-6);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  text-align: left;
+}
+
+.dropdown-link:hover {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+

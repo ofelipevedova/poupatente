@@ -1,0 +1,186 @@
+---
+title: "Sobre nós - Poupatente"
+permalink: sobre.html
+description: "Conheça a Poupatente: agência especializada em propriedade intelectual com 25 anos de atuação no Brasil, do inventor independente à empresa estrangeira."
+useGsap: true
+animationScript: about-gsap.js
+---
+{% include "head.njk" %}
+<body>
+  <div id="top"></div>
+
+  <!-- Layout Wrapper -->
+  <div class="layout-wrapper">
+
+    <!-- Cabeçalho (Header) -->
+    {% include "header.njk" %}
+
+    <!-- Sombra atrás do drawer do menu mobile -->
+    {% include "mobile-menu.njk" %}
+    <!-- Conteúdo Principal -->
+    <main>
+      <!-- Seção 1: Hero "Quem somos" -->
+      <section class="about-hero" id="quem-somos">
+        <div class="container">
+          <span class="about-eyebrow">Quem somos</span>
+          <div class="about-hero-grid">
+            <h1 class="about-hero-heading">Somos o suporte de inovações<br>que mudam o mundo...</h1>
+            <p class="about-hero-lede">A Poupatente é uma agência especializada em patentear propriedade intelectual, com 25 anos de atuação no Brasil. Ajudamos inventores independentes, startups, indústrias já consolidadas e empresas estrangeiras a transformar inovação em direito reconhecido.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 2: Imagem de abertura -->
+      <section class="about-photo">
+        <div class="container">
+          <img src="assets/images/about-team.jpg" alt="Escritório da Poupatente" class="about-photo-img">
+        </div>
+      </section>
+
+      <!-- Seção 3: O que guia o nosso trabalho -->
+      <section class="about-values" id="valores">
+        <div class="container">
+          <h2 class="about-values-heading">O que guia o nosso trabalho</h2>
+          <div class="about-values-grid">
+            <!-- Valor 1: Rigor técnico -->
+            <div class="about-value">
+              <div class="about-value-icon">
+                <!-- Ícone: Documento com check (validação/aprovação) -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <polyline points="9 14 11 16 15 12" />
+                </svg>
+              </div>
+              <h3 class="about-value-title">Rigor técnico</h3>
+              <p class="about-value-desc">Não nos contentamos com a primeira resposta. Aprofundamos cada busca de anterioridade e questionamos exigências do INPI sempre que isso favorece o cliente.</p>
+            </div>
+
+            <!-- Valor 2: Atendimento a dois públicos -->
+            <div class="about-value">
+              <div class="about-value-icon">
+                <!-- Ícone: Balão de conversa -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z" />
+                </svg>
+              </div>
+              <h3 class="about-value-title">Atendimento a dois públicos</h3>
+              <p class="about-value-desc">Falamos a língua do inventor brasileiro e a língua da empresa estrangeira que chega ao Brasil, com o mesmo padrão técnico para os dois.</p>
+            </div>
+
+            <!-- Valor 3: Escuta antes da estratégia -->
+            <div class="about-value">
+              <div class="about-value-icon">
+                <!-- Ícone: Lâmpada (ideia) -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6" />
+                  <path d="M10 22h4" />
+                  <path d="M12 2a7 7 0 0 0-4 12.9V17h8v-2.1A7 7 0 0 0 12 2z" />
+                </svg>
+              </div>
+              <h3 class="about-value-title">Escuta antes da estratégia</h3>
+              <p class="about-value-desc">Entendemos o negócio antes de definir o que e como proteger. Cada estratégia de proteção nasce de uma conversa, não de um modelo pronto.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 4: Por que a Poupatente (Bento Grid, variante escura) -->
+      <section class="about-why" id="por-que">
+        <div class="container">
+          <div class="credibility-header">
+            <h2 class="credibility-heading">Por que a Poupatente?</h2>
+            <p class="credibility-lede">Agência de patentes especializada. Simplificamos o complexo sem perder o rigor técnico, com suporte ponta a ponta em cada fase do ciclo de vida da patente, do início ao fim.</p>
+          </div>
+
+          <div class="bento-row bento-row-top">
+            <div class="bento-card bento-card--stacked bento-card--dark" style="flex: 3;">
+              <span class="bento-card-headline"><span class="bento-counter" data-target="25">25</span></span>
+              <p class="bento-card-caption">anos de trajetória em propriedade intelectual.</p>
+            </div>
+
+            <div class="bento-card bento-card--stacked bento-card--teal" style="flex: 4;">
+              <span class="bento-card-headline">INPI</span>
+              <p class="bento-card-caption">Agente da propriedade industrial registrado</p>
+            </div>
+
+            <div class="bento-card bento-card--inline bento-card--cream" style="flex: 5;">
+              <span class="bento-card-headline">Time</span>
+              <div class="bento-card-caption-wrap">
+                <p class="bento-card-caption">Equipe com formação técnica e jurídica.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-row bento-row-bottom">
+            <div class="bento-card bento-card--inline bento-card--rust" style="flex: 1;">
+              <span class="bento-card-headline">+<span class="bento-counter" data-target="1500">1500</span></span>
+              <div class="bento-card-caption-wrap">
+                <p class="bento-card-caption">pedidos depositados no Brasil e no exterior.</p>
+              </div>
+            </div>
+
+            <div class="bento-card bento-card--inline bento-card--maroon" style="flex: 1;">
+              <span class="bento-card-headline">PCT</span>
+              <div class="bento-card-caption-wrap">
+                <p class="bento-card-caption">Experiência em fase nacional de PCT e nos sistemas de Haia e Madri.</p>
+              </div>
+            </div>
+          </div>
+
+          <p class="credibility-footnote">Honorários transparentes, combinados antes de cada etapa.</p>
+        </div>
+      </section>
+
+      <!-- Seção 5: Conheça o fundador -->
+      <section class="about-founder" id="fundador">
+        <div class="container">
+          <div class="founder-stack">
+            <!-- Camadas decorativas em cascata atrás da foto (animadas pelo about-gsap.js) -->
+            <span class="founder-layer founder-layer--1" aria-hidden="true"></span>
+            <span class="founder-layer founder-layer--2" aria-hidden="true"></span>
+            <div class="founder-card">
+            <img src="assets/images/founder-marcelo.png" alt="Marcelo Dreon, fundador da Poupatente" class="founder-card-img">
+            <span class="founder-tag founder-tag--role">Fundador</span>
+            <span class="founder-tag founder-tag--name">Marcelo Dreon</span>
+            <div class="founder-panel">
+              <h2 class="founder-panel-heading">Conheça o fundador</h2>
+              <p class="founder-panel-text">Com 25 anos dedicados à propriedade intelectual, Marcelo lidera a Poupatente com a mesma pergunta que guia cada projeto da agência: o que essa inovação realmente precisa para virar um direito protegido? Essa pergunta orienta cada busca de anterioridade, cada estratégia de depósito e cada decisão da equipe.</p>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção 6: CTA Final -->
+      <section class="about-cta" id="contato-cta">
+        <div class="container">
+          <div class="about-cta-panel">
+            <h2 class="about-cta-heading">Pronto para proteger a sua inovação?</h2>
+            <p class="about-cta-sub">Comece com uma avaliação inicial gratuita. Sem compromisso.</p>
+            <div class="about-cta-buttons">
+              <a href="contato.html" class="btn btn--white">
+                <span>Solicitar avaliação</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="7" y1="17" x2="17" y2="7"></line>
+                  <polyline points="7 7 17 7 17 17"></polyline>
+                </svg>
+              </a>
+              <a href="https://wa.me/5511993532618" target="_blank" rel="noopener" class="btn btn--ghost-white">
+                <span>Falar pelo whatsapp</span>
+                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.455L0 24zm6.59-4.846c1.66.986 3.285 1.489 4.887 1.492 5.485.002 9.932-4.43 9.935-9.887.002-2.645-1.022-5.13-2.885-6.996C16.72 1.897 14.237.87 11.603.87 6.115.87 1.666 5.305 1.663 10.763c-.001 1.705.474 3.327 1.381 4.764l-.946 3.454 3.55-.927zM17.43 14.77c-.318-.16-1.884-.93-2.176-1.037-.291-.107-.504-.16-.716.16-.212.32-.821 1.037-1.006 1.25-.185.214-.37.24-.688.08-.318-.16-1.343-.495-2.559-1.579-.947-.844-1.586-1.887-1.772-2.207-.185-.32-.02-.493.14-.652.143-.143.318-.37.476-.557.158-.186.212-.32.318-.532.106-.213.053-.4-.027-.557-.08-.16-.716-1.727-.98-2.368-.258-.62-.52-.536-.716-.546-.185-.01-.397-.01-.609-.01-.212 0-.556.08-.847.4-.29.32-1.112 1.09-1.112 2.66 0 1.57 1.138 3.09 1.297 3.31.16.213 2.24 3.42 5.424 4.792.757.327 1.348.522 1.81.667.76.24 1.45.207 2.0.125.61-.09 1.884-.77 2.15-1.517.264-.747.264-1.387.185-1.517-.078-.13-.29-.21-.609-.37z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    {% include "footer.njk" %}
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+---
+title: "Contato | Poupatente"
+permalink: contato.html
+description: "Entre em contato com a Poupatente. Fale com nossos especialistas em registro de marcas e patentes no Brasil e no exterior."
+robots: true
+ogTitle: "Contato | Poupatente"
+ogDescription: "Fale conosco e proteja suas marcas e patentes hoje mesmo."
+ogType: website
+useGsap: true
+animationScript: contact-gsap.js
+footerWhite: true
+---
+{% include "head.njk" %}
+<body>
+  <!-- Âncora nativa para o scroll suave voltar ao topo -->
+  <div id="top"></div>
+
+  <div class="layout-wrapper">
+    <!-- Header Principal -->
+    {% include "header.njk" %}
+
+    <!-- Sombra atrás do drawer do menu mobile -->
+    {% include "mobile-menu.njk" %}
+    <!-- Conteúdo Principal Centralizado (1200px) -->
+    <main>
+      <!-- Contact Section -->
+      <section class="contact-section">
+        <div class="container">
+          <div class="contact-grid">
+            
+            <!-- Lado Esquerdo: Formulário de Contato -->
+            <div class="contact-form-col reveal">
+              <div class="contact-form-wrapper">
+                <h1 class="contact-title">Fale conosco</h1>
+                <p class="contact-description">Nossa equipe está pronta para te atender.</p>
+                
+                <form id="contact-form" class="contact-form" novalidate>
+                  <!-- Nome e Sobrenome (2 colunas) -->
+                  <div class="form-row-2col">
+                    <div class="form-group" id="group-nome">
+                      <label for="nome" class="form-label">Nome<span>*</span></label>
+                      <input type="text" id="nome" name="nome" class="form-input" placeholder="Primeiro nome" required>
+                      <span class="error-message">Este campo é obrigatório.</span>
+                    </div>
+                    <div class="form-group" id="group-sobrenome">
+                      <label for="sobrenome" class="form-label">Sobrenome<span>*</span></label>
+                      <input type="text" id="sobrenome" name="sobrenome" class="form-input" placeholder="Sobrenome" required>
+                      <span class="error-message">Este campo é obrigatório.</span>
+                    </div>
+                  </div>
+
+                  <!-- Email -->
+                  <div class="form-group" id="group-email">
+                    <label for="email" class="form-label">Email<span>*</span></label>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="you@company.com" required>
+                    <span class="error-message">Por favor, insira um email válido.</span>
+                  </div>
+
+                  <!-- Telefone com seletor de DDI -->
+                  <div class="form-group" id="group-telefone">
+                    <label for="telefone" class="form-label">Telefone</label>
+                    <div class="phone-input-wrapper">
+                      <!-- Dropdown customizado de DDI (select nativo não permite estilizar a lista aberta) -->
+                      <div class="phone-country" id="phone-country">
+                        <button type="button" class="phone-country-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Código do país">
+                          <span class="phone-country-label">+55 BR</span>
+                          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                          </svg>
+                        </button>
+                        <ul class="phone-country-menu" role="listbox" aria-label="Código do país">
+                          <li><button type="button" class="phone-country-option is-selected" role="option" aria-selected="true" data-dial="+55">+55 BR</button></li>
+                          <li><button type="button" class="phone-country-option" role="option" aria-selected="false" data-dial="+1">+1 US</button></li>
+                          <li><button type="button" class="phone-country-option" role="option" aria-selected="false" data-dial="+351">+351 PT</button></li>
+                          <li><button type="button" class="phone-country-option" role="option" aria-selected="false" data-dial="+34">+34 ES</button></li>
+                        </ul>
+                        <input type="hidden" id="country-code" name="ddi" value="+55">
+                      </div>
+                      <input type="tel" id="telefone" name="telefone" class="phone-input" placeholder="+55 (00) 000-0000">
+                    </div>
+                    <span class="error-message">Telefone inválido.</span>
+                  </div>
+
+                  <!-- Assunto / Mensagem -->
+                  <div class="form-group" id="group-assunto">
+                    <label for="assunto" class="form-label">Assunto<span>*</span></label>
+                    <textarea id="assunto" name="assunto" class="form-textarea" placeholder="Conte nos sobre o que precisa..." required></textarea>
+                    <span class="error-message">Este campo é obrigatório.</span>
+                  </div>
+
+                  <!-- Botão Enviar -->
+                  <button type="submit" class="btn-submit">Enviar</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Lado Direito: Imagem Conceitual da Lâmpada (Fiel ao Figma) -->
+            <div class="contact-image-col reveal">
+              <div class="contact-hero-image-wrapper">
+                <img src="assets/images/contact-hero.png" alt="Mão estendida em direção a uma lâmpada brilhante flutuante" class="contact-hero-image">
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Notificação de Sucesso (Toast Flutuante) -->
+    <div id="success-toast" class="success-toast" aria-live="polite">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span>Mensagem enviada com sucesso!</span>
+    </div>
+
+    <!-- Footer Premium -->
+    {% include "footer.njk" %}
+  </div>
+
+</body>
+</html>

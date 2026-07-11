@@ -132,3 +132,22 @@ html[lang="pt-BR"] .lang-en {
 html[lang="en"] .lang-pt {
   display: none !important;
 }
+
+/* 11. Transição Suave entre Páginas (Fade In/Out — ver js/core/page-transitions.js)
+   Só com JS habilitado (html.js): sem JS o body nunca ficaria visível.
+   Apenas opacity: transform no body quebraria position:fixed do header/menu. */
+html.js body {
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+html.js body.page-loaded {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js body {
+    opacity: 1;
+    transition: none;
+  }
+}

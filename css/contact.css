@@ -42,6 +42,13 @@
   letter-spacing: -0.03em;
 }
 
+/* Palavras divididas pelo contact-gsap.js para a animação de entrada do título:
+   inline-block é necessário para o transform (translateY) funcionar por palavra. */
+.contact-word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
 .contact-description {
   font-family: var(--font-sans);
   font-size: var(--text-lg);
@@ -112,12 +119,21 @@
 }
 
 /* Telefone com País Integrado */
+/* Eleva o grupo do telefone acima dos campos seguintes: o GSAP deixa transforms
+   nos irmãos do formulário (stacking contexts), que pintariam por cima do menu
+   aberto do seletor de DDI — em especial o campo de mensagem logo abaixo. */
+#group-telefone {
+  position: relative;
+  z-index: 3;
+}
+
 .phone-input-wrapper {
   display: flex;
+  align-items: stretch;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  overflow: hidden;
-  background-color: var(--bg-primary);
+  border-radius: var(--radius-md);
+  /* Sem overflow:hidden — cortaria o menu aberto do seletor de DDI */
+  background-color: var(--bg-secondary);
   transition: border var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -126,27 +142,121 @@
   box-shadow: 0 0 0 3px rgba(12, 124, 90, 0.15);
 }
 
+/* Seletor de DDI customizado (compacto, formato "+55 BR") */
 .phone-country {
-  border: none;
-  padding: 12px 8px 12px 16px;
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  color: var(--text-primary);
-  background-color: transparent;
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  align-items: stretch;
   border-right: 1px solid var(--border-color);
+}
+
+.phone-country-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px 0 14px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  white-space: nowrap;
   cursor: pointer;
+  /* O anel de foco fica no wrapper via :focus-within */
   outline: none;
 }
 
-.phone-input {
+.phone-country-toggle .chevron-icon {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+  color: var(--text-tertiary);
+  transition: transform var(--transition-fast);
+}
+
+.phone-country.is-open .phone-country-toggle .chevron-icon {
+  transform: rotate(180deg);
+}
+
+/* Lista aberta com o mesmo layout do gatilho ("+55 BR") e dos dropdowns do site */
+.phone-country-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  z-index: var(--z-dropdown);
+  transition: opacity var(--transition-fast),
+              transform var(--transition-fast),
+              visibility var(--transition-fast);
+}
+
+.phone-country.is-open .phone-country-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.phone-country-option {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
   border: none;
-  flex-grow: 1;
-  padding: 12px 16px;
+  background: transparent;
   font-family: var(--font-sans);
-  font-size: var(--text-base);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.phone-country-option:hover,
+.phone-country-option:focus-visible {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  outline: none;
+}
+
+.phone-country-option.is-selected {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+/* Especificidade maior que a regra global ".form-group input" (components.css),
+   que daria ao campo borda, raio e fundo próprios — quebrando o visual de
+   input único; aqui a moldura é só do wrapper e o campo fica "nu" por dentro. */
+.phone-input-wrapper .phone-input {
+  flex-grow: 1;
+  width: auto;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
   color: var(--text-primary);
   background-color: transparent;
   outline: none;
+}
+
+.phone-input-wrapper .phone-input:focus {
+  border: none;
+  box-shadow: none;
 }
 
 .form-textarea {

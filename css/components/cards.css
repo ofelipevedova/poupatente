@@ -1,0 +1,789 @@
+/* 3. Cards Premium */
+.card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: transform var(--transition-normal), 
+              box-shadow var(--transition-normal), 
+              border-color var(--transition-normal);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--text-tertiary);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-title {
+  margin-bottom: var(--space-2);
+}
+
+/* 4. Badges e Efeitos Decorativos */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-radius: var(--radius-full);
+  width: fit-content;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* 5. Hamburguer Menu (Mobile) */
+.hamburger {
+  position: relative;
+  display: flex;
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-full);
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--transition-fast);
+  z-index: var(--z-mobile-menu-toggle);
+}
+
+.hamburger:hover {
+  background-color: var(--bg-tertiary);
+}
+
+@media (min-width: 768px) {
+  .hamburger {
+    display: none;
+  }
+}
+
+.hamburger span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.375rem;
+  height: 2.5px;
+  background-color: var(--text-primary);
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-normal), opacity var(--transition-normal);
+}
+
+.hamburger span:first-child {
+  transform: translate(-50%, -50%) translateY(-6px);
+}
+
+.hamburger span:nth-child(2) {
+  transform: translate(-50%, -50%);
+}
+
+.hamburger span:last-child {
+  transform: translate(-50%, -50%) translateY(6px);
+}
+
+.hamburger.is-active span:first-child {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.hamburger.is-active span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.is-active span:last-child {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* 6. Mobile Nav Overlay */
+.mobile-menu {
+  position: fixed;
+  top: 5rem; /* Ajustado para a altura de 80px do header */
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 5rem);
+  background-color: var(--bg-primary);
+  z-index: var(--z-mobile-menu);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-6) var(--space-4);
+  gap: var(--space-6);
+  transform: translateX(100%);
+  transition: transform var(--transition-normal), top var(--transition-normal), height var(--transition-normal);
+  overflow-y: auto; /* Prática Sênior: permite rolagem interna do menu mobile se a tela for pequena */
+}
+
+/* Sombra atrás do drawer do menu mobile (abaixo do header, que permanece visível) */
+.mobile-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-normal);
+  z-index: var(--z-mobile-menu-backdrop);
+}
+
+.mobile-menu-backdrop.is-active {
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  /* Enquanto o menu está aberto, o header mantém a aparência "fixa" (sem a
+     cápsula flutuante do estado rolado), e o menu sempre começa logo abaixo
+     dele — evita o vão entre o header flutuante e o topo do drawer, e faz o
+     drawer cobrir quase toda a tela. */
+  html.mobile-menu-open .header.header-scrolled {
+    top: 0;
+    background-color: var(--bg-glass);
+    border-bottom: 1px solid var(--border-glass);
+  }
+
+  html.mobile-menu-open .header.header-scrolled .header-container {
+    width: 100%;
+    border-radius: 0;
+    box-shadow: none;
+    border: 1px solid transparent;
+    background-color: transparent;
+  }
+
+  html.mobile-menu-open .mobile-menu {
+    top: 5rem;
+    height: calc(100vh - 5rem);
+  }
+}
+
+.mobile-menu.is-active {
+  transform: translateX(0);
+}
+
+.mobile-menu .nav-link {
+  font-size: var(--text-base);
+  font-weight: var(--weight-regular);
+  padding: 0;
+  border-radius: 0;
+  width: 100%;
+  justify-content: flex-start;
+  height: auto;
+}
+
+/* Sem pill/realce de fundo nos itens do menu mobile — só a lista espaçada */
+.mobile-menu .nav-link.is-active,
+.mobile-menu .nav-link:hover {
+  background-color: transparent;
+}
+
+/* Acordeão para Dropdown no Mobile */
+@media (max-width: 767px) {
+  .mobile-menu .has-dropdown {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .mobile-menu .dropdown-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mobile-menu .dropdown-menu {
+    display: none;
+    width: 100%;
+    padding-left: var(--space-4);
+    border-top: none;
+    box-shadow: none;
+    background-color: transparent;
+  }
+
+  .mobile-menu .has-dropdown.is-open .dropdown-menu {
+    display: block;
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-tertiary);
+  }
+
+  .mobile-menu .dropdown-link {
+    display: block;
+    padding: var(--space-2) 0;
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    border-bottom: 1px solid rgba(18, 24, 27, 0.05);
+    text-align: left;
+  }
+
+  .mobile-menu .dropdown-link:last-child {
+    border-bottom: none;
+  }
+}
+
+/* 8. Componente de Post Destaque (Seção Insights) */
+.featured-post-card {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-xl); /* Borda arredondada de 24px */
+  overflow: hidden;
+  display: block;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow var(--transition-normal);
+}
+
+.featured-post-link-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  width: 100%;
+  min-height: 480px; /* Responsivo: menor no mobile */
+  text-decoration: none;
+  position: relative;
+  padding: var(--space-6) var(--space-4);
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .featured-post-link-wrapper {
+    min-height: 560px; /* Desktop: maior altura */
+    padding: var(--space-8);
+  }
+}
+
+.featured-post-image-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.featured-post-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.featured-post-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Gradiente linear suave que garante contraste WCAG sem matar as cores da foto original */
+  background: linear-gradient(180deg, 
+              rgba(18, 24, 27, 0) 15%, 
+              rgba(18, 24, 27, 0.45) 45%, 
+              rgba(18, 24, 27, 0.9) 95%);
+  transition: background-color var(--transition-normal);
+}
+
+.featured-post-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .featured-post-content {
+    gap: var(--space-8);
+  }
+}
+
+.featured-post-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.featured-post-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.featured-post-title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  color: #ffffff;
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+@media (min-width: 768px) {
+  .featured-post-title {
+    font-size: var(--text-2xl); /* 32px */
+  }
+}
+
+.featured-post-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transition: transform var(--transition-fast), 
+              background-color var(--transition-fast), 
+              color var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.featured-post-arrow svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  fill: none;
+}
+
+.featured-post-description {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.8);
+  max-width: 800px;
+  margin: 0;
+  line-height: var(--leading-relaxed);
+}
+
+@media (min-width: 768px) {
+  .featured-post-description {
+    font-size: var(--text-base);
+  }
+}
+
+.featured-post-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .featured-post-footer {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+
+.featured-post-meta-group {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+@media (min-width: 768px) {
+  .featured-post-meta-group {
+    gap: var(--space-8);
+  }
+}
+
+.featured-post-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.meta-author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.author-avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-full);
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 255, 255, 0.8);
+}
+
+.author-name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: #ffffff;
+}
+
+.meta-value {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: #ffffff;
+}
+
+.featured-post-tags {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.post-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.85rem;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-full);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+/* Micro-interações de Hover */
+.featured-post-card:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.featured-post-card:hover .featured-post-image {
+  transform: scale(1.02);
+}
+
+.featured-post-card:hover .featured-post-arrow {
+  transform: translate(3px, -3px);
+  background-color: #ffffff;
+  color: var(--text-primary);
+  border-color: #ffffff;
+}
+
+/* ==========================================================================
+   9. Componente de Abas e Filtros (Tabs & Sort)
+   ========================================================================== */
+.posts-filter-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  padding-bottom: 0;
+  /* Acima do grid de posts: os cards .reveal mantêm transform (stacking context)
+     e pintariam por cima do menu aberto do dropdown de ordenação. */
+  position: relative;
+  z-index: 3;
+}
+
+@media (min-width: 768px) {
+  .posts-filter-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0;
+  }
+}
+
+.tabs-wrapper {
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE/Edge */
+  border-bottom: 1px solid var(--border-color);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .tabs-wrapper {
+    flex-grow: 1;
+    margin-right: 32px; /* 32px de espaço exato do select */
+  }
+}
+
+.tabs-wrapper::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+.tabs-nav {
+  display: flex;
+  gap: 4px;
+}
+
+.tab-button {
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  margin-bottom: -1px; /* Alinha sobre a linha inferior do tabs-wrapper */
+}
+
+.tab-button:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+}
+
+.tab-button.is-active {
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border-bottom-color: var(--accent);
+}
+
+/* Dropdown de Ordenação Customizado */
+.sort-wrapper {
+  padding-bottom: 8px;
+}
+
+@media (min-width: 768px) {
+  .sort-wrapper {
+    padding-bottom: 0;
+  }
+}
+
+.custom-select-wrapper {
+  position: relative;
+  display: inline-block;
+  min-width: 160px;
+}
+
+/* Gatilho do dropdown customizado — mesma linguagem do seletor de DDI do contato:
+   hover na borda, anel verde no foco/aberto e chevron que gira. */
+.sort-select-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 0.6rem 0.75rem 0.6rem 1rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  outline: none;
+  transition: border var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.sort-select-toggle:hover {
+  border-color: var(--text-tertiary);
+}
+
+.custom-select-wrapper.is-open .sort-select-toggle,
+.sort-select-toggle:focus-visible {
+  border-color: #0C7C5A;
+  box-shadow: 0 0 0 3px rgba(12, 124, 90, 0.15);
+}
+
+.sort-select-toggle .chevron-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  stroke-width: 2;
+  color: var(--text-tertiary);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.sort-select-toggle:hover .chevron-icon {
+  color: var(--text-primary);
+}
+
+.custom-select-wrapper.is-open .sort-select-toggle .chevron-icon {
+  transform: rotate(180deg);
+}
+
+/* Lista aberta com o mesmo layout do gatilho e dos dropdowns do site */
+.sort-select-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 100%;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px);
+  z-index: var(--z-dropdown);
+  transition: opacity var(--transition-fast),
+              transform var(--transition-fast),
+              visibility var(--transition-fast);
+}
+
+.custom-select-wrapper.is-open .sort-select-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.sort-select-option {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  color: var(--text-secondary);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.sort-select-option:hover,
+.sort-select-option:focus-visible {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  outline: none;
+}
+
+.sort-select-option.is-selected {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+
+/* ==========================================================================
+   10. Componente de Card de Post (Post Card Grid)
+   ========================================================================== */
+.posts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8) var(--space-6);
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .posts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .posts-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-card-link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  text-decoration: none;
+  height: 100%;
+}
+
+.post-card-image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-top: 62.5%; /* Aspect Ratio 16:10 */
+  border-radius: var(--radius-xl); /* Borda arredondada premium de 24px */
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background-color: var(--bg-tertiary);
+}
+
+.post-card-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  transition: transform var(--transition-normal);
+}
+
+.post-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-grow: 1;
+}
+
+.post-card-category {
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--accent); /* Cor verde */
+  text-transform: capitalize;
+}
+
+.post-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  line-height: var(--leading-tight);
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.post-card-title span {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.post-card-arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: var(--accent);
+  transition: transform var(--transition-normal), color var(--transition-normal);
+  margin-top: 2px;
+}
+
+.post-card-description {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  color: var(--text-secondary);
+  line-height: var(--leading-relaxed);
+  margin: 0;
+}
+
+/* Micro-interações do Post Card */
+.post-card:hover .post-card-image {
+  transform: scale(1.015);
+}
+
+.post-card:hover .post-card-arrow {
+  transform: translate(2px, -2px);
+  color: var(--accent-hover);
+}
+
+
