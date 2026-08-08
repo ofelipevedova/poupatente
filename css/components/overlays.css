@@ -178,58 +178,8 @@
   box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
 }
 
-.whatsapp-float-btn svg {
+.whatsapp-float-btn svg,
+.whatsapp-float-btn img {
   width: 1.875rem;
   height: 1.875rem;
 }
-
-/* ==========================================================================
-   19. Card Destacado (Invenção)
-   ========================================================================== */
-.featured-card {
-  background-color: var(--bg-primary);
-  border-color: var(--accent) !important;
-  box-shadow: var(--shadow-lg) !important;
-  transform: scale(1.02);
-}
-
-.featured-card::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  border: 2px solid var(--accent);
-  pointer-events: none;
-}
-
-/* ==========================================================================
-   20. Estilos Globais e Ajustes Específicos
-   ========================================================================== */
-.card-link:hover, .text-link:hover {
-  color: var(--accent-hover) !important;
-}
-
-.subservices-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  font-size: var(--text-xs);
-  color: var(--text-secondary);
-}
-
-.subservices-list li {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.subservices-list li::before {
-  content: "•";
-  color: var(--accent);
-  font-weight: bold;
-}
-
-

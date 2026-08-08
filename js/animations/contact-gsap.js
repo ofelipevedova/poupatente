@@ -68,7 +68,7 @@ function initContactGSAP() {
       '-=0.5'
     )
     // Imagem da lâmpada: subida + zoom sutil, em paralelo com o formulário
-    .fromTo('.contact-hero-image-wrapper',
+    .fromTo('.contact-map-wrapper',
       { y: 70, scale: 0.94, opacity: 0 },
       { y: 0, scale: 1, opacity: 1, duration: 1.1, ease: 'power3.out' },
       '<-0.2'
@@ -76,21 +76,6 @@ function initContactGSAP() {
 
   // 2. Parallax sutil da imagem dentro da moldura enquanto a página rola
   // (transform apenas, fluido no compositor — mesma técnica do card do fundador).
-  gsap.fromTo('.contact-hero-image',
-    { y: '-4%', scale: 1.08 },
-    {
-      y: '4%',
-      scale: 1.08,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.contact-hero-image-wrapper',
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: 0.8
-      }
-    }
-  );
-
   // O footer já é animado por initHomeGSAP() (seletores .footer-* são globais).
 
   // Rede de segurança: recalcula as posições dos triggers após o load completo

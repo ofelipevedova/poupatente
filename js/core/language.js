@@ -6,6 +6,7 @@ function initLanguage() {
   const setLanguage = (lang) => {
     document.documentElement.setAttribute('lang', lang);
     localStorage.setItem('poupatente-lang', lang);
+    window.applyPoupatenteTranslations?.(lang);
 
     // Atualiza os seletores de idiomas visuais
     languageButtons.forEach(btn => {
@@ -34,4 +35,3 @@ function initLanguage() {
     });
   });
 }
-

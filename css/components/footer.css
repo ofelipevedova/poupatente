@@ -17,7 +17,7 @@
 .footer-card {
   background-color: var(--bg-primary);
   border-radius: 20px;
-  padding: var(--space-8) var(--space-6);
+  padding: 32px 24px;
   box-shadow: none; /* Flat sem sombra solicitado */
   width: 100%;
   box-sizing: border-box;
@@ -25,17 +25,17 @@
 
 @media (min-width: 1024px) {
   .footer-card {
-    padding: 36px 80px 48px 80px;
+    padding: 36px 80px 24px;
   }
 }
 
 .footer-card-content {
-  max-width: 1200px;
+  max-width: 1216px;
   width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: 32px;
 }
 
 @media (min-width: 1024px) {
@@ -101,6 +101,12 @@ img.footer-logo {
   gap: 16px;
 }
 
+/* O layout atual do Figma reserva os três espaços sociais, mas exibe somente o LinkedIn. */
+.footer-socials .social-btn:not(:first-child) {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .social-btn {
   display: flex;
   align-items: center;
@@ -118,8 +124,8 @@ img.footer-logo {
 }
 
 .social-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 /* Voltar ao Topo */
@@ -175,38 +181,25 @@ img.footer-logo {
 
 /* Corpo do Card */
 .footer-card-body {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
   text-align: left;
 }
 
 @media (min-width: 1024px) {
   .footer-card-body {
-    display: flex;
-    flex-direction: row;
+    display: grid;
+    grid-template-columns: minmax(0, 619px) 1fr;
     justify-content: space-between;
-    align-items: flex-start;
-    gap: 32px;
+    gap: 40px 109px;
   }
 
-  .footer-card-body > div:first-child {
-    max-width: 711px;
-    width: 100%;
-    flex-grow: 1;
-  }
-
-  .footer-card-body > .footer-menu-col {
-    flex-shrink: 0;
-  }
-
-  .footer-card-body > .footer-menu-col:nth-child(2) {
-    width: 74px;
-  }
-
-  .footer-card-body > .footer-menu-col:nth-child(3) {
-    width: 201px;
-  }
+  .footer-card-body > div:first-child { display: contents; }
+  .footer-card-body > div:first-child > div:first-child { grid-column: 1; grid-row: 1; }
+  .footer-contact-section { grid-column: 1 / -1; grid-row: 2; }
+  .footer-card-body > .footer-menu-col { grid-column: 2; grid-row: 1; }
+  .footer-card-body > .footer-menu-col:nth-child(3) { display: none; }
 }
 
 .footer-description {
@@ -215,8 +208,8 @@ img.footer-logo {
   font-weight: var(--weight-regular);
   color: #485A61;
   line-height: var(--leading-relaxed);
-  margin: 0 0 var(--space-8) 0;
-  max-width: 711px;
+  margin: 0;
+  max-width: 619px;
 }
 
 .footer-section-title {
@@ -237,7 +230,7 @@ img.footer-logo {
 .footer-contact-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 12px;
 }
 
 @media (min-width: 640px) {
@@ -249,11 +242,11 @@ img.footer-logo {
 .contact-box {
   border: 1px solid #D9E2E4;
   border-radius: 8px;
-  padding: 12px 16px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 88px;
+  min-height: 64px;
   box-sizing: border-box;
   position: relative;
 }
@@ -261,21 +254,21 @@ img.footer-logo {
 .contact-box-label {
   font-family: var(--font-sans);
   font-weight: var(--weight-semibold);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   color: #485A61;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  text-transform: none;
+  letter-spacing: 0;
 }
 
 .contact-box-value {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: var(--weight-regular);
   color: #7A9099;
   line-height: var(--leading-snug);
   text-decoration: none;
-  margin: 4px 0 0 0;
-  word-break: break-all;
+  margin: 6px 0 0 0;
+  word-break: normal;
 }
 
 a.contact-box-value:hover {
@@ -284,13 +277,13 @@ a.contact-box-value:hover {
 
 .address-box {
   justify-content: flex-start;
-  gap: 8px;
+  gap: 4px;
 }
 
 .map-link {
   font-family: var(--font-sans);
   font-weight: var(--weight-medium);
-  font-size: 15px;
+  font-size: var(--text-base);
   color: var(--accent);
   text-decoration: underline;
   margin-top: auto;
@@ -305,7 +298,7 @@ a.contact-box-value:hover {
 .footer-menu-col {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 .footer-menu-links {
@@ -313,7 +306,8 @@ a.contact-box-value:hover {
   padding: 0;
   margin: 0;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
@@ -324,6 +318,11 @@ a.contact-box-value:hover {
   color: #485A61;
   text-decoration: none;
   transition: color var(--transition-fast);
+}
+
+/* A referência possui apenas o menu principal. */
+.footer-card-body > .footer-menu-col:nth-child(3) {
+  display: none;
 }
 
 .footer-menu-links a:hover {
@@ -401,5 +400,3 @@ a.contact-box-value:hover {
 [data-theme="dark"] .footer-menu-links a:hover {
   color: var(--accent);
 }
-
-

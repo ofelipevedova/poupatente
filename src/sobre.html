@@ -3,9 +3,11 @@ title: "Sobre nós - Poupatente"
 permalink: sobre.html
 description: "Conheça a Poupatente: agência especializada em propriedade intelectual com 25 anos de atuação no Brasil, do inventor independente à empresa estrangeira."
 useGsap: true
+useCtaBanner: true
 animationScript: about-gsap.js
 ---
 {% include "head.njk" %}
+{% from "components/cta-banner.njk" import ctaBanner %}
 <body>
   <div id="top"></div>
 
@@ -24,63 +26,30 @@ animationScript: about-gsap.js
         <div class="container">
           <span class="about-eyebrow">Quem somos</span>
           <div class="about-hero-grid">
-            <h1 class="about-hero-heading">Somos o suporte de inovações<br>que mudam o mundo...</h1>
-            <p class="about-hero-lede">A Poupatente é uma agência especializada em patentear propriedade intelectual, com 25 anos de atuação no Brasil. Ajudamos inventores independentes, startups, indústrias já consolidadas e empresas estrangeiras a transformar inovação em direito reconhecido.</p>
+            <h1 class="about-hero-heading">nossa agência de patentes</h1>
+            <div class="about-hero-content">
+              <p class="about-hero-lede">A equipe especializada de Marcelo Dreon acumula mais de 25 anos de experiência na proteção das invenções por patente, oferecendo atendimento personalizado e próximo aos clientes, para que cada decisão seja estratégica e segura.</p>
+              <a class="action-button action-button--primary action-button--md about-hero-cta" href="/contato.html">Bora patentear?</a>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Seção 2: Imagem de abertura -->
+      <!-- Imagem de abertura -->
       <section class="about-photo">
         <div class="container">
-          <img src="assets/images/about-team.jpg" alt="Escritório da Poupatente" class="about-photo-img">
+          <img src="assets/images/about-team.jpg" alt="Detalhe arquitetônico do escritório da Poupatente" class="about-photo-img">
         </div>
       </section>
 
-      <!-- Seção 3: O que guia o nosso trabalho -->
-      <section class="about-values" id="valores">
+      <!-- Seção 3: Manifesto -->
+      <section class="about-manifesto" aria-labelledby="about-manifesto-title">
         <div class="container">
-          <h2 class="about-values-heading">O que guia o nosso trabalho</h2>
-          <div class="about-values-grid">
-            <!-- Valor 1: Rigor técnico -->
-            <div class="about-value">
-              <div class="about-value-icon">
-                <!-- Ícone: Documento com check (validação/aprovação) -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <polyline points="9 14 11 16 15 12" />
-                </svg>
-              </div>
-              <h3 class="about-value-title">Rigor técnico</h3>
-              <p class="about-value-desc">Não nos contentamos com a primeira resposta. Aprofundamos cada busca de anterioridade e questionamos exigências do INPI sempre que isso favorece o cliente.</p>
-            </div>
-
-            <!-- Valor 2: Atendimento a dois públicos -->
-            <div class="about-value">
-              <div class="about-value-icon">
-                <!-- Ícone: Balão de conversa -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z" />
-                </svg>
-              </div>
-              <h3 class="about-value-title">Atendimento a dois públicos</h3>
-              <p class="about-value-desc">Falamos a língua do inventor brasileiro e a língua da empresa estrangeira que chega ao Brasil, com o mesmo padrão técnico para os dois.</p>
-            </div>
-
-            <!-- Valor 3: Escuta antes da estratégia -->
-            <div class="about-value">
-              <div class="about-value-icon">
-                <!-- Ícone: Lâmpada (ideia) -->
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 18h6" />
-                  <path d="M10 22h4" />
-                  <path d="M12 2a7 7 0 0 0-4 12.9V17h8v-2.1A7 7 0 0 0 12 2z" />
-                </svg>
-              </div>
-              <h3 class="about-value-title">Escuta antes da estratégia</h3>
-              <p class="about-value-desc">Entendemos o negócio antes de definir o que e como proteger. Cada estratégia de proteção nasce de uma conversa, não de um modelo pronto.</p>
-            </div>
+          <div class="about-manifesto__content">
+            <p class="about-manifesto__eyebrow">Manifesto</p>
+            <h2 class="about-manifesto__title" id="about-manifesto-title">Expertise, proximidade e proteção inteligente para sua invenção.</h2>
+            <p class="about-manifesto__text">Trabalhamos com inventores e empresas que levam a inovação a sério. Cortamos a burocracia que não agrega. Simplificamos o complexo sem perder o rigor técnico. Poupar é cuidar do tempo, do investimento e do futuro de quem inventa. É transformar invenções em patrimônio. Não prometemos atalhos mágicos. Prometemos clareza, inteligência e proteção bem feita.</p>
+            <p class="about-manifesto__signature"><strong>Poupatente.</strong><br><strong>Mais invenções. Melhor protegidas.</strong></p>
           </div>
         </div>
       </section>
@@ -90,7 +59,7 @@ animationScript: about-gsap.js
         <div class="container">
           <div class="credibility-header">
             <h2 class="credibility-heading">Por que a Poupatente?</h2>
-            <p class="credibility-lede">Agência de patentes especializada. Simplificamos o complexo sem perder o rigor técnico, com suporte ponta a ponta em cada fase do ciclo de vida da patente, do início ao fim.</p>
+            <div class="credibility-lede"><p>Há mais de 25 anos, ajudamos inventores e empresas a transformar soluções técnicas em ativos protegidos.</p><p>Unimos conhecimento técnico, estratégia e proximidade para simplificar cada decisão sem perder o rigor necessário para proteger uma invenção.</p></div>
           </div>
 
           <div class="bento-row bento-row-top">
@@ -98,12 +67,10 @@ animationScript: about-gsap.js
               <span class="bento-card-headline"><span class="bento-counter" data-target="25">25</span></span>
               <p class="bento-card-caption">anos de trajetória em propriedade intelectual.</p>
             </div>
-
             <div class="bento-card bento-card--stacked bento-card--teal" style="flex: 4;">
               <span class="bento-card-headline">INPI</span>
               <p class="bento-card-caption">Agente da propriedade industrial registrado</p>
             </div>
-
             <div class="bento-card bento-card--inline bento-card--cream" style="flex: 5;">
               <span class="bento-card-headline">Time</span>
               <div class="bento-card-caption-wrap">
@@ -119,7 +86,6 @@ animationScript: about-gsap.js
                 <p class="bento-card-caption">pedidos depositados no Brasil e no exterior.</p>
               </div>
             </div>
-
             <div class="bento-card bento-card--inline bento-card--maroon" style="flex: 1;">
               <span class="bento-card-headline">PCT</span>
               <div class="bento-card-caption-wrap">
@@ -132,50 +98,114 @@ animationScript: about-gsap.js
         </div>
       </section>
 
-      <!-- Seção 5: Conheça o fundador -->
-      <section class="about-founder" id="fundador">
+      <!-- Seção 3: O que guia o nosso trabalho -->
+      <section class="about-values" id="valores">
         <div class="container">
-          <div class="founder-stack">
-            <!-- Camadas decorativas em cascata atrás da foto (animadas pelo about-gsap.js) -->
-            <span class="founder-layer founder-layer--1" aria-hidden="true"></span>
-            <span class="founder-layer founder-layer--2" aria-hidden="true"></span>
-            <div class="founder-card">
-            <img src="assets/images/founder-marcelo.png" alt="Marcelo Dreon, fundador da Poupatente" class="founder-card-img">
-            <span class="founder-tag founder-tag--role">Fundador</span>
-            <span class="founder-tag founder-tag--name">Marcelo Dreon</span>
-            <div class="founder-panel">
-              <h2 class="founder-panel-heading">Conheça o fundador</h2>
-              <p class="founder-panel-text">Com 25 anos dedicados à propriedade intelectual, Marcelo lidera a Poupatente com a mesma pergunta que guia cada projeto da agência: o que essa inovação realmente precisa para virar um direito protegido? Essa pergunta orienta cada busca de anterioridade, cada estratégia de depósito e cada decisão da equipe.</p>
+          <h2 class="about-values-heading">O que orienta nosso trabalho.</h2>
+          <p class="about-values-intro">Não tratamos uma invenção como apenas mais um processo. Cada projeto começa com questionamento, escuta e uma estratégia construída de acordo com o que realmente precisa ser protegido.</p>
+          <div class="about-values-grid">
+            <!-- Valor 1: Rigor técnico -->
+            <div class="about-value">
+              <div class="about-value-icon">
+                <!-- Ícone: Documento com check (validação/aprovação) -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <polyline points="9 14 11 16 15 12" />
+                </svg>
+              </div>
+              <h3 class="about-value-title">O questionamento no centro</h3>
+              <p class="about-value-desc">Acreditamos em ideias que incomodam, desafiam o óbvio e mudam regras. É desse atrito com o comum que nascem as verdadeiras transformações.</p>
             </div>
+
+            <!-- Valor 2: Atendimento a dois públicos -->
+            <div class="about-value">
+              <div class="about-value-icon">
+                <!-- Ícone: Balão de conversa -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8z" />
+                </svg>
+              </div>
+              <h3 class="about-value-title">Multiculturalidade</h3>
+              <p class="about-value-desc">Quanto mais diversidade, maior o repertório. Diferentes perspectivas ampliam nossa maneira de pensar e ajudam a construir soluções mais completas, criativas e adequadas a cada contexto.</p>
+            </div>
+
+            <!-- Valor 3: Escuta antes da estratégia -->
+            <div class="about-value">
+              <div class="about-value-icon">
+                <!-- Ícone: Lâmpada (ideia) -->
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6" />
+                  <path d="M10 22h4" />
+                  <path d="M12 2a7 7 0 0 0-4 12.9V17h8v-2.1A7 7 0 0 0 12 2z" />
+                </svg>
+              </div>
+              <h3 class="about-value-title">Flexibilidade para evoluir</h3>
+              <p class="about-value-desc">Gostamos de desafios e não nos prendemos a respostas prontas. Mantemos abertura para aprender, rever caminhos e encontrar novas possibilidades para cada invenção.</p>
+            </div>
+
+            <!-- Valor 4: Flexibilidade estratégica -->
+            <div class="about-value">
+              <div class="about-value-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6" />
+                  <path d="M10 22h4" />
+                  <path d="M12 2a7 7 0 0 0-4 12.9V17h8v-2.1A7 7 0 0 0 12 2z" />
+                </svg>
+              </div>
+              <h3 class="about-value-title">Antes da patente, a escuta</h3>
+              <p class="about-value-desc">Queremos entender o que você pensa, sente e imagina, porque toda invenção nasce primeiro em alguém.<br><br>Compreender a ideia, seu contexto e quem está por trás dela é o primeiro passo para evitar erros e construir uma proteção que faça sentido.</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Seção 6: CTA Final -->
-      <section class="about-cta" id="contato-cta">
-        <div class="container">
-          <div class="about-cta-panel">
-            <h2 class="about-cta-heading">Pronto para proteger a sua inovação?</h2>
-            <p class="about-cta-sub">Comece com uma avaliação inicial gratuita. Sem compromisso.</p>
-            <div class="about-cta-buttons">
-              <a href="contato.html" class="btn btn--white">
-                <span>Solicitar avaliação</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="7" y1="17" x2="17" y2="7"></line>
-                  <polyline points="7 7 17 7 17 17"></polyline>
-                </svg>
-              </a>
-              <a href="https://wa.me/5511993532618" target="_blank" rel="noopener" class="btn btn--ghost-white">
-                <span>Falar pelo whatsapp</span>
-                <svg viewBox="0 0 24 24" fill="currentColor" stroke="none">
-                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.455L0 24zm6.59-4.846c1.66.986 3.285 1.489 4.887 1.492 5.485.002 9.932-4.43 9.935-9.887.002-2.645-1.022-5.13-2.885-6.996C16.72 1.897 14.237.87 11.603.87 6.115.87 1.666 5.305 1.663 10.763c-.001 1.705.474 3.327 1.381 4.764l-.946 3.454 3.55-.927zM17.43 14.77c-.318-.16-1.884-.93-2.176-1.037-.291-.107-.504-.16-.716.16-.212.32-.821 1.037-1.006 1.25-.185.214-.37.24-.688.08-.318-.16-1.343-.495-2.559-1.579-.947-.844-1.586-1.887-1.772-2.207-.185-.32-.02-.493.14-.652.143-.143.318-.37.476-.557.158-.186.212-.32.318-.532.106-.213.053-.4-.027-.557-.08-.16-.716-1.727-.98-2.368-.258-.62-.52-.536-.716-.546-.185-.01-.397-.01-.609-.01-.212 0-.556.08-.847.4-.29.32-1.112 1.09-1.112 2.66 0 1.57 1.138 3.09 1.297 3.31.16.213 2.24 3.42 5.424 4.792.757.327 1.348.522 1.81.667.76.24 1.45.207 2.0.125.61-.09 1.884-.77 2.15-1.517.264-.747.264-1.387.185-1.517-.078-.13-.29-.21-.609-.37z"/>
-                </svg>
-              </a>
+      <!-- Escala pequena, atendimento humano -->
+      <section class="about-scale" aria-labelledby="about-scale-title">
+        <div class="container about-scale-grid">
+          <div class="about-scale-content">
+            <p class="about-scale-eyebrow">Escala pequena, atendimento humano</p>
+            <h2 id="about-scale-title">Orgulhosos de manter nossa escala pequena com um toque humano</h2>
+            <p class="about-scale-lede">Escolhemos crescer sem abrir mão da proximidade.</p>
+            <p>Isso significa conhecer cada projeto, acompanhar as decisões importantes e estar disponível durante todo o processo de proteção.</p>
+            <p>Aqui, sua invenção não passa por uma linha de produção. Ela é compreendida, discutida e protegida por pessoas que reconhecem o valor do que está sendo criado.</p>
+          </div>
+          <figure class="about-scale-figure">
+            <img src="assets/images/post-design-team.png" alt="Equipe reunida em um ambiente de trabalho colaborativo" class="about-scale-image">
+          </figure>
+        </div>
+      </section>
+
+      <!-- Seção 5: Conheça o fundador -->
+      <section class="about-founder" id="fundador">
+        <div class="container about-founder-grid">
+          <div class="founder-stack">
+            <!-- Camadas decorativas em cascata atrás da foto (animadas pelo about-gsap.js) -->
+            <span class="founder-layer founder-layer--1" aria-hidden="true"></span>
+            <span class="founder-layer founder-layer--2" aria-hidden="true"></span>
+            <div class="founder-card">
+              <img src="assets/images/founder-marcelo.jpeg" alt="Marcelo Dreon, fundador da Poupatente" class="founder-card-img">
             </div>
+          </div>
+          <div class="founder-content">
+            <p class="founder-eyebrow">Quem está à frente</p>
+            <h2>Marcelo Dreon</h2>
+            <p>Há mais de 25 anos, Marcelo Dreon trabalha com propriedade intelectual e acompanha inventores e empresas na transformação de novas ideias em direitos protegidos.</p>
+            <p>Sua atuação combina experiência técnica, pensamento estratégico e atendimento próximo. Em vez de partir de soluções prontas, cada projeto começa com uma pergunta:</p>
+            <p class="founder-question">O que essa invenção realmente precisa para ser bem protegida?</p>
+            <p>É essa pergunta que orienta as buscas, os depósitos e as decisões tomadas pela equipe da Poupatente.</p>
           </div>
         </div>
       </section>
+
+      <!-- Seção 6: CTA Final -->
+      {{ ctaBanner(
+        "about-final-cta-title",
+        "Pronto para proteger a sua inovação?",
+        "Comece com uma avaliação inicial gratuita. Sem compromisso.",
+        "about-final-cta",
+        "contato-cta"
+      ) }}
     </main>
 
     <!-- Footer -->

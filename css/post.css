@@ -99,37 +99,6 @@
   color: var(--text-primary);
 }
 
-.post-actions-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.post-action-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
-  background: transparent;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.post-action-btn:hover {
-  background-color: var(--bg-secondary);
-  color: #0C7C5A;
-  border-color: #0C7C5A;
-}
-
-.post-action-btn svg {
-  width: 18px;
-  height: 18px;
-}
-
 /* 3. Área de Leitura Otimizada */
 .post-content-container {
   max-width: 720px;
@@ -265,18 +234,6 @@
   font-size: var(--text-base);
   color: var(--text-secondary);
   margin: 0 0 var(--space-4) 0;
-}
-
-.more-posts-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 32px;
-}
-
-@media (min-width: 640px) {
-  .more-posts-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
 }
 
 /* Animação para itens do artigo */

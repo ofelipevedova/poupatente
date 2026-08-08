@@ -20,8 +20,14 @@ document.addEventListener('DOMContentLoaded', () => {
     'initMenuPillStroke',
     'initLanguage',
     'initAssessmentModal',
+    'initCtaBanner',
     'initHomeGSAP',
     'initAboutGSAP',
+    'initInventionGSAP',
+    'initIndustrialDesignGSAP',
+    'initTrademarksAnimations',
+    'initTrademarksCarousel',
+    'initTrademarksFaq',
     'initContactGSAP',
     'initHeroDotsBackground'
   ];

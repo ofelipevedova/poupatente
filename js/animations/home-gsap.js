@@ -322,7 +322,8 @@ function initHomeGSAP() {
   // sincronizados), e acende o nó assim que a trilha o alcança.
   // Só opacidade na bolinha (sem scale/y): positionJourneyTrack() mede a posição dos nós
   // via getBoundingClientRect(), e um transform aplicado no momento da medição desalinharia a trilha.
-  document.querySelectorAll('#timeline-block .journey-step').forEach((step) => {
+  const journeySteps = document.querySelectorAll('#timeline-block .journey-step');
+  journeySteps.forEach((step, index) => {
     const stepTl = gsap.timeline({
       scrollTrigger: {
         trigger: step,
@@ -335,6 +336,14 @@ function initHomeGSAP() {
       .fromTo(step.querySelector('.journey-node'), { opacity: 0 }, { opacity: 1, duration: 0.5, ease: 'power2.out' })
       .fromTo(step.querySelector('.journey-content'), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, '-=0.45');
 
+    if (index === journeySteps.length - 1) {
+      stepTl.fromTo('#timeline-block .journey-cta',
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, ease: 'power3.out' },
+        '+=0.2'
+      );
+    }
+
     ScrollTrigger.create({
       trigger: step,
       start: 'top 62%',
@@ -343,22 +352,6 @@ function initHomeGSAP() {
       onLeaveBack: () => step.classList.remove('is-active')
     });
   });
-
-  // Botão final
-  gsap.fromTo('#timeline-block .journey-cta-btn',
-    { y: 20, opacity: 0 },
-    {
-      y: 0,
-      opacity: 1,
-      duration: 0.7,
-      ease: 'power3.out',
-      scrollTrigger: {
-        trigger: '#timeline-block .journey-cta-btn',
-        start: 'top 90%',
-        toggleActions: 'play reverse play reverse'
-      }
-    }
-  );
 
   // 6. Bloco 6: Credibilidade / Por que a Poupatente (Bento Grid)
   // toggleActions 'play reverse play reverse': entra ao rolar para dentro da seção e sai

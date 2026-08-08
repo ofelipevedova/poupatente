@@ -7,6 +7,7 @@ ogTitle: "Contato | Poupatente"
 ogDescription: "Fale conosco e proteja suas marcas e patentes hoje mesmo."
 ogType: website
 useGsap: true
+useContactForm: true
 animationScript: contact-gsap.js
 footerWhite: true
 ---
@@ -31,8 +32,8 @@ footerWhite: true
             <!-- Lado Esquerdo: Formulário de Contato -->
             <div class="contact-form-col reveal">
               <div class="contact-form-wrapper">
-                <h1 class="contact-title">Fale conosco</h1>
-                <p class="contact-description">Nossa equipe está pronta para te atender.</p>
+                <h1 class="contact-title">Nosso alcance é global.<br>Nossa casa é São Paulo.</h1>
+                <p class="contact-description">Colaboração e crescimento, vamos nos conectar?</p>
                 
                 <form id="contact-form" class="contact-form" novalidate>
                   <!-- Nome e Sobrenome (2 colunas) -->
@@ -56,31 +57,6 @@ footerWhite: true
                     <span class="error-message">Por favor, insira um email válido.</span>
                   </div>
 
-                  <!-- Telefone com seletor de DDI -->
-                  <div class="form-group" id="group-telefone">
-                    <label for="telefone" class="form-label">Telefone</label>
-                    <div class="phone-input-wrapper">
-                      <!-- Dropdown customizado de DDI (select nativo não permite estilizar a lista aberta) -->
-                      <div class="phone-country" id="phone-country">
-                        <button type="button" class="phone-country-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Código do país">
-                          <span class="phone-country-label">+55 BR</span>
-                          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                          </svg>
-                        </button>
-                        <ul class="phone-country-menu" role="listbox" aria-label="Código do país">
-                          <li><button type="button" class="phone-country-option is-selected" role="option" aria-selected="true" data-dial="+55">+55 BR</button></li>
-                          <li><button type="button" class="phone-country-option" role="option" aria-selected="false" data-dial="+1">+1 US</button></li>
-                          <li><button type="button" class="phone-country-option" role="option" aria-selected="false" data-dial="+351">+351 PT</button></li>
-                          <li><button type="button" class="phone-country-option" role="option" aria-selected="false" data-dial="+34">+34 ES</button></li>
-                        </ul>
-                        <input type="hidden" id="country-code" name="ddi" value="+55">
-                      </div>
-                      <input type="tel" id="telefone" name="telefone" class="phone-input" placeholder="+55 (00) 000-0000">
-                    </div>
-                    <span class="error-message">Telefone inválido.</span>
-                  </div>
-
                   <!-- Assunto / Mensagem -->
                   <div class="form-group" id="group-assunto">
                     <label for="assunto" class="form-label">Assunto<span>*</span></label>
@@ -89,15 +65,24 @@ footerWhite: true
                   </div>
 
                   <!-- Botão Enviar -->
-                  <button type="submit" class="btn-submit">Enviar</button>
+                  <button type="submit" class="action-button action-button--primary action-button--md action-button--full">Enviar</button>
                 </form>
               </div>
             </div>
 
-            <!-- Lado Direito: Imagem Conceitual da Lâmpada (Fiel ao Figma) -->
+            <!-- Lado Direito: Localização -->
             <div class="contact-image-col reveal">
-              <div class="contact-hero-image-wrapper">
-                <img src="assets/images/contact-hero.png" alt="Mão estendida em direção a uma lâmpada brilhante flutuante" class="contact-hero-image">
+              <div class="contact-map-wrapper">
+                <iframe
+                  class="contact-map"
+                  title="Mapa da Poupatente — Rua Pio XII, 414, São Paulo"
+                  src="https://www.google.com/maps?q=Rua%20Pio%20XII%20414%2C%20S%C3%A3o%20Paulo%2C%20SP%2C%2001322-030&z=16&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <a class="contact-map-address" href="https://maps.google.com/?q=Rua+Pio+XII+414+Sao+Paulo" target="_blank" rel="noopener">
+                  Rua Pio XII, 414 · São Paulo, SP
+                </a>
               </div>
             </div>
 

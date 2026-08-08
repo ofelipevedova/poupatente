@@ -8,6 +8,8 @@ ogDescription: "Plataforma digital moderna e fluida desenvolvida com as melhores
 ogType: website
 useGsap: true
 useAnime: true
+useAssessmentModal: true
+useHeroDots: true
 animationScript: home-gsap.js
 ---
 {% include "head.njk" %}
@@ -43,7 +45,7 @@ animationScript: home-gsap.js
             </div>
             
             <h1 class="hero-title-main">
-              <span class="lang-pt">Proteja sua<br>inovação no Brasil<span class="green-dot">.</span></span>
+              <span class="lang-pt">Proteção das invenções<br>por patente no Brasil<span class="green-dot">.</span></span>
               <span class="lang-en">Protect your<br>innovation in Brazil<span class="green-dot">.</span></span>
             </h1>
           </div>
@@ -68,22 +70,16 @@ animationScript: home-gsap.js
             <!-- Col 3: Description and Buttons -->
             <div class="hero-content-col">
               <p class="hero-desc-text">
-                <span class="lang-pt">Especialistas em patentes no Brasil, do estado da técnica à concessão. Também protegemos desenhos industriais e marcas, para resguardar o seu negócio por inteiro.</span>
+                <span class="lang-pt">Somos uma agência de patentes especializada, com 25 anos de trajetória. Procuramos simplificar o complexo sem perder rigor técnico, oferecendo suporte ponta a ponta para cada fase do ciclo da vida da patente do início ao fim.</span>
                 <span class="lang-en">Patent specialists in Brazil, from prior art to grant. We also protect industrial designs and trademarks, to safeguard your business in full.</span>
               </p>
               
               <div class="hero-cta-buttons">
-                <button class="btn btn-primary btn-hero-cta" data-open-modal="assessment-modal">
-                  <span class="lang-pt">Avaliação inicial gratuita</span>
-                  <span class="lang-en">Free initial assessment</span>
-                  <span class="arrow-circle">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7"></line>
-                      <polyline points="7 7 17 7 17 17"></polyline>
-                    </svg>
-                  </span>
+                <button class="action-button action-button--primary action-button--lg" data-open-modal="assessment-modal">
+                  <span class="lang-pt">Falar com um especialista</span>
+                  <span class="lang-en">Talk to a specialist</span>
                 </button>
-                <a href="#services-block" class="btn btn-secondary btn-hero-sec">
+                <a href="#services-block" class="action-button action-button--secondary action-button--lg">
                   <span class="lang-pt">Ver serviços</span>
                   <span class="lang-en">View services</span>
                 </a>
@@ -100,16 +96,22 @@ animationScript: home-gsap.js
             <p class="manifesto-text">
               Toda inovação começa como uma ideia. Transformá-la em um direito reconhecido no Brasil exige enfrentar o <strong>INPI, prazos rígidos, exigências técnicas</strong> e <strong>tratados internacionais</strong>. Há 25 anos, a <strong>Poupatente</strong> simplifica o complexo sem abrir mão do rigor técnico: percorremos esse caminho com você, da primeira busca de anterioridade ao acompanhamento das anuidades, para que você se concentre em inovar — e não na papelada.
             </p>
-            <a href="sobre.html" class="manifesto-link">
-              Conheça quem está ao seu lado <span class="link-arrow">→</span>
+            <a href="sobre.html" class="action-button action-button--tertiary">
+              <span>Conheça quem está ao seu lado</span>
+              <span class="action-button__arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M3 10h13M16 10l-5-5M16 10l-5 5"/></svg>
+              </span>
             </a>
           </div>
           <div class="lang-en">
             <p class="manifesto-text">
               Every innovation starts as an idea. Transforming it into a recognized right in Brazil requires facing <strong>INPI, rigid deadlines, technical requirements</strong>, and <strong>international treaties</strong>. For 25 years, <strong>Poupatente</strong> has simplified the complex without compromising technical rigor: we walk this path with you, from the first prior art search to the monitoring of annual fees, so you can focus on innovating — and not on paperwork.
             </p>
-            <a href="sobre.html" class="manifesto-link">
-              Get to know who is by your side <span class="link-arrow">→</span>
+            <a href="sobre.html" class="action-button action-button--tertiary">
+              <span>Get to know who is by your side</span>
+              <span class="action-button__arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M3 10h13M16 10l-5-5M16 10l-5 5"/></svg>
+              </span>
             </a>
           </div>
         </div>
@@ -167,7 +169,7 @@ animationScript: home-gsap.js
                   <li>Annuities & defense</li>
                 </ul>
               </div>
-              <a href="#" data-open-modal="assessment-modal" class="service-card-link">
+              <a href="/patentes-invencao.html" class="service-card-link">
                 <span class="lang-pt">Ver patentes de invenção</span>
                 <span class="lang-en">View invention patents</span>
                 <span class="service-card-link-arrow">
@@ -210,7 +212,7 @@ animationScript: home-gsap.js
                   <li>Annuities & defense</li>
                 </ul>
               </div>
-              <a href="#" data-open-modal="assessment-modal" class="service-card-link">
+              <a href="/patentes-desenho.html" class="service-card-link">
                 <span class="lang-pt">Ver patentes de desenho</span>
                 <span class="lang-en">View design patents</span>
                 <span class="service-card-link-arrow">
@@ -369,18 +371,12 @@ animationScript: home-gsap.js
                 </div>
               </div>
             </div>
-          </div>
 
-          <button class="btn btn-primary btn-hero-cta journey-cta-btn" data-open-modal="assessment-modal">
-            <span class="lang-pt">Avaliação inicial</span>
-            <span class="lang-en">Initial assessment</span>
-            <span class="arrow-circle">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
-            </span>
-          </button>
+            <button class="journey-cta action-button action-button--secondary action-button--lg" data-open-modal="assessment-modal">
+              <span class="lang-pt">Falar com um especialista</span>
+              <span class="lang-en">Talk to a specialist</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -389,8 +385,8 @@ animationScript: home-gsap.js
         <div class="container">
           <div class="credibility-header">
             <div class="lang-pt">
-              <h2 class="credibility-heading">Por que a<br>Poupatente?</h2>
-              <p class="credibility-lede">Agência de patentes especializada. Simplificamos o complexo sem perder o rigor técnico, com suporte ponta a ponta em cada fase do ciclo de vida da patente, do início ao fim.</p>
+              <h2 class="credibility-heading">Por que a Poupatente?</h2>
+              <div class="credibility-lede"><p>Há mais de 25 anos, ajudamos inventores e empresas a transformar soluções técnicas em ativos protegidos.</p><p>Unimos conhecimento técnico, estratégia e proximidade para simplificar cada decisão sem perder o rigor necessário para proteger uma invenção.</p></div>
             </div>
             <div class="lang-en">
               <h2 class="credibility-heading">Why<br>Poupatente?</h2>
@@ -578,6 +574,8 @@ animationScript: home-gsap.js
         </div>
       </section>
 
+      {# Página de Insights removida. #}
+      {#
       <!-- Bloco 8: Insights Teaser Section -->
       <section class="scroll-block" id="insights-block">
         <div class="container">
@@ -697,6 +695,7 @@ animationScript: home-gsap.js
           </div>
         </div>
       </section>
+      #}
 
     </main>
 
@@ -764,20 +763,13 @@ animationScript: home-gsap.js
           <textarea id="form-description" name="description" rows="3" required placeholder="..."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+        <button type="submit" class="action-button action-button--primary action-button--lg action-button--full" style="justify-content: center;">
           <span class="lang-pt">Enviar Solicitação</span>
           <span class="lang-en">Submit Request</span>
         </button>
       </form>
     </div>
   </div>
-
-  <!-- Botão Flutuante do WhatsApp -->
-  <a href="https://wa.me/5511993532618" class="whatsapp-float-btn" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <svg viewBox="0 0 24 24" fill="currentColor">
-      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.455L0 24zm6.59-4.846c1.66.986 3.285 1.489 4.887 1.492 5.485.002 9.932-4.43 9.935-9.887.002-2.645-1.022-5.13-2.885-6.996C16.72 1.897 14.237.87 11.603.87 6.115.87 1.666 5.305 1.663 10.763c-.001 1.705.474 3.327 1.381 4.764l-.946 3.454 3.55-.927zM17.43 14.77c-.318-.16-1.884-.93-2.176-1.037-.291-.107-.504-.16-.716.16-.212.32-.821 1.037-1.006 1.25-.185.214-.37.24-.688.08-.318-.16-1.343-.495-2.559-1.579-.947-.844-1.586-1.887-1.772-2.207-.185-.32-.02-.493.14-.652.143-.143.318-.37.476-.557.158-.186.212-.32.318-.532.106-.213.053-.4-.027-.557-.08-.16-.716-1.727-.98-2.368-.258-.62-.52-.536-.716-.546-.185-.01-.397-.01-.609-.01-.212 0-.556.08-.847.4-.29.32-1.112 1.09-1.112 2.66 0 1.57 1.138 3.09 1.297 3.31.16.213 2.24 3.42 5.424 4.792.757.327 1.348.522 1.81.667.76.24 1.45.207 2.0.125.61-.09 1.884-.77 2.15-1.517.264-.747.264-1.387.185-1.517-.078-.13-.29-.21-.609-.37z"/>
-    </svg>
-  </a>
 
 </body>
 </html>

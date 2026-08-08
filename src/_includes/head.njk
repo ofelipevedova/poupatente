@@ -6,9 +6,9 @@
   <meta name="description" content="{{ description }}">
   <title>{{ title }}</title>
   {% if robots %}<meta name="robots" content="index, follow">{% endif %}
-  {% if ogTitle %}<meta property="og:title" content="{{ ogTitle }}">{% endif %}
-  {% if ogDescription %}<meta property="og:description" content="{{ ogDescription }}">{% endif %}
-  {% if ogType %}<meta property="og:type" content="{{ ogType }}">{% endif %}
+  <meta property="og:title" content="{{ ogTitle or title }}">
+  <meta property="og:description" content="{{ ogDescription or description }}">
+  <meta property="og:type" content="{{ ogType or 'website' }}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,14 @@
 
   <script>
     document.documentElement.classList.replace('no-js', 'js');
+    try {
+      if (sessionStorage.getItem('skip-page-fade') === 'true') {
+        document.documentElement.classList.add('skip-page-fade');
+        sessionStorage.removeItem('skip-page-fade');
+      }
+    } catch (_) {
+      // A navegação continua normalmente quando o armazenamento não está disponível.
+    }
     (() => {
       const savedTheme = localStorage.getItem('theme-preference');
       const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -33,11 +41,13 @@
   <script src="/js/core/page-transitions.js"></script>
   <script src="/js/core/dropdown-nav.js"></script>
   <script src="/js/core/content.js"></script>
-  <script src="/js/core/dropdowns.js"></script>
-  <script src="/js/core/contact-form.js"></script>
+  {% if useCustomDropdowns %}<script src="/js/core/dropdowns.js"></script>{% endif %}
+  {% if useContactForm %}<script src="/js/core/contact-form.js"></script>{% endif %}
+  <script src="/js/core/translations.js"></script>
   <script src="/js/core/language.js"></script>
-  <script src="/js/core/assessment-modal.js"></script>
+  {% if useAssessmentModal %}<script src="/js/core/assessment-modal.js"></script>{% endif %}
+  {% if useCtaBanner %}<script src="/js/core/cta-banner.js"></script>{% endif %}
   {% if animationScript %}<script src="/js/animations/{{ animationScript }}"></script>{% endif %}
-  <script src="/js/animations/hero-dots.js"></script>
+  {% if useHeroDots %}<script src="/js/animations/hero-dots.js"></script>{% endif %}
   <script src="/js/main.js"></script>
 </head>

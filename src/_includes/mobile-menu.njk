@@ -13,61 +13,33 @@
         </div>
       </div>
 
-      <a href="index.html" class="nav-link{% if page.fileSlug == "index" %} is-active{% endif %}">
-        <span class="lang-pt">Home</span>
-        <span class="lang-en">Home</span>
-      </a>
-      <a href="sobre.html" class="nav-link{% if page.fileSlug == "sobre" %} is-active{% endif %}">
-        <span class="lang-pt">Sobre nós</span>
+      <a href="/sobre.html" class="nav-link{% if page.fileSlug == "sobre" %} is-active{% endif %}">
+        <span class="lang-pt">Nós</span>
         <span class="lang-en">About us</span>
       </a>
 
-      <!-- Acordeão de Patentes no Mobile -->
-      <div class="has-dropdown">
-        <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-          <span class="lang-pt">Patentes</span>
-          <span class="lang-en">Patents</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
-        <ul class="dropdown-menu">
-          <li>
-            <a href="index.html#patentes-invencao" class="dropdown-link">
-              <span class="lang-pt">Patentes de Invenção</span>
-              <span class="lang-en">Invention Patents</span>
-            </a>
-          </li>
-          <li>
-            <a href="index.html#patentes-desenho" class="dropdown-link">
-              <span class="lang-pt">Patentes de Desenho</span>
-              <span class="lang-en">Design Patents</span>
-            </a>
-          </li>
-        </ul>
-      </div>
+      <a href="/patentes-invencao.html" class="nav-link{% if page.fileSlug == "patentes-invencao" %} is-active{% endif %}">
+        <span class="lang-pt">Patentes de Invenção</span>
+        <span class="lang-en">Invention Patents</span>
+      </a>
+      <a href="/patentes-desenho.html" class="nav-link{% if page.fileSlug == "patentes-desenho" %} is-active{% endif %}">
+        <span class="lang-pt">Patentes de Desenho</span>
+        <span class="lang-en">Design Patents</span>
+      </a>
 
-      <a href="index.html#marcas" class="nav-link">
+      <a href="/marcas.html" class="nav-link{% if page.fileSlug == "marcas" %} is-active{% endif %}">
         <span class="lang-pt">Marcas</span>
         <span class="lang-en">Trademarks</span>
       </a>
-      <a href="insights.html" class="nav-link{% if page.fileSlug == "insights" or page.fileSlug == "insight-post" %} is-active{% endif %}">
-        <span class="lang-pt">Insights</span>
-        <span class="lang-en">Insights</span>
-      </a>
-      <a href="contato.html" class="nav-link{% if page.fileSlug == "contato" %} is-active{% endif %}">
+      <a href="/contato.html" class="nav-link{% if page.fileSlug == "contato" %} is-active{% endif %}">
         <span class="lang-pt">Contato</span>
         <span class="lang-en">Contact</span>
       </a>
 
       <!-- Botão Fale Conosco no Mobile -->
-      <a href="contato.html" class="btn btn-primary" style="justify-content: center;">
+      <a href="/contato.html" class="action-button action-button--primary action-button--lg" style="justify-content: center;">
         <span class="lang-pt">Fale conosco</span>
         <span class="lang-en">Contact us</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
-        </svg>
       </a>
     </div>
 

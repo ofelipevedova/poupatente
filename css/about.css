@@ -19,12 +19,28 @@
   color: var(--accent);
 }
 
-.about-eyebrow::before {
+.about-eyebrow::before,
+.about-scale-eyebrow::before {
   content: "";
   width: 6px;
   height: 6px;
   border-radius: 50%;
   background-color: var(--accent);
+  animation: about-eyebrow-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes about-eyebrow-breathe {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(0.9);
+    box-shadow: 0 0 0 0 rgba(0, 137, 104, 0.2);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+    box-shadow: 0 0 0 5px rgba(0, 137, 104, 0);
+  }
 }
 
 .about-hero-grid {
@@ -57,6 +73,10 @@
   color: var(--text-secondary);
 }
 
+.about-hero-cta {
+  margin-top: 24px;
+}
+
 @media (max-width: 767px) {
   .about-hero-grid {
     grid-template-columns: 1fr;
@@ -69,10 +89,72 @@
   }
 }
 
-/* 2. Imagem de abertura */
+/* 2. Manifesto */
+.about-manifesto {
+  padding: 120px 0;
+  background-color: var(--bg-primary);
+}
+
+.about-manifesto__content {
+  width: min(100%, 654px);
+  margin: 0 auto;
+}
+
+.about-manifesto__eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+  text-transform: uppercase;
+}
+
+.about-manifesto__title {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 2.25rem;
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.0417em;
+  line-height: 1.2;
+}
+
+.about-manifesto__text,
+.about-manifesto__signature {
+  margin: 12px 0 0;
+  color: var(--text-secondary);
+  font-size: 1.625rem;
+  font-weight: var(--weight-regular);
+  line-height: 1.5;
+}
+
+.about-manifesto-sentence {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.about-manifesto__signature strong {
+  color: var(--text-primary);
+  font-weight: var(--weight-bold);
+}
+
+@media (max-width: 767px) {
+  .about-manifesto {
+    padding: 80px 0;
+  }
+
+  .about-manifesto__title {
+    font-size: clamp(1.875rem, 7vw, 2.25rem);
+  }
+
+  .about-manifesto__text,
+  .about-manifesto__signature {
+    font-size: clamp(1.125rem, 4.8vw, 1.375rem);
+  }
+}
+
+/* Imagem de abertura */
 .about-photo {
   padding-top: 90px;
-  padding-bottom: 0;
   background-color: var(--bg-primary);
 }
 
@@ -88,28 +170,64 @@
 .about-values {
   padding-top: 120px;
   padding-bottom: 120px;
-  background-color: var(--bg-primary);
+  background-color: #f5f5f5;
+}
+
+[data-theme="dark"] .about-values {
+  background-color: var(--bg-tertiary);
 }
 
 .about-values-heading {
-  margin: 0 0 var(--space-12);
+  margin: 0 0 var(--space-4);
   text-align: center;
   font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: var(--weight-semibold);
   letter-spacing: -0.03em;
 }
 
+.about-values-intro {
+  max-width: 760px;
+  margin: 0 auto var(--space-12);
+  color: var(--text-secondary);
+  font-size: var(--text-base);
+  line-height: var(--leading-relaxed);
+  text-align: center;
+}
+
 .about-values-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-8);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
 }
 
 .about-value {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  min-height: 320px;
+  padding: var(--space-8);
+  border: 0;
+  border-radius: 16px;
+  background-color: var(--bg-secondary);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal), transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.about-value:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-value {
+    transition: box-shadow var(--transition-normal);
+    will-change: auto;
+  }
+
+  .about-value:hover {
+    transform: none;
+  }
 }
 
 .about-value-icon {
@@ -131,7 +249,7 @@
 }
 
 .about-value-title {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 60px;
   font-family: var(--font-sans);
   font-size: var(--text-xl);
   font-weight: var(--weight-bold);
@@ -139,16 +257,126 @@
 
 .about-value-desc {
   margin: 0;
-  max-width: 40ch;
   font-size: var(--text-base);
   line-height: var(--leading-relaxed);
   color: var(--text-secondary);
 }
 
+@media (max-width: 1023px) {
+  .about-values-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 767px) {
   .about-values-grid {
     grid-template-columns: 1fr;
-    gap: var(--space-12);
+    gap: var(--space-4);
+  }
+
+  .about-value {
+    min-height: 0;
+    padding: var(--space-8);
+  }
+}
+
+/* 5. Escala pequena, atendimento humano */
+.about-scale {
+  padding: 144px 0;
+  background-color: var(--bg-primary);
+}
+
+.about-scale-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(48px, 8vw, 120px);
+}
+
+.about-scale-content {
+  max-width: 560px;
+}
+
+.about-scale-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: var(--weight-regular);
+}
+
+.about-scale-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  animation: about-eyebrow-breathe 2.4s ease-in-out infinite;
+}
+
+.about-scale-content h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.about-scale-char {
+  display: inline-block;
+  white-space: pre;
+  will-change: transform, opacity;
+}
+
+.about-scale-content p {
+  margin: var(--space-6) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+.about-scale-content .about-scale-lede {
+  color: var(--text-primary);
+  font-weight: var(--weight-medium);
+}
+
+/* Sobrescreve a margem genérica dos parágrafos da seção: o eyebrow precisa
+   manter exatamente 16px de distância antes do título. */
+.about-scale-content .about-scale-eyebrow {
+  margin: 0 0 16px;
+}
+
+.about-scale-figure {
+  margin: 0;
+}
+
+.about-scale-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+@media (max-width: 767px) {
+  .about-scale {
+    padding: 96px 0;
+  }
+
+  .about-scale-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .about-scale-content p {
+    font-size: var(--text-base);
+  }
+
+  .about-scale-image {
+    aspect-ratio: 16 / 10;
   }
 }
 
@@ -164,8 +392,9 @@
   color: #ffffff;
 }
 
-.about-why .credibility-lede {
-  color: rgba(255, 255, 255, 0.8);
+.about-why .credibility-lede,
+.about-why .credibility-lede p {
+  color: rgba(255, 255, 255, 0.74);
   max-width: 700px;
 }
 
@@ -179,6 +408,13 @@
   padding-top: var(--space-24);
   padding-bottom: var(--space-16);
   background-color: var(--bg-primary);
+}
+
+.about-founder-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(48px, 9vw, 144px);
 }
 
 /* Wrapper que posiciona as camadas decorativas em cascata atrás da foto */
@@ -223,6 +459,67 @@
   aspect-ratio: 592 / 777;
   object-fit: cover;
   filter: grayscale(1);
+}
+
+.founder-content {
+  max-width: 580px;
+}
+
+.founder-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: var(--weight-regular);
+}
+
+.founder-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  animation: about-eyebrow-breathe 2.4s ease-in-out infinite;
+}
+
+.founder-content h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: clamp(2rem, 3.5vw, 2.5rem);
+  font-weight: var(--weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.founder-content p {
+  margin: var(--space-6) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-lg);
+  line-height: var(--leading-relaxed);
+}
+
+.founder-content .founder-question {
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+
+/* Mantém o espaçamento do eyebrow acima do título, sem ser sobrescrito pela
+   regra compartilhada dos parágrafos do conteúdo do fundador. */
+.founder-content .founder-eyebrow {
+  margin: 0 0 16px;
+}
+
+@media (max-width: 767px) {
+  .about-founder-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+  }
+
+  .founder-content p {
+    font-size: var(--text-base);
+  }
 }
 
 .founder-tag {
@@ -282,63 +579,4 @@
     box-shadow: none;
     border: 1px solid var(--border-color);
   }
-}
-
-/* 6. CTA final "Pronto para proteger a sua inovação?" */
-.about-cta {
-  padding-top: var(--space-8);
-  padding-bottom: var(--space-24);
-  background-color: var(--bg-primary);
-}
-
-.about-cta-panel {
-  padding: var(--space-16) var(--space-8);
-  border-radius: var(--radius-xl);
-  background-color: var(--accent);
-  text-align: center;
-}
-
-.about-cta-heading {
-  margin: 0 0 var(--space-4);
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  font-weight: var(--weight-semibold);
-  letter-spacing: -0.03em;
-  color: #ffffff;
-}
-
-.about-cta-sub {
-  margin: 0 0 var(--space-8);
-  font-size: var(--text-lg);
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.about-cta-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-3);
-}
-
-.btn--white {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: var(--accent);
-}
-
-.btn--white:hover {
-  background-color: #f1f5f4;
-  border-color: #f1f5f4;
-  color: var(--accent-hover);
-}
-
-.btn--ghost-white {
-  background-color: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  color: #ffffff;
-}
-
-.btn--ghost-white:hover {
-  background-color: rgba(255, 255, 255, 0.12);
-  border-color: #ffffff;
-  color: #ffffff;
 }

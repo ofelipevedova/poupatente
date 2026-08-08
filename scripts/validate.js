@@ -2,7 +2,17 @@ const fs = require('fs');
 const path = require('path');
 
 const projectRoot = path.resolve(process.argv[2] || path.join(__dirname, '..'));
-const pages = fs.readdirSync(projectRoot).filter((file) => file.endsWith('.html'));
+function findGeneratedPages(directory = projectRoot, relativePath = '') {
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    if (entry.isDirectory()) {
+      if (['.git', 'node_modules', 'src', 'dist'].includes(entry.name)) return [];
+      return findGeneratedPages(path.join(directory, entry.name), path.join(relativePath, entry.name));
+    }
+    return entry.name.endsWith('.html') ? [path.join(relativePath, entry.name)] : [];
+  });
+}
+
+const pages = findGeneratedPages();
 let hasError = false;
 
 function report(page, message) {
@@ -64,6 +74,57 @@ function validateAccessibility(page, html) {
   });
 }
 
+function validatePosts() {
+  const postsDirectory = path.join(projectRoot, 'src', 'posts');
+  if (!fs.existsSync(postsDirectory)) {
+    report('posts', 'diretório src/posts inexistente');
+    return;
+  }
+
+  const requiredFields = ['title', 'description', 'slug', 'date', 'author', 'category', 'image', 'imageAlt'];
+  const slugs = new Set();
+  const indexHtml = fs.existsSync(path.join(projectRoot, 'insights.html'))
+    ? fs.readFileSync(path.join(projectRoot, 'insights.html'), 'utf8')
+    : '';
+
+  fs.readdirSync(postsDirectory).filter((file) => file.endsWith('.md')).forEach((file) => {
+    const post = fs.readFileSync(path.join(postsDirectory, file), 'utf8');
+    const frontMatter = post.match(/^---\s*\r?\n([\s\S]*?)\r?\n---/);
+    if (!frontMatter) {
+      report(`posts/${file}`, 'front matter ausente');
+      return;
+    }
+
+    const data = Object.fromEntries([...frontMatter[1].matchAll(/^([\w]+):\s*["']?([^\r\n"']*)/gm)]
+      .map((match) => [match[1], match[2].trim()]));
+    requiredFields.forEach((field) => {
+      if (!data[field]) report(`posts/${file}`, `campo obrigatório ausente: ${field}`);
+    });
+
+    if (data.slug) {
+      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.slug)) {
+        report(`posts/${file}`, `slug inválido: ${data.slug}`);
+      }
+      if (slugs.has(data.slug)) report(`posts/${file}`, `slug duplicado: ${data.slug}`);
+      slugs.add(data.slug);
+
+      const outputPath = path.join(projectRoot, 'insights', data.slug, 'index.html');
+      if (!fs.existsSync(outputPath)) report(`posts/${file}`, 'página do post não foi gerada');
+      if (!indexHtml.includes(`/insights/${data.slug}/`)) {
+        report(`posts/${file}`, 'post não aparece na listagem de Insights');
+      }
+    }
+
+    if (data.date && Number.isNaN(Date.parse(data.date))) {
+      report(`posts/${file}`, `data inválida: ${data.date}`);
+    }
+    if (data.image) {
+      const imagePath = path.resolve(projectRoot, data.image.replace(/^[/\\]+/, ''));
+      if (!fs.existsSync(imagePath)) report(`posts/${file}`, `imagem inexistente: ${data.image}`);
+    }
+  });
+}
+
 pages.forEach((page) => {
   const html = fs.readFileSync(path.join(projectRoot, page), 'utf8');
   const ids = [...html.matchAll(/\sid=["']([^"']+)["']/g)].map((match) => match[1]);
@@ -85,6 +146,8 @@ pages.forEach((page) => {
 
   validateAccessibility(page, html);
 });
+
+if (fs.existsSync(path.join(projectRoot, 'src', 'posts'))) validatePosts();
 
 if (hasError) process.exit(1);
 

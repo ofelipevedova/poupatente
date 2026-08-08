@@ -1,0 +1,25 @@
+{% macro ctaBanner(id, title, description, modifier, sectionId, primaryLabel, hideWhatsapp) %}
+<section class="cta-banner{% if modifier %} {{ modifier }}{% endif %}"{% if sectionId %} id="{{ sectionId }}"{% endif %} aria-labelledby="{{ id }}">
+  <div class="container cta-banner__container">
+    <div class="cta-banner__panel">
+      <div class="cta-banner__content">
+        <h2 class="cta-banner__title" id="{{ id }}">{{ title }}</h2>
+        <p class="cta-banner__description">{{ description }}</p>
+      </div>
+
+      <div class="cta-banner__actions">
+        <a class="action-button action-button--secondary action-button--md cta-banner__button cta-banner__button--primary" href="/contato.html">
+          <span>{{ primaryLabel or "Solicitar avaliação" }}</span>
+          <img class="cta-banner__button-icon" src="/assets/icons/arrow-circle-up-right-btn.svg" alt="" aria-hidden="true">
+        </a>
+        {% if not hideWhatsapp %}
+          <a class="action-button action-button--md cta-banner__button cta-banner__button--whatsapp" href="https://wa.me/5511993532618" target="_blank" rel="noopener">
+            <span>Falar pelo WhatsApp</span>
+            <img class="cta-banner__button-icon" src="/assets/icons/whatsapp-btn.svg" alt="" aria-hidden="true">
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endmacro %}

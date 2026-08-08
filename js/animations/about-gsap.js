@@ -40,6 +40,39 @@ function initAboutGSAP() {
     return el.querySelectorAll('.about-word');
   };
 
+  const splitSentences = (el) => {
+    const sentences = el.textContent.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+    el.textContent = '';
+
+    sentences.forEach((sentence) => {
+      const leadingSpace = sentence.match(/^\s*/)[0];
+      const content = sentence.trim();
+      if (leadingSpace) el.appendChild(document.createTextNode(leadingSpace));
+      if (!content) return;
+
+      const span = document.createElement('span');
+      span.className = 'about-manifesto-sentence';
+      span.textContent = content;
+      el.appendChild(span);
+    });
+
+    return el.querySelectorAll('.about-manifesto-sentence');
+  };
+
+  const splitCharacters = (el) => {
+    const characters = [...el.textContent];
+    el.textContent = '';
+
+    characters.forEach((character) => {
+      const span = document.createElement('span');
+      span.className = 'about-scale-char';
+      span.textContent = character;
+      el.appendChild(span);
+    });
+
+    return el.querySelectorAll('.about-scale-char');
+  };
+
   // 1. Hero "Quem somos" — entrada na carga da página
   const heroWords = splitWords(document.querySelector('.about-hero-heading'));
 
@@ -51,29 +84,86 @@ function initAboutGSAP() {
       { y: '0%', opacity: 1, duration: 0.9, stagger: 0.05, ease: 'power4.out' },
       '-=0.4'
     )
-    .fromTo('.about-hero-lede', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, '-=0.55');
+    .fromTo('.about-hero-lede', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, '-=0.55')
+    .fromTo('.about-hero-cta', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, '-=0.45');
 
-  // 2. Imagem de abertura — entrada com subida + zoom sutil e saída revertida
-  // nos dois sentidos do scroll (transform apenas, fluido no compositor).
   gsap.fromTo('.about-photo-img',
-    { y: 70, scale: 0.94, opacity: 0 },
+    { y: 36, scale: 0.97, opacity: 0 },
     {
       y: 0,
       scale: 1,
       opacity: 1,
-      duration: 1.1,
+      duration: 0.85,
       ease: 'power3.out',
       scrollTrigger: {
         trigger: '.about-photo',
-        start: 'top 85%',
+        start: 'top 82%',
         end: 'bottom top',
         toggleActions: 'play reverse play reverse'
       }
     }
   );
 
-  // 3. O que guia o nosso trabalho — título sobe, ícones dão "pop" e os textos
+  // 2. Escala pequena, atendimento humano — entrada suave do conteúdo e da foto.
+  // nos dois sentidos do scroll (transform apenas, fluido no compositor).
+  const scaleTitleCharacters = splitCharacters(document.querySelector('.about-scale-content h2'));
+  const scaleTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '.about-scale',
+      start: 'top 75%',
+      end: 'bottom top',
+      toggleActions: 'play reverse play reverse'
+    }
+  });
+
+  scaleTl
+    .fromTo('.about-scale-eyebrow',
+      { y: 14, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.55, ease: 'power2.out' }
+    )
+    .fromTo(scaleTitleCharacters,
+      { y: '70%', opacity: 0 },
+      { y: '0%', opacity: 1, stagger: 0.015, duration: 0.5, ease: 'power3.out' },
+      '-=0.25'
+    )
+    .fromTo('.about-scale-content p',
+      { y: 14, opacity: 0 },
+      { y: 0, opacity: 1, stagger: 0.1, duration: 0.6, ease: 'power2.out' },
+      '-=0.25'
+    )
+    .fromTo('.about-scale-image',
+      { y: 48, scale: 0.94, opacity: 0 },
+      { y: 0, scale: 1, opacity: 1, duration: 0.95, ease: 'power3.out' },
+      '-=0.6'
+    );
+
+  // 3. Manifesto — título por palavra e texto por frase, com movimento mínimo.
+  const manifestoTitleWords = splitWords(document.querySelector('.about-manifesto__title'));
+  const manifestoSentences = splitSentences(document.querySelector('.about-manifesto__text'));
+  const manifestoTl = gsap.timeline({
+    scrollTrigger: {
+      trigger: '.about-manifesto',
+      start: 'top 75%',
+      end: 'bottom top',
+      toggleActions: 'play reverse play reverse'
+    }
+  });
+
+  manifestoTl
+    .fromTo('.about-manifesto__eyebrow', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' })
+    .fromTo(manifestoTitleWords, { y: '60%', opacity: 0 }, { y: '0%', opacity: 1, duration: 0.65, stagger: 0.035, ease: 'power3.out' }, '-=0.2')
+    .fromTo(manifestoSentences, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, stagger: 0.12, ease: 'power2.out' }, '-=0.25')
+    .fromTo('.about-manifesto__signature', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: 'power2.out' }, '-=0.2');
+
+  // 4. O que guia o nosso trabalho — título sobe, ícones dão "pop" e os textos
   // entram em cascata; tudo reverte na saída da seção (nos dois sentidos).
+  const valueCards = gsap.utils.toArray('.about-value');
+  const valueIcons = valueCards.map((card) => card.querySelector('.about-value-icon'));
+  const valueContents = valueCards.flatMap((card) => [
+    card.querySelector('.about-value-title'),
+    card.querySelector('.about-value-desc')
+  ]);
+
   const valuesTl = gsap.timeline({
     scrollTrigger: {
       trigger: '.about-values',
@@ -84,24 +174,31 @@ function initAboutGSAP() {
   });
 
   valuesTl
-    .fromTo('.about-values-heading', { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: 'power3.out' })
-    .fromTo('.about-value-icon',
-      { scale: 0, rotation: -12, opacity: 0 },
-      { scale: 1, rotation: 0, opacity: 1, stagger: 0.14, duration: 0.6, ease: 'back.out(2)' },
-      '-=0.4'
+    .fromTo('.about-values-heading', { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out' })
+    .fromTo('.about-values-intro', { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, ease: 'power2.out' }, '-=0.3')
+    .fromTo(valueCards,
+      { x: (index) => (index % 2 ? 18 : -18), y: 16, scale: 0.985, autoAlpha: 0 },
+      { x: 0, y: 0, scale: 1, autoAlpha: 1, stagger: 0.11, duration: 0.68, ease: 'power3.out' },
+      '-=0.2'
     )
-    .fromTo('.about-value-title, .about-value-desc',
-      { y: 24, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.08, duration: 0.6, ease: 'power2.out' },
-      '-=0.45'
-    );
+    .fromTo(valueIcons,
+      { scale: 0.86, rotation: -2, autoAlpha: 0 },
+      { scale: 1, rotation: 0, autoAlpha: 1, stagger: 0.11, duration: 0.4, ease: 'back.out(1.4)' },
+      '-=0.52'
+    )
+    .fromTo(valueContents,
+      { y: 8, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, stagger: 0.045, duration: 0.42, ease: 'power2.out' },
+      '-=0.22'
+    )
+    .set([...valueCards, ...valueIcons, ...valueContents], { clearProps: 'transform,opacity,visibility' });
 
   // 4. Por que a Poupatente — o painel escuro cresce conforme o scroll.
   // Usa transform (scale/y) + border-radius em vez de clip-path: transforms rodam
   // no compositor (GPU), sem repintar a seção inteira a cada frame — clip-path com
   // scrub travava o scroll e depois "saltava" quando o navegador recuperava.
   gsap.fromTo('.about-why',
-    { scale: 0.92, y: 60, borderRadius: '48px' },
+    { scale: 0.84, y: 70, borderRadius: '48px' },
     {
       scale: 1,
       y: 0,
@@ -111,8 +208,8 @@ function initAboutGSAP() {
       scrollTrigger: {
         trigger: '.about-why',
         start: 'top bottom',
-        end: 'top 45%',
-        scrub: 0.6
+        end: 'top 10%',
+        scrub: 1.5
       }
     }
   );
@@ -181,9 +278,11 @@ function initAboutGSAP() {
       { rotation: 2.5, x: 18, y: -8, opacity: 1, duration: 0.9, ease: 'power3.out' },
       '<'
     )
-    .fromTo('.founder-tag--role', { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '-=0.45')
-    .fromTo('.founder-tag--name', { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.6, ease: 'power2.out' }, '<')
-    .fromTo('.founder-panel', { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, '-=0.35');
+    .fromTo('.founder-content > *',
+      { y: 18, opacity: 0 },
+      { y: 0, opacity: 1, stagger: 0.08, duration: 0.6, ease: 'power3.out' },
+      '-=0.5'
+    );
 
   // Parallax sutil da foto dentro do card enquanto a seção atravessa a viewport
   gsap.fromTo('.founder-card-img',
@@ -200,26 +299,6 @@ function initAboutGSAP() {
       }
     }
   );
-
-  // 6. CTA final — o painel verde dá um "pop" e o conteúdo entra em cascata
-  const ctaTl = gsap.timeline({
-    scrollTrigger: {
-      trigger: '.about-cta',
-      start: 'top 80%',
-      end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
-    }
-  });
-
-  ctaTl
-    .fromTo('.about-cta-panel', { scale: 0.92, y: 40, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' })
-    .fromTo('.about-cta-heading', { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }, '-=0.45')
-    .fromTo('.about-cta-sub', { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, '-=0.45')
-    .fromTo('.about-cta-buttons > *',
-      { y: 20, scale: 0.9, opacity: 0 },
-      { y: 0, scale: 1, opacity: 1, stagger: 0.12, duration: 0.6, ease: 'back.out(1.6)' },
-      '-=0.35'
-    );
 
   // O footer já é animado por initHomeGSAP() (seletores .footer-* são globais).
 

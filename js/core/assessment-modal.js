@@ -53,13 +53,6 @@ function initAssessmentModal() {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      const name = document.getElementById('form-name').value;
-      const contact = document.getElementById('form-contact').value;
-      const type = document.getElementById('form-type').value;
-      const description = document.getElementById('form-description').value;
-
-      console.log('Formulário de Avaliação Enviado:', { name, contact, type, description });
-
       // Mensagem de sucesso multilíngue
       const isEn = document.documentElement.getAttribute('lang') === 'en';
       const successMessage = isEn
@@ -112,4 +105,3 @@ function showToast(message) {
     setTimeout(() => toast.remove(), 400);
   }, 4000);
 }
-

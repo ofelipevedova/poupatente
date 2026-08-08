@@ -1,66 +1,4 @@
-/* Componentes de Interface Reutilizáveis & Efeitos Premium */
-
-/* 1. Botões */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.5rem;
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-  border-radius: var(--radius-full); /* Borda toda arredondada */
-  border: 1px solid transparent;
-  transition: background-color var(--transition-fast), 
-              color var(--transition-fast), 
-              border-color var(--transition-fast),
-              box-shadow var(--transition-normal), 
-              transform var(--transition-fast);
-  user-select: none;
-  gap: var(--space-2);
-}
-
-.btn:active {
-  transform: scale(0.98);
-}
-
-.btn svg {
-  width: 1.125rem; /* 18px */
-  height: 1.125rem;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  fill: none;
-  flex-shrink: 0;
-}
-
-/* Variante Primary (Fale conosco, Destaque principal) */
-.btn-primary {
-  background-color: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-}
-
-.btn-primary:hover {
-  background-color: var(--accent-hover);
-  border-color: var(--accent-hover);
-  /* Efeito de stroke verde claro sutil de 4px */
-  box-shadow: 0 0 0 4px #c2ece0;
-}
-
-/* Variante Secondary (Copiar link, Ações neutras) */
-.btn-secondary {
-  background-color: var(--bg-primary); /* Branco */
-  color: var(--text-secondary); /* Cinza #525252 */
-  border-color: var(--border-color); /* Borda cinza clara #e5e9eb */
-}
-
-.btn-secondary:hover {
-  background-color: var(--bg-primary);
-  color: var(--text-primary); /* Texto escuro #12181B */
-  border-color: var(--text-secondary); /* Borda escurece no hover */
-  /* Efeito de stroke cinza claro sutil de 4px */
-  box-shadow: 0 0 0 4px #e5e9eb;
-}
+/* Componente global de botões */
 
 /* Ocultar botão de contato e seletor de idioma do Header no mobile:
    no mobile eles já existem dentro do menu lateral (#mobile-menu), então o
@@ -80,27 +18,135 @@
   }
 }
 
-.btn-icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
+/* Variantes Primary, Secondary e Tertiary */
+.action-button {
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 6px 14px 6px 20px;
+  border: 1px solid transparent;
   border-radius: var(--radius-full);
-  background-color: transparent;
-  color: var(--text-secondary);
-  border: 1px solid var(--border-color);
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: var(--weight-medium);
+  line-height: 1;
+  transition: background-color var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-normal), color var(--transition-normal);
 }
 
-.btn-icon:hover {
-  background-color: var(--bg-tertiary);
-  border-color: var(--text-tertiary);
-  color: var(--text-primary);
+.action-button__circle {
+  display: none;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: .62;
 }
 
-.btn-icon svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: currentColor;
+/* Tamanho: md é o padrão; lg amplia altura e tipografia. */
+.action-button--md {
+  height: 40px;
+  font-size: 1rem;
 }
 
+.action-button--lg {
+  height: 48px;
+  padding: 8px 18px 8px 24px;
+  font-size: 1.125rem;
+}
 
+.action-button--full { width: 100%; }
+
+/* Booleano de ícone: ausente por padrão; ativado com --has-icon. */
+.action-button--has-icon .action-button__circle {
+  display: grid;
+}
+
+.action-button--primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.action-button--primary:hover {
+  box-shadow: 0 0 0 3px var(--button-hover-stroke-primary);
+}
+
+.action-button--secondary {
+  background: #fff;
+  border-color: #d8d8d8;
+  color: #454545;
+  box-shadow: 0 2px 3px rgba(18, 24, 27, .07);
+}
+
+.action-button--secondary:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}
+
+.action-button--outline {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.action-button--outline:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-hover);
+  color: var(--accent-hover);
+}
+
+.action-button--tertiary {
+  height: auto;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 1rem;
+  font-weight: var(--weight-semibold);
+}
+
+.action-button__arrow {
+  display: inline-grid;
+  width: 0;
+  height: 20px;
+  margin-left: 0;
+  overflow: hidden;
+  place-items: center;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: width var(--transition-normal), margin-left var(--transition-normal), opacity var(--transition-fast), transform var(--transition-normal);
+}
+
+.action-button__arrow svg {
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.action-button--tertiary:hover {
+  color: var(--accent-hover);
+}
+
+.action-button--tertiary:hover .action-button__arrow {
+  width: 20px;
+  margin-left: 8px;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 767px) {
+  .action-button { height: 40px; padding: 6px 14px 6px 20px; font-size: 1rem; }
+  .action-button__circle { width: 24px; height: 24px; border-width: 2px; }
+  .action-button--tertiary { height: auto; padding: 0; font-size: 1rem; }
+}

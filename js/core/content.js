@@ -88,4 +88,3 @@ function initScrollReveal() {
 
   revealElements.forEach(el => observer.observe(el));
 }
-

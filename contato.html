@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Entre em contato com a Poupatente. Fale com nossos especialistas em registro de marcas e patentes no Brasil e no exterior.">
   <title>Contato | Poupatente</title>
-  <meta name="robots" content="index, follow">
-  <meta property="og:title" content="Contato | Poupatente">
+<meta name="robots" content="index, follow">  <meta property="og:title" content="Contato | Poupatente">
   <meta property="og:description" content="Fale conosco e proteja suas marcas e patentes hoje mesmo.">
   <meta property="og:type" content="website">
 
@@ -17,6 +16,14 @@
 
   <script>
     document.documentElement.classList.replace('no-js', 'js');
+    try {
+      if (sessionStorage.getItem('skip-page-fade') === 'true') {
+        document.documentElement.classList.add('skip-page-fade');
+        sessionStorage.removeItem('skip-page-fade');
+      }
+    } catch (_) {
+      // A navegação continua normalmente quando o armazenamento não está disponível.
+    }
     (() => {
       const savedTheme = localStorage.getItem('theme-preference');
       const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -24,89 +31,58 @@
     })();
   </script>
 
-  
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  
-  
 
   <script src="/js/core/page-transitions.js"></script>
   <script src="/js/core/dropdown-nav.js"></script>
   <script src="/js/core/content.js"></script>
-  <script src="/js/core/dropdowns.js"></script>
-  <script src="/js/core/contact-form.js"></script>
+<script src="/js/core/contact-form.js"></script>  <script src="/js/core/translations.js"></script>
   <script src="/js/core/language.js"></script>
-  <script src="/js/core/assessment-modal.js"></script>
-  <script src="/js/animations/contact-gsap.js"></script>
-  <script src="/js/animations/hero-dots.js"></script>
-  <script src="/js/main.js"></script>
+<script src="/js/animations/contact-gsap.js"></script>  <script src="/js/main.js"></script>
 </head>
-
 <body>
   <!-- Âncora nativa para o scroll suave voltar ao topo -->
   <div id="top"></div>
 
   <div class="layout-wrapper">
     <!-- Header Principal -->
-    <header class="header" id="site-header">
+<header class="header" id="site-header">
       <div class="container header-container">
         <!-- Logo -->
-        <a href="index.html" class="logo" aria-label="Poupatente Home">
-          <img src="assets/images/logo-default.svg" alt="Poupatente" class="logo-default">
+        <a href="/index.html" class="logo" aria-label="Poupatente Home">
+          <img src="/assets/images/logo-default.svg" alt="Poupatente" class="logo-default">
         </a>
 
         <!-- Navegação Desktop -->
         <nav aria-label="Navegação Principal" class="h-full">
           <ul class="nav-list">
             <li class="nav-item">
-              <a href="index.html" class="nav-link">
-                <span class="lang-pt">Home</span>
-                <span class="lang-en">Home</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="sobre.html" class="nav-link">
-                <span class="lang-pt">Sobre nós</span>
+              <a href="/sobre.html" class="nav-link">
+                <span class="lang-pt">Nós</span>
                 <span class="lang-en">About us</span>
               </a>
             </li>
-            <li class="nav-item has-dropdown">
-              <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-                <span class="lang-pt">Patentes</span>
-                <span class="lang-en">Patents</span>
-                <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <polyline points="6 9 12 15 18 9"></polyline>
-                </svg>
-              </button>
-              <ul class="dropdown-menu">
-                <li>
-                  <a href="index.html#patentes-invencao" class="dropdown-link">
-                    <span class="lang-pt">Patentes de Invenção</span>
-                    <span class="lang-en">Invention Patents</span>
-                  </a>
-                </li>
-                <li>
-                  <a href="index.html#patentes-desenho" class="dropdown-link">
-                    <span class="lang-pt">Patentes de Desenho</span>
-                    <span class="lang-en">Design Patents</span>
-                  </a>
-                </li>
-              </ul>
+            <li class="nav-item">
+              <a href="/patentes-invencao.html" class="nav-link">
+                <span class="lang-pt">Patentes de Invenção</span>
+                <span class="lang-en">Invention Patents</span>
+              </a>
             </li>
             <li class="nav-item">
-              <a href="index.html#marcas" class="nav-link">
+              <a href="/patentes-desenho.html" class="nav-link">
+                <span class="lang-pt">Patentes de Desenho</span>
+                <span class="lang-en">Design Patents</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a href="/marcas.html" class="nav-link">
                 <span class="lang-pt">Marcas</span>
                 <span class="lang-en">Trademarks</span>
               </a>
             </li>
             <li class="nav-item">
-              <a href="insights.html" class="nav-link">
-                <span class="lang-pt">Insights</span>
-                <span class="lang-en">Insights</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="contato.html" class="nav-link is-active">
+              <a href="/contato.html" class="nav-link is-active">
                 <span class="lang-pt">Contato</span>
                 <span class="lang-en">Contact</span>
               </a>
@@ -124,13 +100,9 @@
           </div>
 
           <!-- Botão Fale Conosco (Desktop) -->
-          <a href="contato.html" class="btn btn-primary btn-header">
+          <a href="/contato.html" class="action-button action-button--primary action-button--md btn-header">
             <span class="lang-pt">Fale conosco</span>
             <span class="lang-en">Contact us</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="7" y1="17" x2="17" y2="7"></line>
-              <polyline points="7 7 17 7 17 17"></polyline>
-            </svg>
           </a>
 
           <!-- Botão Hambúrguer Mobile -->
@@ -143,10 +115,8 @@
       </div>
     </header>
 
-
-
     <!-- Sombra atrás do drawer do menu mobile -->
-    <div id="mobile-menu-backdrop" class="mobile-menu-backdrop" aria-hidden="true"></div>
+<div id="mobile-menu-backdrop" class="mobile-menu-backdrop" aria-hidden="true"></div>
 
     <!-- Menu de Navegação Lateral Mobile (Inicialmente Oculto) -->
     <div id="mobile-menu" class="mobile-menu" aria-label="Menu móvel">
@@ -161,66 +131,37 @@
         </div>
       </div>
 
-      <a href="index.html" class="nav-link">
-        <span class="lang-pt">Home</span>
-        <span class="lang-en">Home</span>
-      </a>
-      <a href="sobre.html" class="nav-link">
-        <span class="lang-pt">Sobre nós</span>
+      <a href="/sobre.html" class="nav-link">
+        <span class="lang-pt">Nós</span>
         <span class="lang-en">About us</span>
       </a>
 
-      <!-- Acordeão de Patentes no Mobile -->
-      <div class="has-dropdown">
-        <button class="nav-link dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-          <span class="lang-pt">Patentes</span>
-          <span class="lang-en">Patents</span>
-          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </button>
-        <ul class="dropdown-menu">
-          <li>
-            <a href="index.html#patentes-invencao" class="dropdown-link">
-              <span class="lang-pt">Patentes de Invenção</span>
-              <span class="lang-en">Invention Patents</span>
-            </a>
-          </li>
-          <li>
-            <a href="index.html#patentes-desenho" class="dropdown-link">
-              <span class="lang-pt">Patentes de Desenho</span>
-              <span class="lang-en">Design Patents</span>
-            </a>
-          </li>
-        </ul>
-      </div>
+      <a href="/patentes-invencao.html" class="nav-link">
+        <span class="lang-pt">Patentes de Invenção</span>
+        <span class="lang-en">Invention Patents</span>
+      </a>
+      <a href="/patentes-desenho.html" class="nav-link">
+        <span class="lang-pt">Patentes de Desenho</span>
+        <span class="lang-en">Design Patents</span>
+      </a>
 
-      <a href="index.html#marcas" class="nav-link">
+      <a href="/marcas.html" class="nav-link">
         <span class="lang-pt">Marcas</span>
         <span class="lang-en">Trademarks</span>
       </a>
-      <a href="insights.html" class="nav-link">
-        <span class="lang-pt">Insights</span>
-        <span class="lang-en">Insights</span>
-      </a>
-      <a href="contato.html" class="nav-link is-active">
+      <a href="/contato.html" class="nav-link is-active">
         <span class="lang-pt">Contato</span>
         <span class="lang-en">Contact</span>
       </a>
 
       <!-- Botão Fale Conosco no Mobile -->
-      <a href="contato.html" class="btn btn-primary" style="justify-content: center;">
+      <a href="/contato.html" class="action-button action-button--primary action-button--lg" style="justify-content: center;">
         <span class="lang-pt">Fale conosco</span>
         <span class="lang-en">Contact us</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="7" y1="17" x2="17" y2="7"></line>
-          <polyline points="7 7 17 7 17 17"></polyline>
-        </svg>
       </a>
     </div>
 
     
-
     <!-- Conteúdo Principal Centralizado (1200px) -->
     <main>
       <!-- Contact Section -->
@@ -231,8 +172,8 @@
             <!-- Lado Esquerdo: Formulário de Contato -->
             <div class="contact-form-col reveal">
               <div class="contact-form-wrapper">
-                <h1 class="contact-title">Fale conosco</h1>
-                <p class="contact-description">Nossa equipe está pronta para te atender.</p>
+                <h1 class="contact-title">Nosso alcance é global.<br>Nossa casa é São Paulo.</h1>
+                <p class="contact-description">Colaboração e crescimento, vamos nos conectar?</p>
                 
                 <form id="contact-form" class="contact-form" novalidate>
                   <!-- Nome e Sobrenome (2 colunas) -->
@@ -256,31 +197,6 @@
                     <span class="error-message">Por favor, insira um email válido.</span>
                   </div>
 
-                  <!-- Telefone com seletor de DDI -->
-                  <div class="form-group" id="group-telefone">
-                    <label for="telefone" class="form-label">Telefone</label>
-                    <div class="phone-input-wrapper">
-                      <!-- Dropdown customizado de DDI (select nativo não permite estilizar a lista aberta) -->
-                      <div class="phone-country" id="phone-country">
-                        <button type="button" class="phone-country-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Código do país">
-                          <span class="phone-country-label">+55 BR</span>
-                          <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <polyline points="6 9 12 15 18 9"></polyline>
-                          </svg>
-                        </button>
-                        <ul class="phone-country-menu" role="listbox" aria-label="Código do país">
-                          <li><button type="button" class="phone-country-option is-selected" role="option" aria-selected="true" data-dial="+55">+55 BR</button></li>
-                          <li><button type="button" class="phone-country-option" role="option" aria-selected="false" data-dial="+1">+1 US</button></li>
-                          <li><button type="button" class="phone-country-option" role="option" aria-selected="false" data-dial="+351">+351 PT</button></li>
-                          <li><button type="button" class="phone-country-option" role="option" aria-selected="false" data-dial="+34">+34 ES</button></li>
-                        </ul>
-                        <input type="hidden" id="country-code" name="ddi" value="+55">
-                      </div>
-                      <input type="tel" id="telefone" name="telefone" class="phone-input" placeholder="+55 (00) 000-0000">
-                    </div>
-                    <span class="error-message">Telefone inválido.</span>
-                  </div>
-
                   <!-- Assunto / Mensagem -->
                   <div class="form-group" id="group-assunto">
                     <label for="assunto" class="form-label">Assunto<span>*</span></label>
@@ -289,15 +205,24 @@
                   </div>
 
                   <!-- Botão Enviar -->
-                  <button type="submit" class="btn-submit">Enviar</button>
+                  <button type="submit" class="action-button action-button--primary action-button--md action-button--full">Enviar</button>
                 </form>
               </div>
             </div>
 
-            <!-- Lado Direito: Imagem Conceitual da Lâmpada (Fiel ao Figma) -->
+            <!-- Lado Direito: Localização -->
             <div class="contact-image-col reveal">
-              <div class="contact-hero-image-wrapper">
-                <img src="assets/images/contact-hero.png" alt="Mão estendida em direção a uma lâmpada brilhante flutuante" class="contact-hero-image">
+              <div class="contact-map-wrapper">
+                <iframe
+                  class="contact-map"
+                  title="Mapa da Poupatente — Rua Pio XII, 414, São Paulo"
+                  src="https://www.google.com/maps?q=Rua%20Pio%20XII%20414%2C%20S%C3%A3o%20Paulo%2C%20SP%2C%2001322-030&z=16&output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <a class="contact-map-address" href="https://maps.google.com/?q=Rua+Pio+XII+414+Sao+Paulo" target="_blank" rel="noopener">
+                  Rua Pio XII, 414 · São Paulo, SP
+                </a>
               </div>
             </div>
 
@@ -315,15 +240,15 @@
     </div>
 
     <!-- Footer Premium -->
-    <footer class="footer footer-white">
+<footer class="footer footer-white">
       <div class="footer-card">
         <div class="footer-card-content">
 
           <!-- Header do Footer (Logo, Redes e Voltar ao Topo) -->
           <div class="footer-card-header">
             <div class="footer-logo-group">
-              <a href="index.html" class="footer-logo" aria-label="Poupatente Home">
-                <img src="assets/images/logo-default.svg" alt="Poupatente">
+              <a href="/index.html" class="footer-logo" aria-label="Poupatente Home">
+                <img src="/assets/images/logo-default.svg" alt="Poupatente">
               </a>
               <div class="footer-divider-dot"></div>
               <div class="footer-socials">
@@ -398,12 +323,11 @@
             <div class="footer-menu-col">
               <h2 class="footer-section-title">Menu</h2>
               <ul class="footer-menu-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="sobre.html">Sobre nós</a></li>
-                <li><a href="index.html#patentes-invencao">Patentes</a></li>
-                <li><a href="index.html#marcas">Marcas</a></li>
-                <li><a href="insights.html">Insights</a></li>
-                <li><a href="contato.html">Contato</a></li>
+                <li><a href="/sobre.html">Nós</a></li>
+                <li><a href="/patentes-invencao.html">Patente de invenção</a></li>
+                <li><a href="/patentes-desenho.html">Patente de desenho</a></li>
+                <li><a href="/index.html#marcas">Marcas</a></li>
+                <li><a href="/contato.html">Contato</a></li>
               </ul>
             </div>
 
@@ -411,11 +335,11 @@
             <div class="footer-menu-col">
               <h2 class="footer-section-title">Soluções</h2>
               <ul class="footer-menu-links">
-                <li><a href="index.html#patentes-invencao">Invenção</a></li>
-                <li><a href="index.html#patentes-forma">Modelo de utilidade</a></li>
-                <li><a href="index.html#patentes-desenho">Desenho industrial</a></li>
-                <li><a href="index.html#patentes-protecao">Proteção internacional PTC</a></li>
-                <li><a href="index.html#marcas">Registro de Marca</a></li>
+                <li><a href="/patentes-invencao.html">Invenção</a></li>
+                <li><a href="/index.html#patentes-forma">Modelo de utilidade</a></li>
+                <li><a href="/patentes-desenho.html">Desenho industrial</a></li>
+                <li><a href="/index.html#patentes-protecao">Proteção internacional PTC</a></li>
+                <li><a href="/index.html#marcas">Registro de Marca</a></li>
               </ul>
             </div>
           </div>
@@ -430,7 +354,7 @@
             <div class="footer-credits">
               <span>Crafted by:</span>
               <a href="https://vulpistudio.com" target="_blank" rel="noopener" class="vulpi-logo" aria-label="Vulpi Studio Website">
-                <img src="assets/images/vulpistudio-dark.svg" alt="vulpistudio">
+                <img src="/assets/images/vulpistudio-dark.svg" alt="vulpistudio">
               </a>
             </div>
           </div>
@@ -438,7 +362,6 @@
         </div>
       </div>
     </footer>
-
   </div>
 
 </body>

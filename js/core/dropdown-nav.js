@@ -129,7 +129,7 @@ function initNavigation() {
   // Identifica a página atual pelo nome do arquivo (vazio = raiz = home).
   // insight-post pertence à seção Insights, então herda o item ativo dela.
   const page = window.location.pathname.split('/').pop() || 'index.html';
-  const currentPage = page === 'insight-post.html' ? 'insights.html' : page;
+  const currentPage = page;
   const isSubPage = currentPage !== 'index.html';
 
   const setActiveLink = (targetHref) => {

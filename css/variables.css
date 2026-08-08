@@ -58,7 +58,7 @@
   --container-sm: 640px;
   --container-md: 768px;
   --container-lg: 1024px;
-  --container-xl: 1280px;
+  --container-xl: 1200px;
 
   /* Escala de Z-Index (camadas globais que competem entre componentes distintos) */
   --z-mobile-menu-toggle: 10;   /* Botão hambúrguer, deve ficar acima do painel do menu mobile */
@@ -89,6 +89,8 @@
   --accent-hover: #095c43;
   --accent-soft: #F3F8F7;      /* Cor de fundo do item ativo */
   --accent-glow: rgba(12, 124, 90, 0.12);
+  --button-hover-stroke-primary: rgba(21, 108, 81, 0.7);
+  --button-hover-stroke-secondary: rgba(217, 226, 228, 0.7);
 
   /* Sombras adaptadas para tons escuros leves */
   --shadow-sm: 0 1px 2px 0 rgba(18, 24, 27, 0.03);

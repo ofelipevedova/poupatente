@@ -154,7 +154,7 @@
 
 .hero-title-main {
   font-family: var(--font-display);
-  font-size: clamp(3rem, 6.5vw, 6.5rem);
+  font-size: clamp(3rem, 5vw, 6rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.04em;
@@ -162,6 +162,13 @@
   margin-top: var(--space-4);
   margin-bottom: 0;
   max-width: 1200px;
+}
+
+@media (min-width: 768px) {
+  .hero-title-main .lang-pt,
+  .hero-title-main .lang-en {
+    white-space: nowrap;
+  }
 }
 
 .hero-title-main .green-dot {
@@ -304,111 +311,6 @@
     flex-direction: column;
     align-items: stretch;
   }
-
-  .hero-cta-buttons .btn {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-/* Customizações do botão com o componente padrão */
-.btn-hero-cta {
-  padding: 0.85rem 1.8rem;
-}
-
-.arrow-circle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-color: white;
-  color: var(--accent);
-  transition: transform var(--transition-normal);
-  flex-shrink: 0;
-}
-
-.arrow-circle svg {
-  width: 11px;
-  height: 11px;
-  stroke: currentColor;
-  stroke-width: 3.5;
-  fill: none;
-  transition: transform var(--transition-normal);
-  transform: rotate(0deg);
-}
-
-.btn-hero-cta:hover .arrow-circle svg {
-  transform: rotate(45deg);
-}
-
-.btn-hero-cta {
-  background-color: var(--accent);
-  color: white !important;
-  border: none;
-  padding: 14px 28px;
-  border-radius: var(--radius-full);
-  font-weight: var(--weight-semibold);
-  display: inline-flex;
-  align-items: center;
-  gap: 16px;
-  transition: background-color var(--transition-normal), box-shadow var(--transition-normal);
-  cursor: pointer;
-  font-size: var(--text-sm);
-}
-
-.btn-hero-cta:hover {
-  background-color: var(--accent-hover);
-  box-shadow: 0 0 0 4px #c2ece0;
-}
-
-.arrow-circle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 2px solid white;
-  background-color: transparent;
-  color: white;
-  transition: border-color var(--transition-normal);
-}
-
-.arrow-circle svg {
-  width: 11px;
-  height: 11px;
-  stroke: currentColor;
-  stroke-width: 3.5;
-  fill: none;
-  transition: transform var(--transition-normal);
-  transform: rotate(0deg);
-}
-
-.btn-hero-cta:hover .arrow-circle svg {
-  transform: rotate(45deg);
-}
-
-.btn-hero-sec {
-  background-color: transparent;
-  color: var(--text-secondary) !important;
-  border: 1px solid var(--border-color);
-  padding: 14px 28px;
-  border-radius: var(--radius-full);
-  font-weight: var(--weight-semibold);
-  transition: all var(--transition-normal), box-shadow var(--transition-normal);
-  font-size: var(--text-sm);
-  text-decoration: none;
-  display: inline-flex;
-  align-items: center;
-}
-
-.btn-hero-sec:hover {
-  border-color: var(--text-secondary);
-  color: var(--text-primary) !important;
-  background-color: var(--bg-primary);
-  box-shadow: 0 0 0 4px #e5e9eb;
 }
 
 /* Modificações específicas para a cápsula e botão Fale Conosco do Header
@@ -509,6 +411,11 @@
 
 .manifesto-link:hover .link-arrow {
   transform: translateX(6px);
+}
+
+/* Espaçamento do link do manifesto; aparência fornecida pelo componente de botão. */
+.manifesto-block .action-button--tertiary {
+  margin-top: 56px;
 }
 
 /* 3. Bloco 3: Services Block */
@@ -723,6 +630,19 @@
   margin-bottom: 0;
 }
 
+.journey-cta {
+  margin-top: var(--space-8);
+  margin-left: calc(64px + var(--space-6));
+}
+
+@media (max-width: 639px) {
+  .journey-cta {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 .journey-node {
   width: 64px;
   height: 64px;
@@ -771,12 +691,6 @@
   margin: 0;
 }
 
-.journey-cta-btn {
-  display: flex;
-  margin: var(--space-16) auto 0;
-  width: fit-content;
-}
-
 /* Fundo na cor verde principal da marca — textos e elementos invertidos para claro,
    linha/nós recolorados para manter contraste sobre o verde */
 #timeline-block {
@@ -815,21 +729,6 @@
   border-color: #ffffff;
   color: var(--accent);
   box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.2);
-}
-
-#timeline-block .journey-cta-btn {
-  background-color: #ffffff;
-  color: var(--accent) !important;
-}
-
-#timeline-block .journey-cta-btn:hover {
-  background-color: rgba(255, 255, 255, 0.9);
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.25);
-}
-
-#timeline-block .journey-cta-btn .arrow-circle {
-  border-color: var(--accent);
-  color: var(--accent);
 }
 
 /* 6. Bloco 6: Credibilidade / Por que a Poupatente (Bento Grid) */
@@ -1029,6 +928,13 @@
   border-bottom: none;
 }
 
+@media (max-width: 767px) {
+  #audiences-block {
+    padding-top: 46px;
+    padding-bottom: 46px;
+  }
+}
+
 /* Painel mais largo (até 1600px) que o conteúdo interno (1280px, via .container aninhado),
    para dar sensação de preenchimento da tela sem o texto/cards esticarem demais */
 .container--wide {
@@ -1179,4 +1085,3 @@
   margin-top: 0;
   flex-shrink: 0;
 }
-

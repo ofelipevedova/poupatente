@@ -8,7 +8,12 @@
 @import "components/cards.css";
 @import "components/footer.css";
 @import "components/overlays.css";
+@import "components/cta-banner.css";
 @import "home.css";
 @import "post.css";
 @import "contact.css";
 @import "about.css";
+@import "invention-patent.css";
+@import "industrial-design-patent.css";
+@import "trademarks.css";
+@import "components-showcase.css";
