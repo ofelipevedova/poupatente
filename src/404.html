@@ -1,0 +1,31 @@
+---
+title: "Página Não Encontrada | Poupatente"
+permalink: 404.html
+description: "A página que você está procurando não existe."
+robots: false
+---
+{% include "head.njk" %}
+<body>
+  <div class="site-wrapper">
+    {% include "header.njk" %}
+    {% include "mobile-menu.njk" %}
+
+    <main id="main-content" class="page-content" style="padding: 15vh 5%; text-align: center; min-height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+      <h1 style="font-size: 5rem; margin-bottom: 1rem; color: var(--primary);">404</h1>
+      <h2 style="margin-bottom: 2rem;">Página Não Encontrada</h2>
+      <p style="margin-bottom: 3rem; max-width: 500px; color: var(--text-secondary);">
+        A página que você está procurando pode ter sido removida, mudado de nome, ou está temporariamente indisponível.
+      </p>
+      <a href="/" class="btn btn-primary">Voltar para a Página Inicial</a>
+    </main>
+
+    {% include "footer.njk" %}
+  </div>
+
+  <script src="/js/core/language.js"></script>
+  <script src="/js/core/translations.js"></script>
+  <script src="/js/core/dropdowns.js"></script>
+  <script src="/js/core/dropdown-nav.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

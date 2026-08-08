@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://poupatente.com.br/sitemap.xml

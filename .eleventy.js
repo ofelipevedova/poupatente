@@ -4,10 +4,16 @@ module.exports = function (eleventyConfig) {
     lstripBlocks: true
   });
 
-  ['assets', 'css', 'js'].forEach((directory) => {
-    eleventyConfig.addWatchTarget(directory);
-    eleventyConfig.addPassthroughCopy(directory);
-  });
+  const passthroughDirs = {
+    'src/assets': 'assets',
+    'src/css': 'css',
+    'src/js': 'js'
+  };
+
+  for (const [source, dest] of Object.entries(passthroughDirs)) {
+    eleventyConfig.addWatchTarget(source);
+    eleventyConfig.addPassthroughCopy({ [source]: dest });
+  }
 
   return {
     dir: {

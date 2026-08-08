@@ -153,8 +153,8 @@ pages.forEach((page) => {
 
   references.forEach((reference) => {
     const localReference = reference.replace(/^[\\/]+/, '');
-    const filePath = path.resolve(projectRoot, localReference);
-    if (!filePath.startsWith(projectRoot + path.sep) || !fs.existsSync(filePath)) {
+    const filePath = path.resolve(outputDirectory, localReference);
+    if (!filePath.startsWith(outputDirectory) || !fs.existsSync(filePath)) {
       report(page, `referência local inexistente: ${reference}`);
     }
   });

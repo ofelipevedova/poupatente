@@ -4,7 +4,9 @@ function initTrademarksCarousel() {
   if (!section) return;
 
   const items = Array.from(section.querySelectorAll('.trademarks-types__list li'));
+  const dots = Array.from(section.querySelectorAll('.trademarks-types__dot'));
   const image = section.querySelector('.trademarks-type-card img');
+  const layout = section.querySelector('.trademarks-types__layout');
   const examples = [
     { ptSrc: '/assets/images/marcas/01-nominativa.svg', enSrc: '/assets/images/marcas/01-Word-Mark.svg', ptAlt: 'Exemplo de marca nominativa', enAlt: 'Word mark example' },
     { ptSrc: '/assets/images/marcas/02-Figurativa.svg', enSrc: '/assets/images/marcas/02-Figurative-Mark.svg', ptAlt: 'Exemplo de marca figurativa', enAlt: 'Figurative mark example' },
@@ -30,10 +32,14 @@ function initTrademarksCarousel() {
   };
 
   const setActive = (nextIndex) => {
-    activeIndex = nextIndex % items.length;
+    activeIndex = (nextIndex + items.length) % items.length;
     const activeExample = examples[activeIndex];
 
     items.forEach((item, index) => item.classList.toggle('is-active', index === activeIndex));
+    dots.forEach((dot, index) => {
+      dot.classList.toggle('is-active', index === activeIndex);
+      dot.setAttribute('aria-selected', index === activeIndex ? 'true' : 'false');
+    });
 
     if (prefersReducedMotion) {
       updateImage(activeExample);
@@ -52,7 +58,10 @@ function initTrademarksCarousel() {
 
   const stop = () => window.clearInterval(timer);
   const start = () => {
-    if (!prefersReducedMotion) timer = window.setInterval(() => setActive(activeIndex + 1), 10000);
+    if (!prefersReducedMotion) {
+      stop();
+      timer = window.setInterval(() => setActive(activeIndex + 1), 10000);
+    }
   };
 
   items.forEach((item, index) => {
@@ -72,6 +81,44 @@ function initTrademarksCarousel() {
       }
     });
   });
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      stop();
+      setActive(index);
+      start();
+    });
+  });
+
+  // Swipe touch gestures for mobile carousel
+  if (layout) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    layout.addEventListener('touchstart', (event) => {
+      if (event.touches.length === 1) {
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    layout.addEventListener('touchend', (event) => {
+      if (event.changedTouches.length === 1) {
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        const deltaY = event.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(deltaX) > 35 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+          stop();
+          if (deltaX < 0) {
+            setActive(activeIndex + 1);
+          } else {
+            setActive(activeIndex - 1);
+          }
+          start();
+        }
+      }
+    }, { passive: true });
+  }
 
   window.addEventListener('poupatente:langchange', () => setActive(activeIndex));
 

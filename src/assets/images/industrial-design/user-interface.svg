@@ -1,0 +1,8 @@
+<svg preserveAspectRatio="xMidYMid meet" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 128.333 128.333" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="elements">
+    <rect id="window-frame" x="11.5" y="11.5" width="105.333" height="105.333" rx="26" stroke="#34BE4D" stroke-width="10"/>
+    <path id="horizontal-divider" d="M11.5 47H116.833" stroke="#34BE4D" stroke-width="10"/>
+    <path id="left-column-divider" d="M44 47V116.833" stroke="#34BE4D" stroke-width="10"/>
+    <path id="right-column-divider" d="M84.333 47V116.833" stroke="#34BE4D" stroke-width="10"/>
+  </g>
+</svg>

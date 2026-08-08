@@ -1,0 +1,7 @@
+<svg preserveAspectRatio="xMidYMid meet" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 128.333 128.333" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="elements">
+    <path id="brush-upper" d="M28 68V56C28 46 44 42 54 38V20C54 11 74 11 74 20V38C84 42 100 46 100 56V68" stroke="#FFCE22" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path id="brush-divider" d="M28 68H100" stroke="#FFCE22" stroke-width="10" stroke-linecap="round"/>
+    <path id="brush-bristles" d="M28 68C28 80 20 96 18 104C17 110 22 114 28 114C44 114 62 102 74 90C78 86 84 90 84 96V104C84 110 88 114 94 114C98 114 100 110 100 104V68" stroke="#FFCE22" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="xMidYMid meet" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 128.333 128.333" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g id="elements">
+    <path id="left-corner-side" d="M38 12H37.5C23.417 12 12 23.417 12 37.5V90.833C12 104.917 23.417 116.333 37.5 116.333H38" stroke="#FFCE22" stroke-width="10" stroke-linecap="round"/>
+    <path id="top-dash" d="M53 12H75" stroke="#FFCE22" stroke-width="10" stroke-linecap="round"/>
+    <path id="top-right-corner" d="M90 12C104.083 12 115.5 23.417 115.5 37.5" stroke="#FFCE22" stroke-width="10" stroke-linecap="round"/>
+    <path id="right-dash" d="M115.5 54V74" stroke="#FFCE22" stroke-width="10" stroke-linecap="round"/>
+    <path id="bottom-right-corner" d="M115.5 90.5C115.5 104.583 104.083 116.333 90 116.333" stroke="#FFCE22" stroke-width="10" stroke-linecap="round"/>
+    <path id="bottom-dash" d="M53 116.333H75" stroke="#FFCE22" stroke-width="10" stroke-linecap="round"/>
+  </g>
+</svg>
