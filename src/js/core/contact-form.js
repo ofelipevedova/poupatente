@@ -24,16 +24,46 @@ function initContactForm() {
     });
 
     if (!invalidFields.length) {
-      // Exibe animação de sucesso (Toast)
-      if (toast) {
-        toast.classList.add('is-visible');
-        setTimeout(() => {
-          toast.classList.remove('is-visible');
-        }, 4000);
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
       }
 
-      // Reseta o formulário
-      form.reset();
+      const formData = new FormData(form);
+      formData.append('access_key', '0fe416f5-76f1-4304-a379-40c698fe0adf');
+      formData.append('from_name', 'Poupatente - Formulário de Contato');
+      formData.append('subject', `Novo contato: ${document.getElementById('nome').value} - Poupatente`);
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      })
+      .then(async (response) => {
+        const json = await response.json();
+        if (response.status === 200 && json.success) {
+          if (toast) {
+            toast.classList.add('is-visible');
+            setTimeout(() => {
+              toast.classList.remove('is-visible');
+            }, 4000);
+          }
+          form.reset();
+        } else {
+          alert(json.message || 'Ocorreu um erro ao enviar a mensagem. Tente novamente.');
+        }
+      })
+      .catch((err) => {
+        console.error('Erro ao enviar formulário:', err);
+        alert('Não foi possível conectar ao servidor. Verifique sua conexão e tente novamente.');
+      })
+      .finally(() => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      });
     } else {
       invalidFields[0].input.focus();
     }

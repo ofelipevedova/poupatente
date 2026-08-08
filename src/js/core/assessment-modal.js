@@ -48,19 +48,51 @@ function initAssessmentModal() {
     }
   });
 
-  // Envio de formulário com Toast Premium
+  // Envio de formulário com Web3Forms e Toast Premium
   if (form) {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
-      // Mensagem de sucesso multilíngue
       const isEn = document.documentElement.getAttribute('lang') === 'en';
-      const successMessage = isEn
-        ? 'Thank you! Your assessment request has been received. We will contact you soon.'
-        : 'Obrigado! Sua solicitação de avaliação foi recebida. Entraremos em contato em breve.';
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = isEn ? '<span>Sending...</span>' : '<span>Enviando...</span>';
+      }
 
-      showToast(successMessage);
-      closeModal();
+      const formData = new FormData(form);
+      formData.append('access_key', '0fe416f5-76f1-4304-a379-40c698fe0adf');
+      formData.append('from_name', 'Poupatente - Avaliação Gratuita');
+      formData.append('subject', `Solicitação de Avaliação: ${formData.get('name') || 'Novo Cliente'} - Poupatente`);
+
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData
+      })
+      .then(async (response) => {
+        const json = await response.json();
+        if (response.status === 200 && json.success) {
+          const successMessage = isEn
+            ? 'Thank you! Your assessment request has been received. We will contact you soon.'
+            : 'Obrigado! Sua solicitação de avaliação foi recebida. Entraremos em contato em breve.';
+          showToast(successMessage);
+          closeModal();
+          form.reset();
+        } else {
+          alert(json.message || (isEn ? 'An error occurred. Please try again.' : 'Ocorreu um erro ao enviar. Tente novamente.'));
+        }
+      })
+      .catch((err) => {
+        console.error('Erro ao enviar avaliação:', err);
+        alert(isEn ? 'Could not connect to server. Please try again.' : 'Não foi possível conectar ao servidor. Tente novamente.');
+      })
+      .finally(() => {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalBtnHTML;
+        }
+      });
     });
   }
 }
