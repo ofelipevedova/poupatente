@@ -13,9 +13,9 @@ function initPageTransitions() {
   const FADE_OUT_MS = 220;
   const normalizePath = (pathname) => {
     const trimmedPath = pathname.replace(/\/+$/, '');
-    return trimmedPath || '/index.html';
+    return (trimmedPath === '' || trimmedPath === '/index.html') ? '/' : trimmedPath;
   };
-  const homePath = '/index.html';
+  const homePath = '/';
   const logoLinks = document.querySelectorAll('.logo[href], .footer-logo[href]');
 
   // Respeita quem prefere movimento reduzido: navegação instantânea
