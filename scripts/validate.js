@@ -154,7 +154,12 @@ pages.forEach((page) => {
   references.forEach((reference) => {
     const localReference = reference.replace(/^[\\/]+/, '');
     const filePath = path.resolve(outputDirectory, localReference);
-    if (!filePath.startsWith(outputDirectory) || !fs.existsSync(filePath)) {
+    const isValid = filePath.startsWith(outputDirectory) && (
+      fs.existsSync(filePath) ||
+      fs.existsSync(path.join(filePath, 'index.html')) ||
+      fs.existsSync(`${filePath}.html`)
+    );
+    if (!isValid) {
       report(page, `referência local inexistente: ${reference}`);
     }
   });
