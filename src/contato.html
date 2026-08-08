@@ -40,28 +40,28 @@ footerWhite: true
                   <div class="form-row-2col">
                     <div class="form-group" id="group-nome">
                       <label for="nome" class="form-label">Nome<span>*</span></label>
-                      <input type="text" id="nome" name="nome" class="form-input" placeholder="Primeiro nome" required>
-                      <span class="error-message">Este campo é obrigatório.</span>
+                      <input type="text" id="nome" name="nome" class="form-input" placeholder="Primeiro nome" aria-describedby="error-nome" required>
+                      <span class="error-message" id="error-nome" aria-live="polite">Este campo é obrigatório.</span>
                     </div>
                     <div class="form-group" id="group-sobrenome">
                       <label for="sobrenome" class="form-label">Sobrenome<span>*</span></label>
-                      <input type="text" id="sobrenome" name="sobrenome" class="form-input" placeholder="Sobrenome" required>
-                      <span class="error-message">Este campo é obrigatório.</span>
+                      <input type="text" id="sobrenome" name="sobrenome" class="form-input" placeholder="Sobrenome" aria-describedby="error-sobrenome" required>
+                      <span class="error-message" id="error-sobrenome" aria-live="polite">Este campo é obrigatório.</span>
                     </div>
                   </div>
 
                   <!-- Email -->
                   <div class="form-group" id="group-email">
                     <label for="email" class="form-label">Email<span>*</span></label>
-                    <input type="email" id="email" name="email" class="form-input" placeholder="you@company.com" required>
-                    <span class="error-message">Por favor, insira um email válido.</span>
+                    <input type="email" id="email" name="email" class="form-input" placeholder="you@company.com" aria-describedby="error-email" required>
+                    <span class="error-message" id="error-email" aria-live="polite">Por favor, insira um email válido.</span>
                   </div>
 
                   <!-- Assunto / Mensagem -->
                   <div class="form-group" id="group-assunto">
                     <label for="assunto" class="form-label">Assunto<span>*</span></label>
-                    <textarea id="assunto" name="assunto" class="form-textarea" placeholder="Conte nos sobre o que precisa..." required></textarea>
-                    <span class="error-message">Este campo é obrigatório.</span>
+                    <textarea id="assunto" name="assunto" class="form-textarea" placeholder="Conte nos sobre o que precisa..." aria-describedby="error-assunto" required></textarea>
+                    <span class="error-message" id="error-assunto" aria-live="polite">Este campo é obrigatório.</span>
                   </div>
 
                   <!-- Botão Enviar -->

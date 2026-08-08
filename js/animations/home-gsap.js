@@ -24,7 +24,9 @@ function initHomeGSAP() {
   if (typeof anime !== 'undefined') {
     const { splitText, animate, stagger } = anime;
     document.querySelectorAll('#hero-block .hero-title-main > span').forEach((langSpan) => {
-      const split = splitText(langSpan, { words: { wrap: 'clip' } });
+      // O wrapper `clip` recortava letras acentuadas após a fonte terminar de
+      // carregar. Um span comum preserva toda a caixa tipográfica da palavra.
+      const split = splitText(langSpan, { words: { wrap: 'span' } });
       split.addEffect(({ words }) => animate(words, {
         y: ['100%', '0%'],
         opacity: [0, 1],
@@ -174,7 +176,7 @@ function initHomeGSAP() {
       scrollTrigger: {
         trigger: '#manifesto-block',
         start: 'top 40%',
-        toggleActions: 'play reverse play reverse'
+        toggleActions: 'play none none none'
       }
     }
   );
@@ -187,7 +189,7 @@ function initHomeGSAP() {
       trigger: '#services-block',
       start: 'top 75%',
       end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
+      toggleActions: 'play none none none'
     }
   });
 
@@ -246,7 +248,7 @@ function initHomeGSAP() {
       scrollTrigger: {
         trigger: '#timeline-block',
         start: 'top 70%',
-        toggleActions: 'play reverse play reverse'
+        toggleActions: 'play none none none'
       }
     }
   );
@@ -328,7 +330,7 @@ function initHomeGSAP() {
       scrollTrigger: {
         trigger: step,
         start: 'top 68%',
-        toggleActions: 'play reverse play reverse'
+        toggleActions: 'play none none none'
       }
     });
 
@@ -362,7 +364,7 @@ function initHomeGSAP() {
       trigger: '#why-us-block',
       start: 'top 75%',
       end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
+      toggleActions: 'play none none none'
     }
   });
 
@@ -415,7 +417,7 @@ function initHomeGSAP() {
       trigger: '#audiences-block',
       start: 'top 45%',
       end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
+      toggleActions: 'play none none none'
     }
   });
 
@@ -430,7 +432,7 @@ function initHomeGSAP() {
       trigger: '#insights-block',
       start: 'top 75%',
       end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
+      toggleActions: 'play none none none'
     }
   });
 
@@ -448,7 +450,7 @@ function initHomeGSAP() {
       trigger: '.footer',
       start: 'top 85%',
       end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
+    toggleActions: 'play none none none'
     }
   });
 

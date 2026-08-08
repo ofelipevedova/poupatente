@@ -99,7 +99,7 @@ function initAboutGSAP() {
         trigger: '.about-photo',
         start: 'top 82%',
         end: 'bottom top',
-        toggleActions: 'play reverse play reverse'
+        toggleActions: 'play none none none'
       }
     }
   );
@@ -112,7 +112,7 @@ function initAboutGSAP() {
       trigger: '.about-scale',
       start: 'top 75%',
       end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
+      toggleActions: 'play none none none'
     }
   });
 
@@ -145,7 +145,7 @@ function initAboutGSAP() {
       trigger: '.about-manifesto',
       start: 'top 75%',
       end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
+      toggleActions: 'play none none none'
     }
   });
 
@@ -169,7 +169,7 @@ function initAboutGSAP() {
       trigger: '.about-values',
       start: 'top 75%',
       end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
+      toggleActions: 'play none none none'
     }
   });
 
@@ -219,7 +219,7 @@ function initAboutGSAP() {
       trigger: '.about-why',
       start: 'top 60%',
       end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
+      toggleActions: 'play none none none'
     }
   });
 
@@ -258,7 +258,7 @@ function initAboutGSAP() {
       trigger: '.about-founder',
       start: 'top 70%',
       end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
+      toggleActions: 'play none none none'
     }
   });
 

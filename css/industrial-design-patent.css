@@ -465,7 +465,7 @@ html.reveal-ready .design-protection__card:nth-child(6) { transition-delay: 320m
 .design-audience__card-top > span:first-child { color: var(--audience-accent); font-family: var(--font-sans); font-size: 1.5rem; font-weight: var(--weight-bold); line-height: 1.2; }
 .design-audience__card-top > span:last-child { padding: 5px 9px; border: 1px solid rgba(196,209,210,.14); border-radius: var(--radius-full); background: var(--audience-soft); color: #aebfc1; font-size: .6875rem; font-weight: var(--weight-bold); letter-spacing: .06em; line-height: 1; text-transform: uppercase; }
 .design-audience__card > div:last-child { position: relative; z-index: 1; }
-.design-audience__card h3 { margin: 0 0 16px; color: #f7faf8; font-family: var(--font-sans); font-size: 1.25rem; font-weight: var(--weight-bold); line-height: 1.35; }
+.design-audience__card h3 { margin: 0 0 16px; color: #f7faf8; font-family: var(--font-display); font-size: 1.25rem; font-weight: var(--weight-bold); line-height: 1.35; }
 .design-audience__card p { margin: 0; color: #9cabad; font-family: var(--font-sans); font-size: .875rem; font-weight: var(--weight-regular); line-height: 1.5; }
 @media (hover: hover) { .design-audience__card:hover { border-color: rgba(196,209,210,.34); } }
 
@@ -498,7 +498,7 @@ html.reveal-ready .design-protection__card:nth-child(6) { transition-delay: 320m
   background-size: 100% 1px;
 }
 .design-reasons__list > li > span { padding-top: 1px; color: #95a29c; font-family: var(--font-sans); font-size: .75rem; font-weight: var(--weight-bold); line-height: 1.5; }
-.design-reasons__list h3 { margin: 0 0 10px; color: #16221c; font-family: var(--font-sans); font-size: 1.25rem; font-weight: var(--weight-bold); line-height: 1.35; }
+.design-reasons__list h3 { margin: 0 0 10px; color: #16221c; font-family: var(--font-display); font-size: 1.25rem; font-weight: var(--weight-bold); line-height: 1.35; }
 .design-reasons__list p { margin: 0; color: #63716a; font-family: var(--font-sans); font-size: .9375rem; font-weight: var(--weight-regular); line-height: 1.5; }
 
 /* Por que registrar */
@@ -544,7 +544,7 @@ html.reveal-ready .design-protection__card:nth-child(6) { transition-delay: 320m
 }
 
 .design-registration__eyebrow { display: block; margin-bottom: 24px; color: var(--accent); font-size: .75rem; font-weight: var(--weight-semibold); letter-spacing: .14em; text-transform: uppercase; }
-.design-registration__content h3 { margin: 34px 0 16px; color: #12181b; font-family: var(--font-sans); font-size: 1.35rem; font-weight: var(--weight-semibold); line-height: 1.35; }
+.design-registration__content h3 { margin: 34px 0 16px; color: #12181b; font-family: var(--font-display); font-size: 1.35rem; font-weight: var(--weight-semibold); line-height: 1.35; }
 
 .design-registration__content p {
   margin: 0;
@@ -589,7 +589,7 @@ html.reveal-ready .design-registration__content { transition-delay: 130ms; }
 .design-process__icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid rgba(0,238,78,.22); border-radius: 50%; }
 .design-process__icon { font-size: 1.25rem; line-height: 1; }
 .design-process__icon svg { width: 24px; height: 24px; stroke: #0cff38; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.design-process__step h3 { margin: 0 0 8px; color: #fff; font-family: var(--font-sans); font-size: 1.125rem; font-weight: var(--weight-semibold); line-height: 1.35; }
+.design-process__step h3 { margin: 0 0 8px; color: #fff; font-family: var(--font-display); font-size: 1.125rem; font-weight: var(--weight-semibold); line-height: 1.35; }
 .design-process__step p { margin: 0; color: rgba(245,255,247,.63); font-size: .875rem; line-height: 1.5; }
 .design-process__step ul { margin: 12px 0 0; padding-left: 18px; color: rgba(245,255,247,.63); font-size: .75rem; line-height: 1.45; }
 .design-process__cta { display: flex; min-height: 74px; align-items: center; justify-content: space-between; gap: 24px; margin-top: 16px; padding: 14px 20px 14px 31px; border: 1px solid rgba(215,255,227,.18); border-radius: 18px; }
@@ -677,7 +677,7 @@ html.reveal-ready .protection-timeline__legal { transition-delay: 200ms; }
 .hague-agreement__details > .action-button { justify-self: start; }
 .hague-agreement__details .action-button--tertiary:hover { color: var(--accent-hover); }
 .hague-agreement__route { height: 100%; min-height: 172px; padding: 16px; border: 1px solid rgba(18, 24, 27, .14); border-radius: 14px; background: transparent; }
-.hague-agreement__route h3 { margin: 0 0 8px; color: #12181b; font-family: var(--font-sans); font-size: .9375rem; font-weight: var(--weight-semibold); line-height: 1.4; }
+.hague-agreement__route h3 { margin: 0 0 8px; color: #12181b; font-family: var(--font-display); font-size: .9375rem; font-weight: var(--weight-semibold); line-height: 1.4; }
 .hague-agreement__route p { margin: 0; }
 .hague-agreement__visual {
   display: block;

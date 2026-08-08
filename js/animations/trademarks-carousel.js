@@ -6,11 +6,11 @@ function initTrademarksCarousel() {
   const items = Array.from(section.querySelectorAll('.trademarks-types__list li'));
   const image = section.querySelector('.trademarks-type-card img');
   const examples = [
-    { src: '/assets/images/marcas/01-nominativa.svg', alt: 'Exemplo de marca nominativa' },
-    { src: '/assets/images/marcas/02-Figurativa.svg', alt: 'Exemplo de marca figurativa' },
-    { src: '/assets/images/marcas/03-Mista.svg', alt: 'Exemplo de marca mista' },
-    { src: '/assets/images/marcas/04-Tridimensional.svg', alt: 'Exemplo de marca tridimensional' },
-    { src: '/assets/images/marcas/05-De posição.svg', alt: 'Exemplo de marca de posição' }
+    { ptSrc: '/assets/images/marcas/01-nominativa.svg', enSrc: '/assets/images/marcas/01-Word-Mark.svg', ptAlt: 'Exemplo de marca nominativa', enAlt: 'Word mark example' },
+    { ptSrc: '/assets/images/marcas/02-Figurativa.svg', enSrc: '/assets/images/marcas/02-Figurative-Mark.svg', ptAlt: 'Exemplo de marca figurativa', enAlt: 'Figurative mark example' },
+    { ptSrc: '/assets/images/marcas/03-Mista.svg', enSrc: '/assets/images/marcas/03-Composite-Mark.svg', ptAlt: 'Exemplo de marca mista', enAlt: 'Composite mark example' },
+    { ptSrc: '/assets/images/marcas/04-Tridimensional.svg', enSrc: '/assets/images/marcas/04-Three-Dimensional-Mark.svg', ptAlt: 'Exemplo de marca tridimensional', enAlt: 'Three-dimensional mark example' },
+    { ptSrc: '/assets/images/marcas/05-De posição.svg', enSrc: '/assets/images/marcas/05-Position-Mark.svg', ptAlt: 'Exemplo de marca de posição', enAlt: 'Position mark example' }
   ];
   if (!items.length || !image || items.length !== examples.length) return;
 
@@ -18,9 +18,14 @@ function initTrademarksCarousel() {
   let activeIndex = Math.max(items.findIndex((item) => item.classList.contains('is-active')), 0);
   let timer;
 
+  const getLocalizedExample = (example) => document.documentElement.lang === 'en'
+    ? { src: example.enSrc, alt: example.enAlt }
+    : { src: example.ptSrc, alt: example.ptAlt };
+
   const updateImage = (example) => {
-    image.src = example.src;
-    image.alt = example.alt;
+    const localizedExample = getLocalizedExample(example);
+    image.src = localizedExample.src;
+    image.alt = localizedExample.alt;
     image.classList.remove('is-changing');
   };
 
@@ -37,9 +42,10 @@ function initTrademarksCarousel() {
 
     image.classList.add('is-changing');
     window.setTimeout(() => {
+      const localizedExample = getLocalizedExample(activeExample);
       image.addEventListener('load', () => updateImage(activeExample), { once: true });
-      image.src = activeExample.src;
-      image.alt = activeExample.alt;
+      image.src = localizedExample.src;
+      image.alt = localizedExample.alt;
       if (image.complete) updateImage(activeExample);
     }, 180);
   };
@@ -66,6 +72,8 @@ function initTrademarksCarousel() {
       }
     });
   });
+
+  window.addEventListener('poupatente:langchange', () => setActive(activeIndex));
 
   start();
 }
@@ -178,6 +186,11 @@ function initTrademarksAnimations() {
       items: '.trademarks-madrid__content li, .trademarks-madrid__content .action-button'
     },
     {
+      section: '.trademarks-brazil-representation',
+      lead: '.trademarks-brazil-representation__layout > div:first-child > *',
+      items: '.trademarks-brazil-representation__scope'
+    },
+    {
       section: '.trademarks-faq',
       lead: '.trademarks-container > p, .trademarks-container > h2',
       items: '.trademarks-faq__grid details'
@@ -202,7 +215,7 @@ function initTrademarksAnimations() {
         trigger: section,
         start: 'top 78%',
         end: 'bottom 12%',
-        toggleActions: 'play reverse play reverse'
+        toggleActions: 'play none none none'
       }
     });
 

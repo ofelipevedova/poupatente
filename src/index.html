@@ -13,6 +13,7 @@ useHeroDots: true
 animationScript: home-gsap.js
 ---
 {% include "head.njk" %}
+{% from "components/cta-banner.njk" import ctaBanner %}
 <body>
   <div id="top"></div>
 
@@ -46,7 +47,7 @@ animationScript: home-gsap.js
             
             <h1 class="hero-title-main">
               <span class="lang-pt">Proteção das invenções<br>por patente no Brasil<span class="green-dot">.</span></span>
-              <span class="lang-en">Protect your<br>innovation in Brazil<span class="green-dot">.</span></span>
+              <span class="lang-en">Protection of inventions<br>by patent in Brazil<span class="green-dot">.</span></span>
             </h1>
           </div>
           
@@ -75,10 +76,10 @@ animationScript: home-gsap.js
               </p>
               
               <div class="hero-cta-buttons">
-                <button class="action-button action-button--primary action-button--lg" data-open-modal="assessment-modal">
+                <a class="action-button action-button--primary action-button--lg" href="/contato.html">
                   <span class="lang-pt">Falar com um especialista</span>
                   <span class="lang-en">Talk to a specialist</span>
-                </button>
+                </a>
                 <a href="#services-block" class="action-button action-button--secondary action-button--lg">
                   <span class="lang-pt">Ver serviços</span>
                   <span class="lang-en">View services</span>
@@ -252,7 +253,7 @@ animationScript: home-gsap.js
                   <li>Annuities & defense</li>
                 </ul>
               </div>
-              <a href="#" data-open-modal="assessment-modal" class="service-card-link">
+              <a href="/marcas.html" class="service-card-link">
                 <span class="lang-pt">Ver marcas</span>
                 <span class="lang-en">View trademarks</span>
                 <span class="service-card-link-arrow">
@@ -372,10 +373,10 @@ animationScript: home-gsap.js
               </div>
             </div>
 
-            <button class="journey-cta action-button action-button--secondary action-button--lg" data-open-modal="assessment-modal">
+            <a class="journey-cta action-button action-button--secondary action-button--lg" href="/contato.html">
               <span class="lang-pt">Falar com um especialista</span>
               <span class="lang-en">Talk to a specialist</span>
-            </button>
+            </a>
           </div>
         </div>
       </section>
@@ -475,7 +476,7 @@ animationScript: home-gsap.js
                   <h3>Independent inventors and researchers</h3>
                   <p>You've developed something new and want to protect it before bringing it to market. We guide you from prior art search to filing, in clear language and with predictable costs.</p>
                 </div>
-                <a href="#" data-open-modal="assessment-modal" class="partner-card-link">
+                <a href="/contato.html" class="partner-card-link">
                   <span class="lang-pt">Análise do estado da técnica</span>
                   <span class="lang-en">Prior art search</span>
                   <span class="partner-card-link-arrow">
@@ -503,7 +504,7 @@ animationScript: home-gsap.js
                   <h3>Startups and tech companies</h3>
                   <p>Your intellectual property is an asset in front of investors and competitors. We structure and protect your portfolio to sustain value and differentiation.</p>
                 </div>
-                <a href="#" data-open-modal="assessment-modal" class="partner-card-link">
+                <a href="/contato.html" class="partner-card-link">
                   <span class="lang-pt">Patentes de Invenção</span>
                   <span class="lang-en">Invention patents</span>
                   <span class="partner-card-link-arrow">
@@ -531,7 +532,7 @@ animationScript: home-gsap.js
                   <h3>Established industries and companies</h3>
                   <p>Products, processes, and designs that require ongoing protection. We handle filings, annuities, renewals, and defense throughout the entire life cycle.</p>
                 </div>
-                <a href="#" data-open-modal="assessment-modal" class="partner-card-link">
+                <a href="/contato.html" class="partner-card-link">
                   <span class="lang-pt">Anuidades, renovação e defesa</span>
                   <span class="lang-en">Annuities, renewal &amp; defense</span>
                   <span class="partner-card-link-arrow">
@@ -558,7 +559,7 @@ animationScript: home-gsap.js
                   <h3>Foreign companies entering Brazil</h3>
                   <p>We guide your entry into the Brazilian market: PCT national phase, international extensions, and trusted local representation.</p>
                 </div>
-                <a href="#" data-open-modal="assessment-modal" class="partner-card-link">
+                <a href="/contato.html" class="partner-card-link">
                   <span class="lang-pt">Fase nacional Brasil (PCT) · Extensão a outras jurisdições</span>
                   <span class="lang-en">Brazil national phase (PCT) · Extension to other jurisdictions</span>
                   <span class="partner-card-link-arrow">
@@ -696,6 +697,15 @@ animationScript: home-gsap.js
         </div>
       </section>
       #}
+
+      {{ ctaBanner(
+        "home-final-cta-title",
+        "Pronto para proteger a sua inovação?",
+        "Comece com uma avaliação inicial gratuita. Sem compromisso.",
+        "",
+        "home-final-cta",
+        "Solicitar avaliação"
+      ) }}
 
     </main>
 

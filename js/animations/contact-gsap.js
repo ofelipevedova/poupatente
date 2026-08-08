@@ -51,7 +51,7 @@ function initContactGSAP() {
       trigger: '.contact-grid',
       start: 'top 90%',
       end: 'bottom top',
-      toggleActions: 'play reverse play reverse'
+      toggleActions: 'play none none none'
     }
   });
 

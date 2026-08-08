@@ -2,23 +2,29 @@ const fs = require('fs');
 const path = require('path');
 
 const projectRoot = path.resolve(process.argv[2] || path.join(__dirname, '..'));
-function findGeneratedPages(directory = projectRoot, relativePath = '') {
+const outputDirectory = path.join(projectRoot, 'dist');
+
+function findGeneratedPages(directory = outputDirectory, relativePath = '') {
   return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
     if (entry.isDirectory()) {
-      if (['.git', 'node_modules', 'src', 'dist'].includes(entry.name)) return [];
       return findGeneratedPages(path.join(directory, entry.name), path.join(relativePath, entry.name));
     }
     return entry.name.endsWith('.html') ? [path.join(relativePath, entry.name)] : [];
   });
 }
 
-const pages = findGeneratedPages();
 let hasError = false;
 
 function report(page, message) {
   hasError = true;
   console.error(`${page}: ${message}`);
 }
+
+if (!fs.existsSync(outputDirectory)) {
+  report('dist', 'diretório de build inexistente; execute npm run build antes da validação');
+}
+
+const pages = fs.existsSync(outputDirectory) ? findGeneratedPages() : [];
 
 function isLocalAsset(reference) {
   return reference
@@ -67,9 +73,18 @@ function validateAccessibility(page, html) {
   });
 
   const headingLevels = [...html.matchAll(/<h([1-6])\b[^>]*>/gi)].map((match) => Number(match[1]));
+  const h1Count = headingLevels.filter((level) => level === 1).length;
+  if (!page.startsWith('admin') && h1Count !== 1) report(page, `expected exactly one h1; found: ${h1Count}`);
+
   headingLevels.forEach((level, index) => {
     if (index > 0 && level > headingLevels[index - 1] + 1) {
       report(page, `salto na hierarquia de títulos: h${headingLevels[index - 1]} para h${level}`);
+    }
+  });
+  [...html.matchAll(/<a\b([^>]*)>/gi)].forEach((match) => {
+    const attributes = match[1];
+    if (getAttribute(attributes, 'target') === '_blank' && !/\brel=["'][^"']*\bnoopener\b/i.test(attributes)) {
+      report(page, 'link com target="_blank" sem rel="noopener"');
     }
   });
 }
@@ -126,7 +141,7 @@ function validatePosts() {
 }
 
 pages.forEach((page) => {
-  const html = fs.readFileSync(path.join(projectRoot, page), 'utf8');
+  const html = fs.readFileSync(path.join(outputDirectory, page), 'utf8');
   const ids = [...html.matchAll(/\sid=["']([^"']+)["']/g)].map((match) => match[1]);
   const duplicateIds = ids.filter((id, index) => ids.indexOf(id) !== index);
 

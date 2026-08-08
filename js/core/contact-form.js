@@ -8,44 +8,22 @@ function initContactForm() {
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    let hasErrors = false;
-
-    // Obter campos
-    const nome = document.getElementById('nome');
-    const sobrenome = document.getElementById('sobrenome');
-    const email = document.getElementById('email');
-    const assunto = document.getElementById('assunto');
-
-    // Limpar erros anteriores
-    const groups = form.querySelectorAll('.form-group');
-    groups.forEach(g => g.classList.remove('has-error'));
-
-    // Validar Nome
-    if (!nome.value.trim()) {
-      document.getElementById('group-nome').classList.add('has-error');
-      hasErrors = true;
-    }
-
-    // Validar Sobrenome
-    if (!sobrenome.value.trim()) {
-      document.getElementById('group-sobrenome').classList.add('has-error');
-      hasErrors = true;
-    }
-
-    // Validar Email
+    const fields = [
+      { input: document.getElementById('nome'), group: document.getElementById('group-nome'), valid: (value) => Boolean(value.trim()) },
+      { input: document.getElementById('sobrenome'), group: document.getElementById('group-sobrenome'), valid: (value) => Boolean(value.trim()) },
+      { input: document.getElementById('assunto'), group: document.getElementById('group-assunto'), valid: (value) => Boolean(value.trim()) }
+    ];
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!email.value.trim() || !emailPattern.test(email.value)) {
-      document.getElementById('group-email').classList.add('has-error');
-      hasErrors = true;
-    }
+    fields.splice(2, 0, { input: document.getElementById('email'), group: document.getElementById('group-email'), valid: (value) => emailPattern.test(value.trim()) });
 
-    // Validar Assunto
-    if (!assunto.value.trim()) {
-      document.getElementById('group-assunto').classList.add('has-error');
-      hasErrors = true;
-    }
+    const invalidFields = fields.filter(({ input, valid }) => !valid(input.value));
+    fields.forEach(({ input, group }) => {
+      const hasError = invalidFields.some(({ input: invalidInput }) => invalidInput === input);
+      group.classList.toggle('has-error', hasError);
+      input.setAttribute('aria-invalid', String(hasError));
+    });
 
-    if (!hasErrors) {
+    if (!invalidFields.length) {
       // Exibe animação de sucesso (Toast)
       if (toast) {
         toast.classList.add('is-visible');
@@ -56,6 +34,8 @@ function initContactForm() {
 
       // Reseta o formulário
       form.reset();
+    } else {
+      invalidFields[0].input.focus();
     }
   });
 
@@ -66,8 +46,8 @@ function initContactForm() {
       const group = input.closest('.form-group');
       if (group) {
         group.classList.remove('has-error');
+        input.setAttribute('aria-invalid', 'false');
       }
     });
   });
 }
-

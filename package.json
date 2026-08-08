@@ -4,7 +4,7 @@
   "description": "Website minimalista, moderno e estático puro para o Poupatente.",
   "main": "js/main.js",
   "scripts": {
-    "build": "eleventy",
+    "build": "npm run clean && eleventy",
     "clean": "node scripts/clean.js",
     "dev": "eleventy --serve",
     "validate": "npm run build && node scripts/validate.js"
