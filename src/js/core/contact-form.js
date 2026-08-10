@@ -32,7 +32,7 @@ function initContactForm() {
       }
 
       const formData = new FormData(form);
-      formData.append('access_key', '0fe416f5-76f1-4304-a379-40c698fe0adf');
+      formData.append('access_key', '241973d8-a4eb-426f-a6e0-0c97e0976a15');
       formData.append('from_name', 'Poupatente - Formulário de Contato');
       formData.append('subject', `Novo contato: ${document.getElementById('nome').value} - Poupatente`);
 
