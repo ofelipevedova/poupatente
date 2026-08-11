@@ -101,10 +101,15 @@ img.footer-logo {
   gap: 16px;
 }
 
-/* O layout atual do Figma reserva os três espaços sociais, mas exibe somente o LinkedIn. */
+/* Mantém os espaços das demais redes reservados, sem exibi-los. */
 .footer-socials .social-btn:not(:first-child) {
   opacity: 0;
   pointer-events: none;
+}
+
+/* O link permanece no markup para poder ser restaurado posteriormente. */
+.footer-socials .social-btn[aria-label="LinkedIn"] {
+  display: none;
 }
 
 .social-btn {
